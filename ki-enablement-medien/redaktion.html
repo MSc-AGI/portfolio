@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="de" class="deck-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medienhaus: Redaktion, Verzahnung, Wertkette</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Zeichenfläche 16:9 (371.556 x 209 mm). Am Bildschirm skaliert die Seite auf das Fenster (--deck-s). Im Druck: eine Seite 16:9. */
+@page { size: 371.556mm 209mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { width: 100vw; height: 100vh; overflow: hidden; background: #000; font-family: Inter, Arial, sans-serif; color: #1d2126; font-size: 8.6pt; line-height: 1.25; }
+.page { position: absolute; left: 0; top: 0; width: 371.556mm; height: 209mm; padding: 7mm 22mm 5mm 22mm; display: flex; flex-direction: column; gap: 2.4mm; overflow: hidden; background: #fdfdfc; transform-origin: 0 0; transform: translate(var(--deck-x, 0px), var(--deck-y, 0px)) scale(var(--deck-s, 1)); }
+@media print {
+  body { width: 371.556mm; height: 209mm; background: #fdfdfc; }
+  .page { position: static; transform: none !important; }
+}
+:root { --navy: #1f3a68; --orange: #c4531a; --grey: #6b737b; --line: #c9ced4; --cols: 62mm repeat(6, 1fr); }
+h1 { font-family: Lora, Georgia, serif; font-size: 14.5pt; margin: 0; line-height: 1.15; }
+.sub { color: #5a626a; font-size: 8.4pt; margin-top: 0.8mm; }
+.lab { font-size: 7.4pt; font-weight: 700; letter-spacing: 0.1em; color: var(--navy); text-transform: uppercase; margin-bottom: 1.2mm; }
+.lab em { font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; color: #5a626a; margin-left: 2mm; }
+
+/* A Prozess */
+.row { display: grid; grid-template-columns: var(--cols); column-gap: 2mm; align-items: stretch; }
+.who { font-size: 7.8pt; color: #3c444c; padding-right: 2mm; }
+.who b { display: block; color: #1d2126; font-size: 8.6pt; }
+.step { background: #fff; border: 0.35mm solid var(--navy); border-radius: 1.2mm; padding: 1.3mm 1.8mm 1.5mm 1.8mm; position: relative; }
+.step .t { font-weight: 700; color: var(--navy); font-size: 9.2pt; }
+.step .d { font-size: 7.9pt; margin-top: 0.4mm; }
+.step:not(.last)::after { content: "\2192"; position: absolute; right: -2.3mm; top: 50%; transform: translateY(-50%); color: var(--navy); font-size: 9pt; font-weight: 700; background: #fdfdfc; line-height: 1; z-index: 2; }
+.ki { margin-top: 1.2mm; }
+.ki .k0 { font-size: 7.6pt; font-weight: 700; color: var(--orange); align-self: start; padding-top: 0.6mm; }
+.ki .k { font-size: 7.6pt; color: var(--orange); border-top: 0.5mm solid var(--orange); padding-top: 0.6mm; text-align: left; }
+.ki .k.none { border-top-color: transparent; }
+
+/* B Matrix */
+.m { display: grid; grid-template-columns: var(--cols); column-gap: 2mm; align-items: center; border-bottom: 0.2mm solid var(--line); padding: 0.7mm 0; }
+.m .n { font-size: 8.4pt; font-weight: 700; line-height: 1.15; }
+.m .n span { display: block; font-weight: 400; color: #5a626a; font-size: 7.3pt; }
+.m .c { display: flex; justify-content: center; }
+.dot { width: 3.4mm; height: 3.4mm; border-radius: 50%; border: 0.45mm solid var(--navy); }
+.dot.f { background: var(--navy); }
+.m.wall .n { border-left: 0.9mm solid var(--orange); padding-left: 1.5mm; margin-left: -2.4mm; }
+.m.wall .n span { color: var(--orange); font-weight: 600; }
+.bar { display: grid; grid-template-columns: var(--cols); column-gap: 2mm; align-items: center; margin-top: 1.3mm; }
+.bar .n { font-size: 8.8pt; font-weight: 700; color: var(--orange); line-height: 1.15; }
+.bar .n span { display: block; font-weight: 400; font-size: 7.3pt; color: #5a626a; }
+.bar .b { grid-column: 2 / span 6; background: var(--orange); color: #fff; font-weight: 700; font-size: 8.8pt; padding: 1.5mm 3mm; border-radius: 1mm; display: flex; justify-content: space-between; gap: 4mm; }
+.bar .b i { font-style: normal; font-weight: 400; }
+.bar.tr .n { color: var(--navy); }
+.bar.tr .b { background: var(--navy); }
+.legend { font-size: 7.4pt; color: #5a626a; display: inline-flex; gap: 4mm; align-items: center; margin-left: 4mm; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.legend .dot { display: inline-block; width: 2.6mm; height: 2.6mm; vertical-align: -0.3mm; margin-right: 1mm; }
+
+/* C Wertkette */
+.sup { display: grid; grid-template-columns: 62mm 1fr; column-gap: 2mm; background: #efeeea; padding: 0.9mm 2mm; margin-bottom: 0.8mm; font-size: 8.2pt; align-items: baseline; }
+.sup b { font-size: 8.4pt; }
+.sup mark { background: none; color: var(--orange); font-weight: 700; }
+.prim { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 0.6mm; margin-top: 1.2mm; }
+.pv { background: #dbe3ee; padding: 1.5mm 5mm 1.6mm 6.5mm; clip-path: polygon(0 0, calc(100% - 4mm) 0, 100% 50%, calc(100% - 4mm) 100%, 0 100%, 4mm 50%); min-height: 15.5mm; }
+.pv.first { background: var(--navy); color: #fff; clip-path: polygon(0 0, calc(100% - 4mm) 0, 100% 50%, calc(100% - 4mm) 100%, 0 100%); padding-left: 3mm; }
+.pv .t { font-weight: 700; font-size: 8.8pt; color: var(--navy); }
+.pv.first .t { color: #fff; }
+.pv .d { font-size: 7.6pt; margin-top: 0.4mm; }
+.pv .s { font-size: 7pt; font-weight: 700; margin-top: 0.4mm; color: var(--navy); }
+.pv.first .s { color: #cfd9ea; }
+
+.foot { margin-top: auto; border-top: 0.2mm solid var(--line); padding-top: 0.9mm; font-size: 6.2pt; color: #5a626a; line-height: 1.3; }
+.foot b { color: #1d2126; }
+</style>
+<style id="mu-nav-css">#mu-back{position:fixed;top:14px;right:24px;z-index:10;font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:700;color:#c8641e;border:1.5px solid #c8641e;background:#fff;border-radius:7px;padding:10px 14px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.08)}#mu-back:hover{background:#fdebd8}@media print{#mu-back{display:none}}</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div class="page" id="page">
+
+  <div>
+    <h1>Die Redaktion ist an jedem Schritt verzahnt, die KI-Adoption läuft quer durch alle Schritte</h1>
+    <div class="sub">Sechs Schritte des redaktionellen Prozesses, die Schnittstellen zu den anderen Bereichen und die Wertkette des Hauses nach Porter. Darstellung von aussen, Stand November 2026.</div>
+  </div>
+
+  <div>
+    <div class="lab">A · Der redaktionelle Prozess</div>
+    <div class="row">
+      <div class="who"><b>Redaktion des Hauses</b>Chefredaktion, Ressorts, Newsroom, Korrespondenten, Visuals, Korrektorat</div>
+      <div class="step"><div class="t">1 Planen</div><div class="d">Newsroom-Sitzung, Themen, Blattplanung</div></div>
+      <div class="step"><div class="t">2 Recherchieren</div><div class="d">Schreiben in Ressorts, Korrespondenten, Archiv</div></div>
+      <div class="step"><div class="t">3 Visualisieren</div><div class="d">Grafik, Daten, Bild, Video, Audio</div></div>
+      <div class="step"><div class="t">4 Prüfen</div><div class="d">Gegenlesen, Korrektorat, Recht</div></div>
+      <div class="step"><div class="t">5 Publizieren</div><div class="d">Digital zuerst, danach Print</div></div>
+      <div class="step last"><div class="t">6 Ausspielen</div><div class="d">App, Newsletter, Podcast, Analytics. Rückfluss zu 1</div></div>
+    </div>
+    <div class="row ki">
+      <div class="k0">KI heute schon im Ablauf</div>
+      <div class="k none"></div>
+      <div class="k">Archivwerkzeug</div>
+      <div class="k">Bildempfehlung</div>
+      <div class="k">KI-Korrektur schlägt vor, ein Mensch entscheidet</div>
+      <div class="k none"></div>
+      <div class="k">KI-Archiv-Assistent, Empfehlungen</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="lab">B · Verzahnung mit den anderen Bereichen
+      <span class="legend"><span><span class="dot f"></span>feste Schnittstelle im Tagesgeschäft</span><span><span class="dot"></span>fallweise</span><span>Spalten = Schritte 1 bis 6</span></span>
+    </div>
+    <div class="m"><div class="n">Produkte und Technologie<span>Redaktionssystem, Website, Apps, Daten</span></div>
+      <div class="c"></div><div class="c"><div class="dot f"></div></div><div class="c"><div class="dot"></div></div><div class="c"></div><div class="c"><div class="dot f"></div></div><div class="c"><div class="dot f"></div></div></div>
+    <div class="m"><div class="n">Nutzermarkt<span>Abo, Paywall, Newsletter, Premium-Abo</span></div>
+      <div class="c"><div class="dot"></div></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"><div class="dot f"></div></div><div class="c"><div class="dot f"></div></div></div>
+    <div class="m wall"><div class="n">Werbemarkt (eigene Vermarkter)<span>getrennt von der Redaktion, gekennzeichnet</span></div>
+      <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"><div class="dot f"></div></div><div class="c"><div class="dot"></div></div></div>
+    <div class="m"><div class="n">Service und Logistik<span>Kundenservice, Zustellung, Leserpost</span></div>
+      <div class="c"><div class="dot"></div></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"><div class="dot f"></div></div></div>
+    <div class="m"><div class="n">Generalsekretariat und Recht<span>Medienrecht, Persönlichkeitsschutz</span></div>
+      <div class="c"></div><div class="c"><div class="dot"></div></div><div class="c"></div><div class="c"><div class="dot f"></div></div><div class="c"></div><div class="c"></div></div>
+    <div class="m"><div class="n">Personal<span>Rekrutierung, Weiterbildung</span></div>
+      <div class="c"></div><div class="c"><div class="dot f"></div></div><div class="c"><div class="dot"></div></div><div class="c"></div><div class="c"></div><div class="c"></div></div>
+    <div class="m"><div class="n">Druck und Zustellung durch Dritte<span>Druckerei, Frühzustellung, Post</span></div>
+      <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"><div class="dot f"></div></div><div class="c"><div class="dot f"></div></div></div>
+    <div class="m"><div class="n">Veranstaltungen, Netzwerk, Magazin, Shop<span>Podien mit Redaktoren, Sonderhefte</span></div>
+      <div class="c"></div><div class="c"><div class="dot"></div></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"><div class="dot f"></div></div></div>
+    <div class="bar tr">
+      <div class="n">Vier Tribes<span>Produktentwicklung, seit 2025</span></div>
+      <div class="b"><span>verzahnen Redaktion, Vermarktung und Technologie</span><i>belegt: Inhaltliche Weiterentwicklung des Produkts (Chefredaktion) · Growth</i></div>
+    </div>
+    <div class="bar">
+      <div class="n">AI Adoption & Enablement<span>neue Stelle im Strategieteam</span></div>
+      <div class="b"><span>Überblick · Prüfstandards · Messung · Einführung</span><i>quer durch alle sechs Schritte und alle Bereiche</i></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="lab">C · Wertkette des Hauses nach Porter <em>oben Unterstützungsprozesse, unten Hauptprozesse</em></div>
+    <div class="sup"><b>Führung und Strategie</b><div>Verwaltungsrat, Geschäftsleitung, Generalsekretariat, Recht, Strategie mit <mark>AI Adoption & Enablement</mark></div></div>
+    <div class="sup"><b>Finanzen, Einkauf, Infrastruktur</b><div>Controlling, Einkauf, Liegenschaften, Beteiligungen</div></div>
+    <div class="sup"><b>Personal</b><div>Personal- und Organisationsentwicklung, Weiterbildung, AI Champions</div></div>
+    <div class="sup"><b>Technologie und Daten</b><div>Redaktionssystem, Web und Apps, Datenplattform, KI-Plattform</div></div>
+    <div class="prim">
+      <div class="pv first"><div class="t">Journalismus</div><div class="d">Tageszeitung, Sonntagstitel, Magazin, Fachtitel</div><div class="s">Schritte 1 bis 4</div></div>
+      <div class="pv"><div class="t">Produktion</div><div class="d">Digital zuerst, Print mit Druck bei Dritten</div><div class="s">Schritt 5</div></div>
+      <div class="pv"><div class="t">Distribution</div><div class="d">Website, Apps, Newsletter, E-Paper, Zustellung</div><div class="s">Schritt 6</div></div>
+      <div class="pv"><div class="t">Lesermarkt</div><div class="d">Abo, Paywall, Premium-Abo, Auslandsmarkt</div></div>
+      <div class="pv"><div class="t">Werbemarkt</div><div class="d">eigene Vermarkter</div></div>
+      <div class="pv"><div class="t">Service, Zusatzgeschäfte</div><div class="d">Kundenservice, Veranstaltungen, Netzwerk, Shop</div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>Quellen.</b> Organigramm der Geschäftsleitung 2025 und Medienmitteilungen des Hauses · Interview des Anbieters des Redaktionssystems · WAN-IFRA, 23.04.2026 · Medienmitteilung des Hauses zum KI-Archiv-Assistenten, Oktober 2026 · Geschäftsbericht 2025, S. 14 (neue Organisationsform) · Tribes: Gespräche November 2026 und Stelleninserate des Hauses 2026 · Stellenprofil, September 2026.
+    <b>Einordnung.</b> Schnittstellen-Punkte und Einteilung in Haupt- und Unterstützungsprozesse: eigene Einordnung, keine Angabe des Hauses. Zwei der vier Tribes sind namentlich belegt. Marcelo Caballero.
+  </div>
+</div>
+<script>
+(function () {
+  var page = document.getElementById("page");
+  var root = document.documentElement;
+  function fit() {
+    var w = page.offsetWidth, h = page.offsetHeight;
+    var cw = root.clientWidth, ch = root.clientHeight;
+    var s = Math.min(cw / w, ch / h);
+    if (!(s > 0)) { s = 1; }
+    root.style.setProperty("--deck-s", String(s));
+    root.style.setProperty("--deck-x", String((cw - w * s) / 2) + "px");
+    root.style.setProperty("--deck-y", String((ch - h * s) / 2) + "px");
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  fit();
+})();
+</script>
+<a id="mu-back" href="./index.html" title="Zurück zur Startseite">Übersicht</a>
+</body>
+</html>
