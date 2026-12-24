@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>JobCloud, an outside view. Work sample, Marcelo Caballero, 18.12.2026</title>
+<link rel="stylesheet" href="../assets/fonts_v7_241226_2026.css">
+<style>
+
+
+
+
+
+
+html{background:#e9e9e7}
+body{margin:0;padding:40px 0}
+.deck{display:flex;flex-direction:column;align-items:center;gap:40px}
+.sl{position:relative;width:1920px;height:1080px;transform-origin:top left}
+section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.18);margin:0}
+section *{box-sizing:border-box}
+p,h1{margin:0}
+a.ref{color:inherit;text-decoration:none}
+@media print{html{background:none}body{padding:0}.deck{gap:0}.sl{transform:none!important;margin:0!important}section{box-shadow:none;page-break-after:always}@page{size:1920px 1080px;margin:0}}
+body { font-family: 'Fira Sans', Arial, sans-serif; color: #1d2126; }
+section { background: #fdfdfc; padding: 56px 112px 160px; display: flex; flex-direction: column; }
+
+/* ---------- Anatomy shared by every content slide ---------- */
+.kicker { font-size: 19px; letter-spacing: 2px; color: #5b6168; font-weight: 600; }
+.sticker { position: absolute; right: 112px; top: 46px; display: flex; align-items: center; border: 2px solid #1b6f6a; background: #fdfdfc; }
+.st-on { font-size: 17px; font-weight: 700; color: #fdfdfc; background: #1b6f6a; padding: 5px 12px; white-space: nowrap; }
+.st-off { font-size: 17px; font-weight: 700; color: #1b6f6a; padding: 5px 12px; white-space: nowrap; }
+h1.t { font-family: 'Bitter', Georgia, serif; font-size: 40px; line-height: 1.22; font-weight: 700; color: #1d2126; margin-top: 18px; }
+.sub { font-size: 23px; line-height: 1.35; color: #5b6168; margin-top: 10px; width: 1560px; }
+.body { flex: 1; margin-top: 22px; min-height: 0; }
+.folge { position: absolute; left: 112px; bottom: 100px; width: 1696px; display: flex; flex-direction: column; }
+.folbar { width: 56px; height: 3px; background: #1b6f6a; margin-bottom: 12px; }
+.folge-t { font-family: 'Bitter', Georgia, serif; font-size: 27px; font-weight: 700; color: #1d2126; }
+.foot { position: absolute; left: 112px; bottom: 26px; width: 1640px; font-size: 15px; line-height: 1.3; color: #5b6168; }
+.num { position: absolute; right: 112px; bottom: 26px; width: 50px; text-align: right; font-size: 15px; color: #5b6168; }
+.ref { color: #1b6f6a; font-weight: 700; text-decoration: none; }
+.ref-l { color: #cfe6e3; font-weight: 700; text-decoration: none; }
+.c-teal { color: #1b6f6a; }
+.c-red { color: #b4423a; }
+.c-ink { color: #1d2126; }
+.c-mute { color: #5b6168; }
+.c-light { color: #fdfdfc; }
+.c-soft { color: #cfe6e3; }
+
+/* ---------- Cover ---------- */
+.kcover { padding: 96px 128px; }
+h1.kc-h { font-family: 'Bitter', Georgia, serif; font-size: 74px; line-height: 1.12; font-weight: 700; color: #1d2126; margin-top: 36px; width: 1500px; }
+.kc-q { font-family: 'Bitter', Georgia, serif; font-style: italic; font-size: 31px; color: #3b4048; margin-top: 30px; border-left: 5px solid #1b6f6a; padding: 8px 20px; background: #f1f2f3; width: 1400px; box-sizing: border-box; }
+.kc-src { font-size: 23px; line-height: 1.45; font-weight: 600; margin-top: 58px; width: 1400px; }
+.kc-meta { position: absolute; left: 128px; bottom: 128px; width: 900px; font-size: 22px; font-weight: 600; }
+.kc-fn { position: absolute; left: 128px; bottom: 44px; width: 1500px; font-size: 17px; line-height: 1.45; color: #5b6168; }
+
+/* ---------- How I know this: six facts ---------- */
+.craft { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 56px; margin-top: 26px; }
+.ct { border-top: 3px solid #1d2126; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.ct-num { font-family: 'Bitter', Georgia, serif; font-size: 60px; font-weight: 700; line-height: 1.05; color: #1d2126; }
+.ct-k { font-size: 17px; font-weight: 700; letter-spacing: 1.5px; color: #1b6f6a; }
+.ct-t { font-size: 21px; line-height: 1.4; color: #3b4048; }
+
+/* ---------- The message: six chapters in three steps ---------- */
+.map { display: flex; align-items: stretch; margin-top: 14px; }
+.phase { display: flex; flex-direction: column; gap: 10px; }
+.phase-lab { font-size: 17px; font-weight: 700; letter-spacing: 2px; }
+.pcards { display: flex; gap: 20px; flex: 1; }
+.pcard { width: 250px; box-sizing: border-box; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; min-height: 440px; }
+.pc-problem { border-top: 4px solid #b4423a; }
+.pc-answer { border-top: 4px solid #1b6f6a; }
+.pc-start { border-top: 4px solid #8f5a10; }
+.p-n { font-size: 17px; font-weight: 700; letter-spacing: 1.5px; color: #5b6168; }
+.p-txt { font-family: 'Bitter', Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: #1d2126; }
+.p-key { font-family: 'Bitter', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1.05; margin-top: auto; }
+.p-cap { font-size: 18px; line-height: 1.35; color: #5b6168; min-height: 74px; }
+.k-problem { color: #b4423a; }
+.k-answer { color: #1b6f6a; }
+.k-start { color: #8f5a10; }
+.parrow { align-self: center; margin: 0 10px; width: 44px; height: 22px; background: #5b6168; }
+
+/* ---------- Chart slides: chart left, side panel right ---------- */
+.grow { display: grid; grid-template-columns: 1000px 1fr; gap: 60px; }
+.gside { display: flex; flex-direction: column; }
+.gbig { font-family: 'Bitter', Georgia, serif; font-size: 140px; font-weight: 700; line-height: 1; }
+.gbt { font-size: 24px; line-height: 1.35; margin-top: 12px; color: #1d2126; }
+.gcl { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: #5b6168; margin-top: 18px; }
+.gbar-on { margin-top: 6px; background: #1b6f6a; padding: 9px 14px; }
+.gbar-off { margin-top: 6px; background: #fbf0ee; border: 3px dashed #b4423a; padding: 6px 11px; }
+.gbar-t { font-size: 19px; font-weight: 600; }
+.gnote { font-size: 19px; line-height: 1.4; color: #5b6168; margin-top: 18px; }
+
+/* The funnel, drawn to scale */
+.fun { position: relative; width: 1000px; height: 500px; }
+.fun svg { position: absolute; left: 0; top: 0; }
+.lb { position: absolute; white-space: nowrap; }
+.lbw { position: absolute; }
+.l-cap { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; }
+.l-big { font-family: 'Bitter', Georgia, serif; font-size: 64px; font-weight: 700; line-height: 1; }
+.l-txt { font-size: 19px; }
+.l-sm { font-size: 15px; line-height: 1.35; }
+.nb {
+  position: absolute; left: 800px; width: 200px; height: 130px; box-sizing: border-box;
+  background: #fbf0ee; border: 3px dashed #b4423a; padding: 10px 14px;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+}
+.nb-n { font-size: 21px; font-weight: 700; color: #b4423a; }
+.nb-t { font-size: 16px; line-height: 1.3; color: #7a2c26; }
+
+/* The data sets */
+.dts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px; margin-top: 10px; }
+.dt { border-top: 4px solid #1b6f6a; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; min-height: 400px; }
+.dt-off { border-top: 4px dashed #b4423a; }
+.dt-num { font-family: 'Bitter', Georgia, serif; font-size: 68px; font-weight: 700; line-height: 1.05; color: #1b6f6a; }
+.dt-k { font-size: 17px; font-weight: 700; letter-spacing: 1.5px; color: #1d2126; }
+.dt-t { font-size: 21px; line-height: 1.4; color: #3b4048; }
+.dt-q { font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #5b6168; margin-top: auto; }
+.dt-a { font-family: 'Bitter', Georgia, serif; font-size: 34px; font-weight: 700; color: #1d2126; }
+.dt-off .dt-num { color: #b4423a; }
+.dt-off .dt-a { color: #b4423a; }
+.cav { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 30px; }
+.cav-k { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: #5b6168; }
+.cav-t { font-size: 20px; line-height: 1.4; color: #3b4048; margin-top: 4px; }
+
+/* The change chart */
+.leg { display: flex; gap: 36px; align-items: center; }
+.leg-i { display: flex; gap: 10px; align-items: center; }
+.sw-m { width: 18px; height: 18px; background: #3b4048; }
+.sw-r { width: 18px; height: 18px; background: #1b6f6a; }
+.leg-t { font-size: 17px; font-weight: 600; color: #3b4048; }
+.chg { position: relative; width: 1000px; height: 500px; margin-top: 8px; }
+.chg svg { position: absolute; left: 0; top: 0; }
+.ax { font-size: 15px; color: #5b6168; text-align: right; width: 60px; }
+.bv { font-size: 19px; font-weight: 700; text-align: center; width: 100px; }
+.gy2 { font-size: 21px; font-weight: 700; text-align: center; width: 240px; color: #1d2126; }
+.gd { font-size: 17px; font-weight: 700; text-align: center; width: 280px; }
+.dv { font-size: 19px; font-weight: 700; }
+.read { font-size: 17px; line-height: 1.4; color: #3b4048; margin-top: 8px; width: 1000px; }
+.calc { margin-top: 8px; border-top: 2px solid #1d2126; }
+.crow { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #c9ccd1; }
+.c-l { font-size: 19px; color: #3b4048; }
+.c-v { font-size: 22px; font-weight: 700; color: #1d2126; white-space: nowrap; }
+
+/* The fall of 2025, split into the market's part and JobCloud's own */
+.sw-o { width: 18px; height: 18px; background: #b4423a; }
+.split { display: flex; margin-top: 6px; }
+.sp-m { flex: 40; background: #3b4048; padding: 10px 12px; }
+.sp-o { flex: 39; background: #b4423a; padding: 10px 12px; }
+.sp-t { font-size: 19px; font-weight: 700; white-space: nowrap; }
+
+/* ---------- Chapter openers: narrower title, mini map top right ---------- */
+.op h1.t { width: 1480px; }
+.op .sub { width: 1480px; }
+.mm { position: absolute; right: 112px; top: 96px; width: 180px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mm-cap { font-size: 13px; line-height: 1.25; letter-spacing: 1px; font-weight: 700; color: #5b6168; text-align: center; }
+
+/* ---------- The platform map ---------- */
+.pm { position: relative; width: 1696px; height: 640px; }
+.pm svg { position: absolute; left: 0; top: 0; }
+.pb { position: absolute; box-sizing: border-box; padding: 10px 12px; background: #fdfdfc; border-top: 3px solid #1b6f6a; display: flex; flex-direction: column; gap: 3px; }
+.pb-out { border-top: 3px solid #9aa0a6; }
+.pb-c { background: #1b6f6a; border-top: none; color: #fdfdfc; }
+.pb-k { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; }
+.pb-t { font-size: 15.5px; line-height: 1.3; color: #3b4048; }
+.pb-c .pb-t { color: #e6f1f0; }
+.pb-c .pb-k { color: #fdfdfc; }
+.al { position: absolute; font-size: 14px; line-height: 1.25; font-weight: 600; white-space: nowrap; background: #fdfdfc; padding: 1px 5px; }
+.al-m { color: #9a6310; }
+.al-d { color: #2b5f8e; }
+.al-g { color: #2f7d4f; }
+.al-r { color: #b4423a; }
+.al-s { color: #5b6168; }
+.lg { position: absolute; left: 0; top: 470px; width: 230px; display: flex; flex-direction: column; gap: 6px; }
+.lg-r { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3b4048; }
+.lg-m { width: 34px; height: 3px; background: #c8841a; }
+.lg-d { width: 34px; height: 0; border-top: 3px dashed #2b5f8e; }
+.lg-g { width: 34px; height: 5px; background: #2f7d4f; opacity: .55; }
+.lg-x { width: 34px; height: 0; border-top: 3px dashed #b4423a; }
+
+/* ---------- Three panels, same scale ---------- */
+.p3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.pp { border-top: 3px solid #1d2126; padding-top: 10px; }
+.pp-k { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: #5b6168; }
+.pp-t { font-size: 19px; line-height: 1.35; color: #1d2126; margin-top: 4px; min-height: 52px; }
+.pp-c { position: relative; width: 300px; height: 250px; margin-top: 8px; }
+.pp-c svg { position: absolute; left: 0; top: 0; }
+.pp-n { font-size: 15px; line-height: 1.35; color: #5b6168; margin-top: 8px; }
+.quote { font-family: 'Bitter', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #1d2126; border-left: 5px solid #1b6f6a; padding: 6px 18px; background: #f1f2f3; margin-top: 10px; }
+
+/* ---------- Four tiles ---------- */
+.t4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.tl { border-top: 3px solid #1d2126; padding-top: 12px; display: flex; flex-direction: column; gap: 6px; min-height: 420px; }
+.tl-k { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: #5b6168; }
+.tl-n { font-family: 'Bitter', Georgia, serif; font-size: 62px; font-weight: 700; line-height: 1.05; color: #1b6f6a; }
+.tl-h { font-size: 20px; font-weight: 700; line-height: 1.3; color: #1d2126; }
+.tl-t { font-size: 18px; line-height: 1.4; color: #3b4048; }
+.tl-q { font-size: 15px; line-height: 1.35; color: #5b6168; margin-top: auto; }
+
+/* ---------- Horizontal bars (people, boards) ---------- */
+.hb { position: relative; width: 1000px; height: 500px; }
+.hb svg { position: absolute; left: 0; top: 0; }
+.hl { position: absolute; font-size: 17px; line-height: 1.25; color: #1d2126; }
+.hv { position: absolute; font-size: 17px; font-weight: 700; color: #1d2126; }
+.hs { position: absolute; font-size: 14px; color: #5b6168; }
+
+/* ---------- 22 squares ---------- */
+.sq { display: grid; grid-template-columns: repeat(11, 56px); gap: 10px; margin-top: 10px; }
+.s1 { width: 56px; height: 56px; background: #1b6f6a; }
+.s2 { width: 56px; height: 56px; background: #cfe6e3; }
+.s3 { width: 56px; height: 56px; box-sizing: border-box; border: 3px dashed #b4423a; background: #fbf0ee; }
+.sq-leg { display: flex; gap: 28px; margin-top: 12px; }
+.sq-li { display: flex; gap: 8px; align-items: center; font-size: 16px; color: #3b4048; }
+.s1s, .s2s, .s3s { width: 18px; height: 18px; }
+.s1s { background: #1b6f6a; } .s2s { background: #cfe6e3; } .s3s { box-sizing: border-box; border: 2px dashed #b4423a; background: #fbf0ee; }
+
+/* ---------- Decisions table and timeline ---------- */
+.dec { width: 1000px; border-top: 2px solid #1d2126; }
+.dr { display: grid; grid-template-columns: 60px 310px 150px 270px 150px; gap: 0 14px; align-items: start; padding: 8px 0; border-bottom: 1px solid #c9ccd1; }
+.dh { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #5b6168; }
+.d1 { font-family: 'Bitter', Georgia, serif; font-size: 26px; font-weight: 700; color: #1b6f6a; }
+.d2 { font-size: 17px; font-weight: 700; color: #1d2126; line-height: 1.25; }
+.d3 { font-size: 16px; color: #3b4048; line-height: 1.3; }
+.d4 { font-size: 15px; color: #3b4048; line-height: 1.25; }
+.d5 { font-size: 18px; font-weight: 700; color: #1d2126; text-align: right; }
+.tlx { position: relative; width: 1000px; height: 500px; }
+.tlx svg { position: absolute; left: 0; top: 0; }
+.tq { position: absolute; width: 230px; }
+.tq-k { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: #1b6f6a; }
+.tq-t { font-size: 16.5px; line-height: 1.35; color: #3b4048; margin-top: 4px; }
+.tq-1 .tq-k { color: #b4423a; }
+
+/* ---------- Two columns of lines ---------- */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.li-k { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: #5b6168; }
+.li { font-size: 19px; line-height: 1.4; color: #1d2126; padding: 9px 0; border-bottom: 1px solid #c9ccd1; }
+.li b { color: #1b6f6a; }
+
+/* ---------- Close ---------- */
+.six { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; margin-top: 20px; }
+.sx { border-top: 3px solid #1d2126; padding-top: 10px; }
+.sx-n { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; color: #5b6168; }
+.sx-v { font-family: 'Bitter', Georgia, serif; font-size: 44px; font-weight: 700; line-height: 1.05; color: #1b6f6a; margin-top: 6px; }
+.sx-t { font-size: 17px; line-height: 1.35; color: #3b4048; margin-top: 6px; }
+
+/* ---------- Dividers, agenda, executive summary, conclusion ---------- */
+.div { padding: 96px 128px; }
+.dv-k { font-size: 19px; letter-spacing: 2px; color: #5b6168; font-weight: 600; }
+.dv-row { display: grid; grid-template-columns: 1100px 1fr; gap: 80px; margin-top: 40px; align-items: start; }
+.dv-n { font-family: 'Bitter', Georgia, serif; font-size: 160px; font-weight: 700; line-height: 0.95; color: #1b6f6a; }
+.dv-t { font-family: 'Bitter', Georgia, serif; font-size: 54px; font-weight: 700; line-height: 1.15; color: #1d2126; margin-top: 18px; }
+.dv-q { font-size: 26px; line-height: 1.4; color: #5b6168; margin-top: 22px; }
+.dv-a { font-family: 'Bitter', Georgia, serif; font-size: 29px; line-height: 1.35; color: #1d2126; margin-top: 34px; border-left: 5px solid #1b6f6a; padding: 6px 22px; }
+.dv-s { font-size: 19px; color: #5b6168; margin-top: 26px; letter-spacing: 1px; font-weight: 600; }
+.dv-map { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; }
+.ag { margin-top: 20px; border-top: 2px solid #1d2126; }
+.ag-r { display: grid; grid-template-columns: 70px 560px 1fr 120px; gap: 0 24px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #c9ccd1; }
+.ag-n { font-family: 'Bitter', Georgia, serif; font-size: 30px; font-weight: 700; color: #1b6f6a; }
+.ag-t { font-size: 21px; font-weight: 700; color: #1d2126; line-height: 1.25; }
+.ag-a { font-size: 18px; color: #3b4048; line-height: 1.3; }
+.ag-s { font-size: 16px; color: #5b6168; text-align: right; }
+.ex { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 18px; }
+.ex p { font-size: 20.5px; line-height: 1.45; color: #1d2126; margin-bottom: 16px; }
+.ex-rec { background: #1b6f6a; color: #fdfdfc; padding: 18px 24px; }
+.ex-rec p { color: #fdfdfc; margin-bottom: 0; }
+.ex-k { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 8px; }
+.co { display: flex; gap: 14px; margin-top: 26px; }
+.co-s { flex: 1; border-top: 4px solid #1b6f6a; padding-top: 10px; }
+.co-n { font-family: 'Bitter', Georgia, serif; font-size: 34px; font-weight: 700; color: #1b6f6a; }
+.co-t { font-size: 17.5px; line-height: 1.35; color: #1d2126; margin-top: 6px; }
+.co-end { font-family: 'Bitter', Georgia, serif; font-size: 40px; line-height: 1.3; font-weight: 700; color: #1d2126; margin-top: 56px; width: 1600px; }
+
+/* spacing adjustments on slides 8, 16, 20, 25, 26 */
+#ch2-peers .pp-c{height:258px}
+#ch3-systems .folge{bottom:122px}
+#ch6-capture .gbt{margin-top:6px}#ch6-capture .gcl{margin-top:10px}#ch6-capture .crow{padding:6px 0}#ch6-capture .gnote{margin-top:10px}
+#ch5-bench .tl{gap:3px;padding-top:8px}#ch5-bench .body{margin-top:12px}
+</style>
+<script>
+function fit(){var s=Math.min(1,(window.innerWidth-48)/1920);document.querySelectorAll(".sl").forEach(function(w){w.style.transform="scale("+s+")";w.style.marginBottom=(-1080*(1-s))+"px";w.style.marginRight=(-1920*(1-s))+"px";});}
+window.addEventListener("resize",fit);window.addEventListener("load",fit);
+</script></head>
+<body><div class="deck">
+<!-- slide 1: cover -->
+<div class="sl"><section id="cover" class="kcover">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<h1 class="kc-h">Where AI enablement can matter most at JobCloud</h1>
+<p class="kc-q">What happens after the application, and who at JobCloud could find out?</p>
+<p class="kc-src">A work sample for the conversation about the AI Enablement Manager role: JobCloud read from outside, from public sources and own data, with every claim traced to its source.</p>
+<p class="kc-meta">Marcelo Caballero · 17.12.2026</p>
+<p class="kc-fn">Own analysis of public sources and own data. No internal data of JobCloud. The figures show what is published. They say nothing about internal plans, reasons or the work of individual people. Every mark on a slide leads to its source.</p>
+<p class="num">1</p>
+</section></div>
+
+<!-- slide 2: exec -->
+<div class="sl"><section id="exec">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Executive summary</p><p class="st-off">One page</p></div>
+<h1 class="t">JobCloud does not know whether its ads lead to hires. Nobody does. The people who could find out already talk to the employers every day, and that is where AI enablement starts</h1>
+<div class="body"><div class="ex">
+<div>
+<p>JobCloud is Switzerland’s largest seller of job ads, owned half by TX Group and half by Ringier, and run for dividends: CHF 150.5 million paid out against CHF 123.2 million of attributable net income in 2022 to 2025. It earns on one side only, the employers and staffing agencies who pay for days online, while 5.5 million applications a year flow through its boards for free. Revenue fell from CHF 138.0 million in 2022 to CHF 112.2 million in 2025.</p>
+<p>The owners explain the fall with the cycle. The index does not. In 2025 the Swiss Job Market Index fell 4.0&#160;% and JobCloud’s revenue 7.9&#160;%. Public figures cannot say what explains the gap, and it continued into 2026 with a flat market and revenue down another 3.7&#160;%. The pressure behind it is public: 51 of 57 other Swiss boards undercut the CHF 650 entry price at a median of CHF 370, three rivals sell whole networks with one order, one applicant tracking system, the recruiting software employers post from, feeds a rival for free by default, the federal job portal job-room.ch draws 2.5 million visits a month, and two thirds of surveyed job seekers already use AI to search.</p>
+<p>What JobCloud lacks is not data. It holds four data sets nobody else in Switzerland has. It lacks the one number that turns time online into a result the employer will pay for: whether the ad led to a hire. No public source counts it, not JobCloud, not the employers as a series, not the public employment service. SEEK and Indeed, which raised revenue per ad 14 to 17&#160;% on falling volumes, did it by pricing value, and JobCloud’s own engineering job ads say it must move from paying for days to paying for performance. That move is impossible without the hire.</p>
+</div>
+<div>
+<p>The way to the hire runs through people JobCloud already employs. 107 of its 251 visible staff, 42.6&#160;%, work in sales and sales support, 41 of them hold the employer relationship by title, and four connected applicant tracking systems can carry the answer back. This is the group with the most revenue contact and the least published AI support: no public statement on tools, training or targets exists for it. Even SEEK, Indeed, REA and LinkedIn publish AI results from engineering only. A measured sales-side baseline would be a first.</p>
+<div class="ex-rec"><p class="ex-k">MY RECOMMENDATION</p><p>Start AI enablement where the money and the missing number are. A four-week task baseline in sales, sales operations and service, then training for all with completion tracking, measured against the two levels the peers publish: over 85&#160;% of staff using the internal AI tools at SEEK, 88&#160;% of staff with the AI training completed at REA. In parallel, the pilot that captures the hire: willing employers and one of the four connected applicant tracking systems, which returns one answer to JobCloud, whether the application led to a hire. Everything is documented for the EU AI Act, whose rules for high-risk systems apply from 2 December 2027. The first month is a measurement, not a tool.</p></div>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">The nine chapters behind this page.</p></div>
+<p class="foot">Every figure on this page is sourced on the chapter slide where it appears. Public sources and own data only, no internal data of JobCloud.</p>
+<p class="num">2</p>
+</section></div>
+
+<!-- slide 3: agenda -->
+<div class="sl"><section id="agenda">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Agenda</p><p class="st-off">Nine chapters</p></div>
+<h1 class="t">The nine questions this deck answers, in the order they build on each other</h1>
+<p class="sub">Each chapter answers one question. The answers, read in order, are the message.</p>
+<div class="body"><div class="ag"><div class="ag-r"><p class="ag-n">1</p><p class="ag-t">How JobCloud earns its money</p><p class="ag-a">The flow of information stops after the application, at the most valuable point.</p><p class="ag-s">5</p></div><div class="ag-r"><p class="ag-n">2</p><p class="ag-t">What JobCloud sells, and at what price</p><p class="ag-a">That move needs an outcome JobCloud does not have.</p><p class="ag-s">7 to 8</p></div><div class="ag-r"><p class="ag-n">3</p><p class="ag-t">Why revenue falls faster than the market</p><p class="ag-a">Revenue falls faster than the index, and public figures cannot say why. The decline sits with the employers who pay.</p><p class="ag-s">10 to 11</p></div><div class="ag-r"><p class="ag-n">4</p><p class="ag-t">Where the employers’ ads also go, and what they cost there</p><p class="ag-a">The employer’s answer on whether it worked has not.</p><p class="ag-s">13 to 14</p></div><div class="ag-r"><p class="ag-n">5</p><p class="ag-t">Where the job seekers start their search</p><p class="ag-a">The first step moves to job-room.ch, jobagent.ch and AI assistants. What does not move is the relationship with the employer who pays.</p><p class="ag-s">16</p></div><div class="ag-r"><p class="ag-n">6</p><p class="ag-t">The number nobody holds: did the ad lead to a hire</p><p class="ag-a">It can be captured without building anything new: one question to the employer, returned through recruiting software JobCloud already connects to.</p><p class="ag-s">18 to 20</p></div><div class="ag-r"><p class="ag-n">7</p><p class="ag-t">Who inside JobCloud talks to the employers: 107 of 251</p><p class="ag-a">The lever is not a new team.</p><p class="ag-s">22 to 23</p></div><div class="ag-r"><p class="ag-n">8</p><p class="ag-t">What is known about AI inside JobCloud, and what the peers show</p><p class="ag-a">JobCloud has to build its own baseline, and that is an enablement manager’s job.</p><p class="ag-s">25 to 26</p></div><div class="ag-r"><p class="ag-n">9</p><p class="ag-t">The first year of AI enablement at JobCloud</p><p class="ag-a">The first month is a measurement, not a tool.</p><p class="ag-s">28 to 29</p></div></div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Chapter 1. How JobCloud earns its money.</p></div>
+<p class="foot">Slide numbers refer to this deck. Sources are given on each slide where a figure appears.</p>
+<p class="num">3</p>
+</section></div>
+
+<!-- slide 4: div1 -->
+<div class="sl"><section id="div1" class="div">
+<p class="dv-k">JOBCLOUD · AN OUTSIDE VIEW · CHAPTER 1 OF 9</p>
+<div class="dv-row">
+<div>
+<p class="dv-n">1</p>
+<p class="dv-t">How JobCloud earns its money</p>
+<p class="dv-q">Which sides does the platform serve, who pays, and what does the money do?</p>
+<p class="dv-a">Two sides pay, one comes free, and every flow on the map has a figure except one: what happens after the application flows back to nobody. The flow of information stops after the application, at the most valuable point.</p>
+<p class="dv-s">SLIDE 5</p>
+</div>
+<div class="dv-map"><svg aria-label="Small platform map, chapter 1: the parts this chapter touches are lit." width="360" height="360" viewBox="0 0 180 180">
+<line x1="90" y1="90" x2="32" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="148" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="52" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="138" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="90" y2="12" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="40" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="140" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="138" y1="98" x2="104" y2="98" stroke="#b4423a" stroke-width="3" stroke-dasharray="5 4"/>
+<circle cx="32" cy="90" r="11" fill="#1b6f6a"/>
+<circle cx="148" cy="90" r="11" fill="#1b6f6a"/>
+<circle cx="52" cy="42" r="11" fill="#1b6f6a"/>
+<circle cx="128" cy="42" r="11" fill="#1b6f6a"/>
+<circle cx="128" cy="138" r="11" fill="#1b6f6a"/>
+<circle cx="90" cy="12" r="8" fill="#1b6f6a"/>
+<circle cx="40" cy="160" r="8" fill="#1b6f6a"/>
+<circle cx="140" cy="160" r="8" fill="#1b6f6a"/>
+<circle cx="90" cy="90" r="20" fill="#1b6f6a"/>
+</svg><p class="mm-cap">THE WHOLE MAP</p></div>
+</div>
+<p class="num">4</p>
+</section></div>
+
+<!-- slide 5: platform -->
+<div class="sl"><section id="platform">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 1 of 9</p><p class="st-off">How JobCloud earns its money</p></div>
+<h1 class="t">Two sides pay, one comes free, and the outcome after the application flows back to nobody</h1>
+<p class="sub">JobCloud as a platform, from public sources. Around JobCloud: the five sides that transact across the three boards. Further out: three actors that reach the platform from outside. Amber is money, blue is data, green the network effect, red the flow that does not exist.</p>
+<div class="body"><div class="pm" style="height:684px">
+<svg aria-label="Platform map. JobCloud in the centre with jobs.ch, jobup.ch and jobscout24.ch. Money flows in from employers and staffing agencies and out to suppliers, programmatic channels and the owners. Data flows between seekers, partner portals, employers and JobCloud. A green band marks the network effect between seekers and employers. A red dashed line from employers to JobCloud marks the missing flow: the outcome after the application." width="1696" height="684" viewBox="0 0 1696 684">
+<defs>
+<marker id="am" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8841a"/></marker>
+<marker id="bm" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b5f8e"/></marker>
+<marker id="bs" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#2b5f8e"/></marker>
+<marker id="rm" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b4423a"/></marker>
+</defs>
+<rect x="150" y="424" width="1396" height="14" fill="#2f7d4f" opacity="0.35"/>
+<line x1="300" y1="300" x2="698" y2="300" stroke="#2b5f8e" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#bm)" marker-start="url(#bs)"/>
+<line x1="1396" y1="290" x2="998" y2="290" stroke="#c8841a" stroke-width="4" marker-end="url(#am)"/>
+<line x1="1396" y1="330" x2="998" y2="330" stroke="#2b5f8e" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#bm)" marker-start="url(#bs)"/>
+<line x1="1396" y1="380" x2="998" y2="380" stroke="#b4423a" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#rm)"/>
+<line x1="470" y1="116" x2="740" y2="236" stroke="#c8841a" stroke-width="4" marker-end="url(#am)"/>
+<line x1="1226" y1="116" x2="956" y2="236" stroke="#2b5f8e" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#bm)" marker-start="url(#bs)"/>
+<line x1="848" y1="184" x2="848" y2="236" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="3 5"/>
+<line x1="848" y1="412" x2="848" y2="540" stroke="#c8841a" stroke-width="4" marker-end="url(#am)"/>
+<line x1="740" y1="412" x2="600" y2="540" stroke="#c8841a" stroke-width="4" marker-end="url(#am)"/>
+<line x1="956" y1="412" x2="1226" y2="540" stroke="#c8841a" stroke-width="4" marker-end="url(#am)"/>
+</svg>
+
+<div class="pb pb-c" style="left:698px; top:236px; width:300px; height:176px">
+<p class="pb-k">JOBCLOUD</p>
+<p class="pb-t">jobs.ch · jobup.ch · jobscout24.ch. 6.18 m visits a month, estimate by a traffic measurement service <a class="ref-l" href="https://www.similarweb.com/website/jobs.ch/"><sup>1</sup></a></p>
+<p class="pb-t">Revenue CHF 112.2 m in 2025 <a class="ref-l" href="https://report.tx.group/2025/ar/en/subsidiaries-with-non-controlling-interests"><sup>2</sup></a>. 272 full-time positions on average in 2025 <a class="ref-l" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>3</sup></a></p>
+</div>
+
+<div class="pb" style="left:0px; top:236px; width:300px; height:192px">
+<p class="pb-k c-teal">JOB SEEKERS</p>
+<p class="pb-t">Pay nothing <a class="ref" href="https://www.jobs.ch/en/ai-faq/"><sup>4</sup></a>. Give profiles, CVs, salary entries and behaviour, get search results, alerts and matches.</p>
+<p class="pb-t">750,000 new profiles and 5.5 m applications in 2025 <a class="ref" href="https://www.ringier.com/?p=23690"><sup>5</sup></a>. 65&#160;% of 5,787 surveyed registered seekers have used AI in the search <a class="ref" href="https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/wirtschaft-arbeit/wirtschaftszahlen/AMOSA_KI_Jobsuche_Recruiting_2026.pdf"><sup>6</sup></a></p>
+</div>
+
+<div class="pb" style="left:1396px; top:176px; width:300px; height:326px">
+<p class="pb-k c-teal">EMPLOYERS</p>
+<p class="pb-t">Pay JobCloud. 30,000+, 35,000 or 49,000 claimed clients, three counts, none defined <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>7</sup></a></p>
+<p class="pb-t"><b>Small:</b> CHF 0, 290, or 650 to 1,490 per ad <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>7</sup></a>. <b>Medium:</b> credit packages and slots for 3 to 12 months <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>7</sup></a>. <b>Large:</b> framework agreements, automated ad feeds (XML), clicks on ads placed on other sites <a class="ref" href="https://service.jobcloud.ch/hc/en-us/articles/43900677368337-Jobcloud-services-for-employers"><sup>8</sup></a></p>
+<p class="pb-t">Where they also post: their recruiting software (ATS) sends the ad to jobs.ch, jobup.ch, Indeed, LinkedIn and XING at once by default <a class="ref" href="https://join.com/de/blog/beste-jobboersen-schweiz"><sup>9</sup></a></p>
+</div>
+
+<div class="pb" style="left:250px; top:0px; width:300px; height:116px">
+<p class="pb-k c-teal">STAFFING AGENCIES</p>
+<p class="pb-t">Pay JobCloud and compete for the candidate. Place 46&#160;% of all advertised positions in Switzerland <a class="ref" href="https://www.cash.ch/news/jobradar-gut-240000-stellenausschreibungen-im-dritten-quartal-974486"><sup>10</sup></a>. Excluded from the free ad <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>7</sup></a></p>
+</div>
+
+<div class="pb" style="left:1146px; top:0px; width:300px; height:116px">
+<p class="pb-k c-teal">PARTNER AND NICHE PORTALS</p>
+<p class="pb-t">Ads out, clicks and applications back. 60+ international partners <a class="ref" href="https://service.jobcloud.ch/hc/en-us/articles/43900677368337-Jobcloud-services-for-employers"><sup>8</sup></a>. Terms not published.</p>
+</div>
+
+<div class="pb" style="left:1146px; top:540px; width:300px; height:144px">
+<p class="pb-k c-teal">AUTOMATED AD PLACEMENT ON OTHER SITES</p>
+<p class="pb-t">The client pays per click, JobCloud pays the sites. 1,000+ websites through Joveo <a class="ref" href="https://www.jobcloud.ch/c/en/products/programmatic-job-ads/"><sup>11</sup></a>, in which JobCloud holds 8.2&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/group-companies"><sup>12</sup></a></p>
+</div>
+
+<div class="pb pb-out" style="left:698px; top:0px; width:300px; height:184px">
+<p class="pb-k c-mute">PUBLIC EMPLOYMENT SERVICE: SECO, RAV, JOB-ROOM</p>
+<p class="pb-t">State Secretariat for Economic Affairs (SECO), regional employment centres (RAV), federal portal job-room.ch. Regulator, free competitor, data source. 2.5 m visits a month <a class="ref" href="https://www.similarweb.com/website/job-room.ch/"><sup>13</sup></a>. 339,062 positions reported in 2025 <sup>14</sup></p>
+</div>
+
+<div class="pb pb-out" style="left:330px; top:540px; width:300px; height:144px">
+<p class="pb-k c-mute">AI, CLOUD AND DATA SUPPLIERS</p>
+<p class="pb-t">JobCloud pays them, amounts not found. Azure OpenAI, AWS, Modulos, Aiven, Tealium, GitHub Copilot <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10243/engineering-manager-ai-partner-products-lead-the-team-turning-ai-partnerships-into-products"><sup>15</sup></a> <a class="ref" href="https://www.jobs.ch/en/ai-faq/"><sup>4</sup></a></p>
+</div>
+
+<div class="pb pb-out" style="left:698px; top:540px; width:300px; height:144px">
+<p class="pb-k c-mute">THE OWNERS</p>
+<p class="pb-t">TX Group 50&#160;%, Ringier 50&#160;%, consolidated by TX via a control option <a class="ref" href="https://report.tx.group/2025/ar/en/group-companies"><sup>12</sup></a>. Dividends CHF 150.5 m against CHF 123.2 m attributable net income, 2022 to 2025 <sup>a</sup>. New CEO 1 Feb. 2027 <a class="ref" href="https://www.ringier.com/christian-nowak-appointed-as-ceo-of-jobcloud/"><sup>16</sup></a></p>
+</div>
+
+<p class="al al-d" style="left:380px; top:276px">profiles, CVs, behaviour in · matches out</p>
+<p class="al al-m" style="left:1050px; top:266px">per ad, per credit, per slot, per click</p>
+<p class="al al-d" style="left:1050px; top:340px">ads and feeds in · applications out</p>
+<p class="al al-r" style="left:1040px; top:398px">outcome after the application: no flow back <sup>b</sup></p>
+<p class="al al-m" style="left:470px; top:150px">list prices per ad and click</p>
+<p class="al al-d" style="left:1060px; top:150px">ads out · applications back</p>
+<p class="al al-s" style="left:860px; top:200px">no money either way</p>
+<p class="al al-m" style="left:860px; top:462px">dividends</p>
+<p class="al al-m" style="left:640px; top:466px">fees</p>
+<p class="al al-m" style="left:1030px; top:470px">pays the sites</p>
+<p class="al al-g" style="left:700px; top:440px">network effect between seekers and employers, by language region <a class="ref" href="https://www.jobcloud.ch/wp-content/uploads/2021/09/jobcloud-arbeitsmarkt-studie-2021.pdf"><sup>17</sup></a></p>
+
+<div class="lg">
+<p class="lg-r" style="font-weight:700; letter-spacing:1.5px; font-size:14px; color:#5b6168">READING THE MAP</p>
+<p class="lg-r"><span class="lg-m"></span>money, the arrow gives the direction</p>
+<p class="lg-r"><span class="lg-d"></span>data, both ways</p>
+<p class="lg-r"><span class="lg-g"></span>network effect</p>
+<p class="lg-r"><span class="lg-x"></span>the flow that does not exist</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Chapter 2. What JobCloud sells, and at what price.</p></div>
+<p class="foot"><a class="ref" href="https://www.similarweb.com/website/jobs.ch/">1</a> Similarweb, jobs.ch, jobup.ch, jobscout24.ch, Oct. and Nov. 2026 · <a class="ref" href="https://report.tx.group/2025/ar/en/subsidiaries-with-non-controlling-interests">2</a> <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets">3</a> <a class="ref" href="https://report.tx.group/2025/ar/en/group-companies">12</a> TX Group, Annual Report 2025 · <a class="ref" href="https://www.jobs.ch/en/ai-faq/">4</a> JobCloud, AI usage guide · <a class="ref" href="https://www.ringier.com/?p=23690">5</a> Ringier, 05.05.2026 · <a class="ref" href="https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/wirtschaft-arbeit/wirtschaftszahlen/AMOSA_KI_Jobsuche_Recruiting_2026.pdf">6</a> AMOSA, 04.2026 · <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/">7</a> JobCloud, pricing page · <a class="ref" href="https://service.jobcloud.ch/hc/en-us/articles/43900677368337-Jobcloud-services-for-employers">8</a> JobCloud, help centre · <a class="ref" href="https://join.com/de/blog/beste-jobboersen-schweiz">9</a> JOIN, blog · <a class="ref" href="https://www.cash.ch/news/jobradar-gut-240000-stellenausschreibungen-im-dritten-quartal-974486">10</a> x28 Jobradar Q3 2026 via AWP · <a class="ref" href="https://www.jobcloud.ch/c/en/products/programmatic-job-ads/">11</a> JobCloud, programmatic page · <a class="ref" href="https://www.similarweb.com/website/job-room.ch/">13</a> Similarweb, job-room.ch, Nov. 2026 · 14 SECO, monitoring report 2024, accessed 16.12.2026 · <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10243/engineering-manager-ai-partner-products-lead-the-team-turning-ai-partnerships-into-products">15</a> JobCloud, job ad 10243 · <a class="ref" href="https://www.ringier.com/christian-nowak-appointed-as-ceo-of-jobcloud/">16</a> Ringier, 09.12.2026 · <a class="ref" href="https://www.jobcloud.ch/wp-content/uploads/2021/09/jobcloud-arbeitsmarkt-studie-2021.pdf">17</a> JobCloud, LINK study 2021 · a TX Group, Annual Reports 2023 and 2025, note 4.3: dividends 28.0, 56.8, 37.3, 28.4, attributable net income 37.3, 32.7, 28.4, 24.8, own addition · b My reading of the four ATS vendors’ product pages and JobCloud’s terms, 16.12.2026.</p>
+<p class="num">5</p>
+</section></div>
+
+<!-- slide 6: div2 -->
+<div class="sl"><section id="div2" class="div">
+<p class="dv-k">JOBCLOUD · AN OUTSIDE VIEW · CHAPTER 2 OF 9</p>
+<div class="dv-row">
+<div>
+<p class="dv-n">2</p>
+<p class="dv-t">What JobCloud sells, and at what price</p>
+<p class="dv-q">What would the next price model need?</p>
+<p class="dv-a">JobCloud sells days online. SEEK and Indeed earn 14 to 17 % more per ad by pricing value, and JobCloud’s own engineering ads say it must move from duration to performance. That move needs an outcome JobCloud does not have.</p>
+<p class="dv-s">SLIDES 7 TO 8</p>
+</div>
+<div class="dv-map"><svg aria-label="Small platform map, chapter 2: the parts this chapter touches are lit." width="360" height="360" viewBox="0 0 180 180">
+<line x1="90" y1="90" x2="32" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="148" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="52" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="138" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="90" y2="12" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="40" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="140" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<circle cx="32" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="148" cy="90" r="11" fill="#1b6f6a"/>
+<circle cx="52" cy="42" r="11" fill="#1b6f6a"/>
+<circle cx="128" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="138" r="11" fill="#d9dbdf"/>
+<circle cx="90" cy="12" r="8" fill="#d9dbdf"/>
+<circle cx="40" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="140" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="90" cy="90" r="20" fill="#1b6f6a"/>
+</svg><p class="mm-cap">WHAT IS SOLD, TO WHOM</p></div>
+</div>
+<p class="num">6</p>
+</section></div>
+
+<!-- slide 7: ch2-prices -->
+<div class="sl"><section id="ch2-prices">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 2 of 9</p><p class="st-off">What JobCloud sells</p></div>
+<h1 class="t">JobCloud sells days online, CHF 0 to 1,490 per ad, 7 to 60 days. What the employer gets for it, interviews or hires, is neither priced nor measured</h1>
+<p class="sub">The jobs.ch price list by product, converted to the one unit they share: francs per day the ad is online. Larger clients buy the same thing in bulk, credits and slots for three to twelve months, framework agreements and automated feeds.</p>
+<div class="body"><div class="grow">
+<div class="hb"><svg aria-label="Horizontal bars: price per day online for the six jobs.ch products. Free 0, Lite 41.43 francs a day, Basic 20.97, Advanced 28.71, Ultimate 24.22, Ultimate Plus 24.83." width="1000" height="500" viewBox="0 0 1000 500"><rect x="420" y="30" width="2" height="40" fill="#3b4048"/><rect x="420" y="86" width="497.15999999999997" height="40" fill="#3b4048"/><rect x="420" y="142" width="251.64" height="40" fill="#1b6f6a"/><rect x="420" y="198" width="344.52" height="40" fill="#3b4048"/><rect x="420" y="254" width="290.64" height="40" fill="#3b4048"/><rect x="420" y="310" width="297.96" height="40" fill="#3b4048"/><line x1="420" y1="24" x2="420" y2="370" stroke="#1d2126" stroke-width="2"/></svg>
+<p class="hs" style="left:0; top:0; font-weight:700; letter-spacing:1.5px">PRODUCT · PRICE · DAYS ONLINE</p><p class="hs" style="left:420px; top:0; font-weight:700; letter-spacing:1.5px">CHF PER DAY ONLINE <sup>a</sup></p><p class="hl" style="left:0; top:39px; width:400px">Free, small companies: CHF 0 for 10 days <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>1</sup></a></p><p class="hv" style="left:430.0px; top:39px">0.00</p><p class="hl" style="left:0; top:95px; width:400px">Lite: CHF 290 for 7 days <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>1</sup></a></p><p class="hv" style="left:927.16px; top:95px">41.43</p><p class="hl" style="left:0; top:151px; width:400px">Basic: CHF 650 for 31 days <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>1</sup></a></p><p class="hv" style="left:681.64px; top:151px">20.97</p><p class="hl" style="left:0; top:207px; width:400px">Advanced: CHF 890 for 31 days <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>1</sup></a></p><p class="hv" style="left:774.52px; top:207px">28.71</p><p class="hl" style="left:0; top:263px; width:400px">Ultimate: CHF 1,090 for 45 days <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>1</sup></a></p><p class="hv" style="left:720.64px; top:263px">24.22</p><p class="hl" style="left:0; top:319px; width:400px">Ultimate Plus: CHF 1,490 for 60 days <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>1</sup></a></p><p class="hv" style="left:727.96px; top:319px">24.83</p><p class="hs" style="left:0; top:390px; width:1000px">jobs.ch list prices, pricing page copy of 02.12.2026 and JOIN channel page, price date 29.10.2026 <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>1</sup></a> <a class="ref" href="https://join.com/job-boards/jobs-ch"><sup>2</sup></a>. Excl. VAT per JOIN. The Lite ad is the dearest per day and the cheapest per ad. Nothing in this table is priced on what the ad achieves.</p>
+</div>
+<div class="gside">
+<p class="gbig c-teal">Days</p>
+<p class="gbt">are the unit of sale in every product. Small employers buy an ad, medium ones credit packages and slots for 3 to 12 months <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>1</sup></a>, large ones framework agreements, automated ad feeds (XML) and clicks on ads placed on other sites <a class="ref" href="https://service.jobcloud.ch/hc/en-us/articles/43900677368337-Jobcloud-services-for-employers"><sup>3</sup></a>.</p>
+<p class="gcl">WHAT IS PRICED, AND WHAT IS NOT</p>
+<div class="calc">
+<div class="crow"><p class="c-l">Time online, per ad, credit or slot</p><p class="c-v">priced <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>1</sup></a></p></div>
+<div class="crow"><p class="c-l">Clicks on ads placed on other sites, billed monthly in arrears</p><p class="c-v">priced <a class="ref" href="https://www.jobcloud.ch/c/en/products/programmatic-job-ads/"><sup>4</sup></a></p></div>
+<div class="crow"><p class="c-l">Applications received</p><p class="c-v c-red">not priced</p></div>
+<div class="crow"><p class="c-l">Interviews, hires, time to fill</p><p class="c-v c-red">not priced, not measured</p></div>
+</div>
+<p class="gnote"><b>What it means:</b> the employer pays the same whether the ad produced a hire or nothing. JobCloud cannot charge for the result because it does not know the result. Chapter 6 shows that nobody does.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">What SEEK and Indeed earn per ad, and how.</p></div>
+<p class="foot"><a class="ref" href="https://www.jobcloud.ch/c/en/pricing/">1</a> JobCloud AG, pricing page, copy of 02.12.2026 · <a class="ref" href="https://join.com/job-boards/jobs-ch">2</a> JOIN, job board page jobs.ch, price date 29.10.2026 · <a class="ref" href="https://service.jobcloud.ch/hc/en-us/articles/43900677368337-Jobcloud-services-for-employers">3</a> JobCloud, help centre, services for employers · <a class="ref" href="https://www.jobcloud.ch/c/en/products/programmatic-job-ads/">4</a> JobCloud, programmatic job ads page · a Own calculation, price divided by days.</p>
+<p class="num">7</p>
+</section></div>
+
+<!-- slide 8: ch2-peers -->
+<div class="sl"><section id="ch2-peers">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 2 of 9</p><p class="st-off">What JobCloud sells</p></div>
+<h1 class="t">SEEK and Indeed earn 14 to 17&nbsp;% more per ad on falling volumes by pricing what the ad is worth, and JobCloud’s own engineering ad says it must move from duration to performance</h1>
+<p class="sub">Change in percent, latest reported year of each company. The three measures differ, so three panels on one scale and no single chart: JobCloud publishes total revenue, SEEK and Indeed publish revenue per ad.</p>
+<div class="body"><div class="grow">
+<div class="p3">
+<div class="pp">
+<p class="pp-k">JOBCLOUD · 2025</p>
+<p class="pp-t">Total revenue minus 7.9&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>1</sup></a>. Paid ad volume and revenue per ad: not published <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>1</sup></a></p>
+<div class="pp-c">
+<svg aria-label="One bar: JobCloud total revenue minus 7.9 percent in 2025. Scale minus 10 to plus 20 percent." width="300" height="250" viewBox="0 0 300 250">
+<line x1="60" y1="20" x2="300" y2="20" stroke="#e3e1dc"/><line x1="60" y1="90" x2="300" y2="90" stroke="#e3e1dc"/><line x1="60" y1="230" x2="300" y2="230" stroke="#e3e1dc"/>
+<rect x="120" y="160" width="70" height="55.3" fill="#b4423a"/>
+<line x1="60" y1="160" x2="300" y2="160" stroke="#1d2126" stroke-width="2"/>
+</svg>
+<p class="lb ax" style="left:0; top:10px">+20&#160;%</p><p class="lb ax" style="left:0; top:80px">+10&#160;%</p><p class="lb ax" style="left:0; top:150px">0&#160;%</p><p class="lb ax" style="left:0; top:220px">−10&#160;%</p>
+<p class="lb bv c-red" style="left:105px; top:218px">−7.9&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>1</sup></a></p>
+<p class="lb hs" style="left:110px; top:242px; width:100px; text-align:center">revenue</p>
+</div>
+<p class="pp-n">Standalone JobCloud AG, CHF 121.8 m to 112.2 m. What is sold: days online, 7 to 60 <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>4</sup></a>.</p>
+</div>
+<div class="pp">
+<p class="pp-k">SEEK · AUSTRALIA AND NEW ZEALAND, FY 2026</p>
+<p class="pp-t">Revenue per ad (SEEK’s term: yield) plus 14&#160;% <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nnb0kxq7l1x.pdf"><sup>2</sup></a>. Paid ad volume in Australia minus 2&#160;% <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nnb0kxq7l1x.pdf"><sup>2</sup></a></p>
+<div class="pp-c">
+<svg aria-label="Two bars: SEEK revenue per ad plus 14 percent, paid volume minus 2 percent, financial year 2026. Same scale." width="300" height="250" viewBox="0 0 300 250">
+<line x1="60" y1="20" x2="300" y2="20" stroke="#e3e1dc"/><line x1="60" y1="90" x2="300" y2="90" stroke="#e3e1dc"/><line x1="60" y1="230" x2="300" y2="230" stroke="#e3e1dc"/>
+<rect x="90" y="62" width="70" height="98" fill="#1b6f6a"/>
+<rect x="190" y="160" width="70" height="14" fill="#3b4048"/>
+<line x1="60" y1="160" x2="300" y2="160" stroke="#1d2126" stroke-width="2"/>
+</svg>
+<p class="lb ax" style="left:0; top:10px">+20&#160;%</p><p class="lb ax" style="left:0; top:80px">+10&#160;%</p><p class="lb ax" style="left:0; top:150px">0&#160;%</p><p class="lb ax" style="left:0; top:220px">−10&#160;%</p>
+<p class="lb bv c-teal" style="left:75px; top:36px">+14&#160;% <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nnb0kxq7l1x.pdf"><sup>2</sup></a></p>
+<p class="lb bv c-ink" style="left:175px; top:176px">−2&#160;% <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nnb0kxq7l1x.pdf"><sup>2</sup></a></p>
+<p class="lb hs" style="left:80px; top:242px; width:90px; text-align:center">revenue per ad</p><p class="lb hs" style="left:180px; top:242px; width:90px; text-align:center">paid volume</p>
+</div>
+<p class="pp-n">Named drivers: higher-priced packages for better placement <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nnb0kxq7l1x.pdf"><sup>2</sup></a>. Not pay per application.</p>
+</div>
+<div class="pp">
+<p class="pp-k">INDEED · UNITED STATES, YEAR TO MARCH 2026</p>
+<p class="pp-t">Revenue per posting plus 17&#160;% <a class="ref" href="https://recruit-holdings.com/en/ir/library/upload/recruit_202603Q4_earnings_en/"><sup>3</sup></a>. Paid postings minus 7&#160;% <a class="ref" href="https://recruit-holdings.com/en/ir/library/upload/recruit_202603Q4_earnings_en/"><sup>3</sup></a></p>
+<div class="pp-c">
+<svg aria-label="Two bars: Indeed revenue per posting plus 17 percent, postings minus 7 percent, year to March 2026. Same scale." width="300" height="250" viewBox="0 0 300 250">
+<line x1="60" y1="20" x2="300" y2="20" stroke="#e3e1dc"/><line x1="60" y1="90" x2="300" y2="90" stroke="#e3e1dc"/><line x1="60" y1="230" x2="300" y2="230" stroke="#e3e1dc"/>
+<rect x="90" y="41" width="70" height="119" fill="#1b6f6a"/>
+<rect x="190" y="160" width="70" height="49" fill="#3b4048"/>
+<line x1="60" y1="160" x2="300" y2="160" stroke="#1d2126" stroke-width="2"/>
+</svg>
+<p class="lb ax" style="left:0; top:10px">+20&#160;%</p><p class="lb ax" style="left:0; top:80px">+10&#160;%</p><p class="lb ax" style="left:0; top:150px">0&#160;%</p><p class="lb ax" style="left:0; top:220px">−10&#160;%</p>
+<p class="lb bv c-teal" style="left:75px; top:15px">+17&#160;% <a class="ref" href="https://recruit-holdings.com/en/ir/library/upload/recruit_202603Q4_earnings_en/"><sup>3</sup></a></p>
+<p class="lb bv c-ink" style="left:175px; top:211px">−7&#160;% <a class="ref" href="https://recruit-holdings.com/en/ir/library/upload/recruit_202603Q4_earnings_en/"><sup>3</sup></a></p>
+<p class="lb hs" style="left:70px; top:242px; width:110px; text-align:center">revenue per posting</p><p class="lb hs" style="left:190px; top:242px; width:90px; text-align:center">postings</p>
+</div>
+<p class="pp-n">Named drivers: premium sponsored jobs and higher-priced packages <a class="ref" href="https://recruit-holdings.com/en/ir/library/upload/recruit_202603Q4_earnings_en/"><sup>3</sup></a>. Not pay per application.</p>
+</div>
+</div>
+<div class="gside">
+<p class="gcl">WHAT JOBCLOUD CHARGES FOR TODAY</p>
+<p class="gbt">Days online: 7, 31, 45 or 60, at CHF 290 to 1,490 per ad <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>4</sup></a>. The outcome of the ad is not priced and not measured.</p>
+<p class="gcl">WHAT ITS OWN ENGINEERING AD SAYS, MAY 2026</p>
+<p class="quote">“from pay per duration to pay per performance” <sup>5</sup></p>
+<p class="gnote">The job ad for a machine-learning operations engineer names the move. Performance pricing needs what chapter 6 shows missing: the outcome after the application, returned from the employer’s recruiting software. JobCloud’s own page for automated ad placement already asks for tracking codes in that software <a class="ref" href="https://www.jobcloud.ch/c/en/products/programmatic-job-ads/"><sup>6</sup></a>.</p>
+<p class="gnote"><b>Why three panels:</b> SEEK and Indeed publish revenue per ad, JobCloud only total revenue. All three are shown as percent change on the previous year, side by side.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Chapter 3. Why revenue falls faster than the market.</p></div>
+<p class="foot"><a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets">1</a> TX Group, Annual Report 2025, TX Markets, JobCloud AG standalone · <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nnb0kxq7l1x.pdf">2</a> SEEK, FY26 results announcement, 12.08.2026 · <a class="ref" href="https://recruit-holdings.com/en/ir/library/upload/recruit_202603Q4_earnings_en/">3</a> Recruit Holdings, FY2025 Q4 earnings release, May 2026 · <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/">4</a> JobCloud AG, pricing page, copy of 02.12.2026 · 5 JobCloud AG, job ad 10229, MLOps engineer, accessed 16.12.2026 · <a class="ref" href="https://www.jobcloud.ch/c/en/products/programmatic-job-ads/">6</a> JobCloud AG, programmatic job ads page.</p>
+<p class="num">8</p>
+</section></div>
+
+<!-- slide 9: div3 -->
+<div class="sl"><section id="div3" class="div">
+<p class="dv-k">JOBCLOUD · AN OUTSIDE VIEW · CHAPTER 3 OF 9</p>
+<div class="dv-row">
+<div>
+<p class="dv-n">3</p>
+<p class="dv-t">Why revenue falls faster than the market</p>
+<p class="dv-q">Is the decline the market’s?</p>
+<p class="dv-a">In 2025 revenue fell 7.9 % and the Swiss job ad index 4.0 %. Public figures cannot say what explains the gap, and it continued in 2026. The decline sits with the employers who pay, where the information stops.</p>
+<p class="dv-s">SLIDES 10 TO 11</p>
+</div>
+<div class="dv-map"><svg aria-label="Small platform map, chapter 3: the parts this chapter touches are lit." width="360" height="360" viewBox="0 0 180 180">
+<line x1="90" y1="90" x2="32" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="148" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="52" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="138" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="90" y2="12" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="40" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="140" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<circle cx="32" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="148" cy="90" r="11" fill="#1b6f6a"/>
+<circle cx="52" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="138" r="11" fill="#d9dbdf"/>
+<circle cx="90" cy="12" r="8" fill="#d9dbdf"/>
+<circle cx="40" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="140" cy="160" r="8" fill="#1b6f6a"/>
+<circle cx="90" cy="90" r="20" fill="#1b6f6a"/>
+</svg><p class="mm-cap">WHERE THE MONEY FALLS</p></div>
+</div>
+<p class="num">9</p>
+</section></div>
+
+<!-- slide 10: ch2-cost -->
+<div class="sl"><section id="ch2-cost">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 3 of 9</p><p class="st-off">Why revenue falls</p></div>
+<h1 class="t">In 2025 JobCloud’s revenue fell 7.9&#160;% and the Swiss job ad index 4.0&#160;%. Public figures cannot say what explains the gap, and it continued into 2026</h1>
+<p class="sub">Change on the previous year in percent: the Swiss job ad market against JobCloud’s revenue. In 2025 revenue fell 7.9&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>9</sup></a> and the index 4.0&#160;% <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q4-2025/job_index_medienmitteilung_2025_q4_.pdf"><sup>6</sup></a>, a gap of 3.9 points <sup>c</sup>.</p>
+<div class="body"><div class="grow">
+<div>
+<div class="leg">
+<div class="leg-i"><div class="sw-m"></div><p class="leg-t">Market: Adecco Swiss Job Market Index</p></div>
+<div class="leg-i"><div class="sw-r"></div><p class="leg-t">JobCloud revenue</p></div>
+<div class="leg-i"><div class="sw-o"></div><p class="leg-t">Part of the decline the market does not explain</p></div>
+</div>
+<div class="chg">
+<svg aria-label="Grouped bars, change on the previous year in percent. 2024: market minus 10.0, JobCloud revenue minus 8.3. 2025: market minus 4.0, revenue minus 7.9. First half of 2026: market first quarter plus 0.8 and second quarter minus 0.2, segment revenue minus 3.7." width="1000" height="500" viewBox="0 0 1000 500">
+<line x1="80" y1="22" x2="1000" y2="22" stroke="#e3e1dc" stroke-width="1"/>
+<line x1="80" y1="158" x2="1000" y2="158" stroke="#e3e1dc" stroke-width="1"/>
+<line x1="80" y1="226" x2="1000" y2="226" stroke="#e3e1dc" stroke-width="1"/>
+<line x1="80" y1="294" x2="1000" y2="294" stroke="#e3e1dc" stroke-width="1"/>
+<line x1="80" y1="362" x2="1000" y2="362" stroke="#e3e1dc" stroke-width="1"/>
+<line x1="80" y1="430" x2="1000" y2="430" stroke="#e3e1dc" stroke-width="1"/>
+<rect x="125" y="90" width="100" height="340" fill="#3b4048"/>
+<rect x="235" y="90" width="100" height="282.2" fill="#1b6f6a"/>
+<rect x="415" y="90" width="100" height="136" fill="#3b4048"/>
+<rect x="525" y="90" width="100" height="136" fill="#1b6f6a"/>
+<rect x="525" y="226" width="100" height="132.6" fill="#b4423a"/>
+<rect x="705" y="62.8" width="48" height="27.2" fill="#3b4048"/>
+<rect x="757" y="90" width="48" height="6.8" fill="#3b4048"/>
+<rect x="815" y="90" width="100" height="125.8" fill="#1b6f6a"/>
+<line x1="80" y1="90" x2="1000" y2="90" stroke="#1d2126" stroke-width="2"/>
+</svg>
+<p class="lb ax" style="left:10px; top:12px">+2&#160;%</p>
+<p class="lb ax" style="left:10px; top:80px">0&#160;%</p>
+<p class="lb ax" style="left:10px; top:148px">−2&#160;%</p>
+<p class="lb ax" style="left:10px; top:216px">−4&#160;%</p>
+<p class="lb ax" style="left:10px; top:284px">−6&#160;%</p>
+<p class="lb ax" style="left:10px; top:352px">−8&#160;%</p>
+<p class="lb ax" style="left:10px; top:420px">−10&#160;%</p>
+<p class="lb bv c-ink" style="left:125px; top:434px">−10.0&#160;% <a class="ref" href="https://adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q4-2024/medienmitteilung-job-index-q4_2024.pdf"><sup>5</sup></a></p>
+<p class="lb bv c-teal" style="left:235px; top:376px">−8.3&#160;% <sup>a</sup></p>
+<p class="lb bv c-ink" style="left:415px; top:230px">−4.0&#160;% <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q4-2025/job_index_medienmitteilung_2025_q4_.pdf"><sup>6</sup></a></p>
+<p class="lb bv c-teal" style="left:525px; top:362px">−7.9&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>9</sup></a></p>
+<p class="lb bv c-ink" style="left:679px; top:36px; font-size:16px">+0.8&#160;% <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q1-2026/studie_job_index_2026_q1_de.pdf"><sup>7</sup></a></p>
+<p class="lb bv c-ink" style="left:731px; top:102px; font-size:16px">−0.2&#160;% <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q2-2026/job_index_q2_2026_studie.pdf"><sup>8</sup></a></p>
+<p class="lb bv c-teal" style="left:815px; top:220px">−3.7&#160;% <a class="ref" href="https://report.tx.group/2026/HY/downloads/de/tx-group-Halbjahresbericht-2026-de.pdf"><sup>4</sup></a></p>
+<p class="lb dv c-red" style="left:634px; top:268px">3.9&#160;% <sup>c</sup></p>
+<p class="lb l-sm c-red" style="left:634px; top:294px">gap</p>
+<p class="lb gy2" style="left:110px; top:462px">2024</p>
+<p class="lb gy2" style="left:400px; top:462px">2025</p>
+<p class="lb gy2" style="left:690px; top:462px">First half of 2026</p>
+<p class="lb hs" style="left:690px; top:486px; width:280px; white-space:normal; text-align:center; font-size:13px">market by quarter, segment revenue</p>
+</div>
+<p class="read"><b>How to read 2025:</b> the market fell 4.0&#160;% <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q4-2025/job_index_medienmitteilung_2025_q4_.pdf"><sup>6</sup></a>. JobCloud’s revenue fell 7.9&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>9</sup></a>. The red part of the bar is the gap between the two, 3.9 points <sup>c</sup>. It is the part of the decline the index does not explain. <b>First half of 2026:</b> the index was flat by quarter <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q1-2026/studie_job_index_2026_q1_de.pdf"><sup>7</sup></a> <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q2-2026/job_index_q2_2026_studie.pdf"><sup>8</sup></a>, the segment’s revenue fell 3.7&#160;% <a class="ref" href="https://report.tx.group/2026/HY/downloads/de/tx-group-Halbjahresbericht-2026-de.pdf"><sup>4</sup></a>.</p>
+</div>
+<div class="gside">
+<p class="gbig c-red">3.9 pts</p>
+<p class="gbt">gap in 2025 between JobCloud’s revenue, minus 7.9&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>9</sup></a>, and the Swiss job ad index, minus 4.0&#160;% <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q4-2025/job_index_medienmitteilung_2025_q4_.pdf"><sup>6</sup></a> <sup>c</sup>.</p>
+<p class="gcl">WHAT PUBLIC FIGURES CANNOT SPLIT</p>
+<div class="calc">
+<div class="crow"><p class="c-l">Realised price per ad</p><p class="c-v">not published</p></div>
+<div class="crow"><p class="c-l">Shift to cheaper products</p><p class="c-v">not published</p></div>
+<div class="crow"><p class="c-l">Volume lost to other channels</p><p class="c-v">not published</p></div>
+</div>
+<p class="gnote"><b>What the index is:</b> advertised positions on 12 portals and about 1,500 company sites <a class="ref" href="https://www.stellenmarktmonitor.uzh.ch/en/indices/asjmi.html"><sup>10</sup></a>, not JobCloud’s paid ads or prices. In 2024 revenue held up better than the index, in 2025 and the first half of 2026 it fell faster. Why, the owners’ reports do not say.</p>
+<p class="gnote"><b>Where the decline sits:</b> the seekers’ side grew in 2025, registrations plus 47&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>9</sup></a>. The decline sits with the employers who pay.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">The seekers did not cause it.</p></div>
+<p class="foot"><a class="ref" href="https://tx.group/fileadmin/user_upload/reports-and-publications/2023/en/Annual_Report_2023.pdf">1</a> <a class="ref" href="https://tx.group/fileadmin/user_upload/reports-and-publications/2024/en/Annual_Report_2024_ENG.pdf">2</a> <a class="ref" href="https://report.tx.group/2025/ar/en/subsidiaries-with-non-controlling-interests">3</a> TX Group, Annual Reports 2023 to 2025 · <a class="ref" href="https://report.tx.group/2026/HY/downloads/de/tx-group-Halbjahresbericht-2026-de.pdf">4</a> TX Group, half-year report 2026, segment TX Markets, 54.8 against 56.9 · <a class="ref" href="https://adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q4-2024/medienmitteilung-job-index-q4_2024.pdf">5</a> <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q4-2025/job_index_medienmitteilung_2025_q4_.pdf">6</a> <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q1-2026/studie_job_index_2026_q1_de.pdf">7</a> <a class="ref" href="https://www.adeccogroup.com/-/media/project/adecco-group/switzerland/job-index/job-index-q2-2026/job_index_q2_2026_studie.pdf">8</a> Adecco Group, Swiss Job Market Index, Q4 2024 to Q2 2026, 7 and 8 year on year by quarter · <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets">9</a> TX Group, Annual Report 2025, TX Markets · <a class="ref" href="https://www.stellenmarktmonitor.uzh.ch/en/indices/asjmi.html">10</a> University of Zurich, Stellenmarkt-Monitor, index page · Own calculations: a 121.8 divided by 132.8 (1, 2) · c 7.9 minus 4.0.</p>
+<p class="num">10</p>
+</section></div>
+
+<!-- slide 11: ch3-seekers -->
+<div class="sl"><section id="ch3-seekers">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 3 of 9</p><p class="st-off">Why revenue falls</p></div>
+<h1 class="t">The seekers did not cause the decline. Registrations rose 47&#160;% and application starts 25&#160;% in 2025 while revenue fell 7.9&#160;%. The decline sits with the employers who pay</h1>
+<p class="sub">Change in 2025 on 2024, in percent, all three from the same annual report. Two measures of the job seekers, who pay nothing, against the one measure of the employers, who pay.</p>
+<div class="body"><div class="grow">
+<div class="chg"><svg aria-label="Three bars, change in 2025 on 2024 in percent: registrations plus 47, application starts plus 25, revenue minus 7.9." width="1000" height="500" viewBox="0 0 1000 500">
+<line x1="80" y1="40" x2="1000" y2="40" stroke="#e3e1dc"/><line x1="80" y1="140" x2="1000" y2="140" stroke="#e3e1dc"/><line x1="80" y1="240" x2="1000" y2="240" stroke="#e3e1dc"/><line x1="80" y1="440" x2="1000" y2="440" stroke="#e3e1dc"/>
+<rect x="160" y="105" width="160" height="235" fill="#1b6f6a"/>
+<rect x="420" y="215" width="160" height="125" fill="#1b6f6a"/>
+<rect x="680" y="340" width="160" height="39.5" fill="#b4423a"/>
+<line x1="80" y1="340" x2="1000" y2="340" stroke="#1d2126" stroke-width="2"/>
+</svg>
+<p class="lb ax" style="left:10px; top:30px">+60&#160;%</p><p class="lb ax" style="left:10px; top:130px">+40&#160;%</p><p class="lb ax" style="left:10px; top:230px">+20&#160;%</p><p class="lb ax" style="left:10px; top:330px">0&#160;%</p><p class="lb ax" style="left:10px; top:430px">−20&#160;%</p>
+<p class="lb bv c-teal" style="left:190px; top:76px; width:100px">+47&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>1</sup></a></p>
+<p class="lb bv c-teal" style="left:450px; top:186px; width:100px">+25&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>1</sup></a></p>
+<p class="lb bv c-red" style="left:710px; top:384px; width:100px">−7.9&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>1</sup></a></p>
+<p class="lb gy2" style="left:120px; top:452px">Seeker registrations</p><p class="lb gy2" style="left:380px; top:452px">Application starts</p><p class="lb gy2" style="left:640px; top:452px">Revenue</p>
+</div>
+<div class="gside">
+<p class="gbig c-red">−7.9&#160;%</p>
+<p class="gbt">revenue, in the same year in which more seekers registered and started more applications than ever reported <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>1</sup></a>.</p>
+<p class="gcl">WHAT PUBLIC FIGURES CANNOT SPLIT</p>
+<div class="calc">
+<div class="crow"><p class="c-l">Lower realised price per ad</p><p class="c-v">not published</p></div>
+<div class="crow"><p class="c-l">Shift to cheaper packages</p><p class="c-v">not published</p></div>
+<div class="crow"><p class="c-l">Volume lost to other channels</p><p class="c-v">not published</p></div>
+</div>
+<p class="gnote"><b>What it means:</b> more seekers met fewer paid ads, or cheaper ones. The owners’ reports do not say which <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>1</sup></a>. Chapters 4 and 5 show where the ads and the seekers are going instead.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Chapter 4. Where the employers’ ads also go, and what they cost there.</p></div>
+<p class="foot"><a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets">1</a> TX Group, Annual Report 2025, TX Markets segment page: registrations plus 47 %, application starts plus 25 %, JobCloud AG revenue CHF 121.8 m to 112.2 m.</p>
+<p class="num">11</p>
+</section></div>
+
+<!-- slide 12: div4 -->
+<div class="sl"><section id="div4" class="div">
+<p class="dv-k">JOBCLOUD · AN OUTSIDE VIEW · CHAPTER 4 OF 9</p>
+<div class="dv-row">
+<div>
+<p class="dv-n">4</p>
+<p class="dv-t">Where the employers’ ads also go, and what they cost there</p>
+<p class="dv-q">Who else sells the ad, and how does it get there?</p>
+<p class="dv-a">51 of 57 other Swiss boards undercut the entry price, three rivals sell whole networks with one order, and one applicant tracking system (ATS), the recruiting software employers post from, feeds a rival for free by default. The ad has become cheap and mobile. The employer’s answer on whether it worked has not.</p>
+<p class="dv-s">SLIDES 13 TO 14</p>
+</div>
+<div class="dv-map"><svg aria-label="Small platform map, chapter 4: the parts this chapter touches are lit." width="360" height="360" viewBox="0 0 180 180">
+<line x1="90" y1="90" x2="32" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="148" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="52" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="138" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="90" y2="12" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="40" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="140" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<circle cx="32" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="148" cy="90" r="11" fill="#1b6f6a"/>
+<circle cx="52" cy="42" r="11" fill="#1b6f6a"/>
+<circle cx="128" cy="42" r="11" fill="#1b6f6a"/>
+<circle cx="128" cy="138" r="11" fill="#1b6f6a"/>
+<circle cx="90" cy="12" r="8" fill="#d9dbdf"/>
+<circle cx="40" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="140" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="90" cy="90" r="20" fill="#d9dbdf"/>
+</svg><p class="mm-cap">WHERE THE AD ALSO GOES</p></div>
+</div>
+<p class="num">12</p>
+</section></div>
+
+<!-- slide 13: ch3-boards -->
+<div class="sl"><section id="ch3-boards">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 4 of 9</p><p class="st-off">Where the ads also go</p></div>
+<h1 class="t">51 of the 57 other Swiss job boards in the directory cost less than jobs.ch’s entry price.&nbsp;<br>The median is CHF 370 against CHF 650</h1>
+<p class="sub">Price per single ad on the 66 boards of the JobBoard Index <a class="ref" href="https://www.jobboardindex.ch/jobboard-index"><sup>1</sup></a>, grouped by band. Nine of the 66 are JobCloud brands <a class="ref" href="https://www.jobboardindex.ch/jobboard-index"><sup>1</sup></a>. jobs.ch Basic costs CHF 650 for 31 days <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>2</sup></a>.</p>
+<div class="body"><div class="grow">
+<div class="hb">
+<svg aria-label="Horizontal bars: 66 Swiss job boards by price per ad. Under 200 francs 14, 200 to 299 6, 300 to 399 14, 400 to 499 15, 500 to 649 3, exactly 650 9 of which 8 JobCloud brands, above 650 5. Median 390." width="1000" height="500" viewBox="0 0 1000 500">
+<rect x="240" y="10" width="504" height="44" fill="#3b4048"/>
+<rect x="240" y="72" width="216" height="44" fill="#3b4048"/>
+<rect x="240" y="134" width="504" height="44" fill="#3b4048"/>
+<rect x="240" y="196" width="540" height="44" fill="#3b4048"/>
+<rect x="240" y="258" width="108" height="44" fill="#3b4048"/>
+<rect x="240" y="320" width="324" height="44" fill="#1b6f6a"/>
+<rect x="240" y="320" width="288" height="44" fill="#1b6f6a"/><rect x="528" y="320" width="36" height="44" fill="#3b4048"/>
+<rect x="240" y="382" width="180" height="44" fill="#8a9096"/>
+<line x1="240" y1="0" x2="240" y2="440" stroke="#1d2126" stroke-width="2"/>
+</svg>
+<p class="hl" style="left:0; top:20px; width:230px">Under CHF 200</p>
+<p class="hv" style="left:754px; top:20px">14</p>
+<p class="hl" style="left:0; top:82px; width:230px">CHF 200 to 299</p>
+<p class="hv" style="left:466px; top:82px">6</p>
+<p class="hl" style="left:0; top:144px; width:230px">CHF 300 to 399</p>
+<p class="hv" style="left:754px; top:144px">14</p>
+<p class="hl" style="left:0; top:206px; width:230px">CHF 400 to 499</p>
+<p class="hv" style="left:790px; top:206px">15</p>
+<p class="hl" style="left:0; top:268px; width:230px">CHF 500 to 649</p>
+<p class="hv" style="left:358px; top:268px">3</p>
+<p class="hl" style="left:0; top:330px; width:230px">Exactly CHF 650</p>
+<p class="hv" style="left:574px; top:330px">9 <span class="c-teal">8 of them JobCloud brands</span></p>
+<p class="hl" style="left:0; top:392px; width:230px">Above CHF 650</p>
+<p class="hv" style="left:430px; top:392px">5</p>
+<p class="hs" style="left:240px; top:452px; width:760px">Number of boards in the JobBoard Index directory, 66 in all, read 16.12.2026 <a class="ref" href="https://www.jobboardindex.ch/jobboard-index"><sup>1</sup></a>. One bar unit is one board. Prices as listed, VAT status not stated.</p>
+</div>
+<div class="gside">
+<p class="gbig c-red">51 of 57</p>
+<p class="gbt">other boards cost less than CHF 650. One costs the same, five cost more. Median of the 57: CHF 370 <a class="ref" href="https://www.jobboardindex.ch/jobboard-index"><sup>1</sup></a>. Median of all 66: CHF 390 <a class="ref" href="https://www.jobboardindex.ch/jobboard-index"><sup>1</sup></a>.</p>
+<p class="gcl">THREE RIVAL NETWORKS, ONE ORDER EACH</p>
+<div class="calc">
+<div class="crow"><p class="c-l">jobchannel, 125 specialist and regional domains <a class="ref" href="https://www.jobchannel.ch/"><sup>3</sup></a></p><p class="c-v">from CHF 390 <a class="ref" href="https://www.jobchannel.ch/de/main/angebote/"><sup>4</sup></a></p></div>
+<div class="crow"><p class="c-l">CH Media Classifieds, 7 regional boards <a class="ref" href="https://Jobmittelland.ch/static/preisliste.pdf"><sup>5</sup></a></p><p class="c-v">CHF 420, plus 250 per further board <a class="ref" href="https://Jobmittelland.ch/static/preisliste.pdf"><sup>5</sup></a></p></div>
+<div class="crow"><p class="c-l">publicjobs.ch, board that also posts ads to other boards <a class="ref" href="https://www.jobboardindex.ch/jobboard-index"><sup>1</sup></a></p><p class="c-v">CHF 170 <a class="ref" href="https://www.jobboardindex.ch/jobboard-index"><sup>1</sup></a></p></div>
+</div>
+<p class="gnote"><b>Where the price does not hold:</b> profession boards with a captive readership, Lawjobs and Medi-Karriere, price at CHF 855 to 1,460, inside the jobs.ch range <a class="ref" href="https://weblaw.ch/en/produkte/lawjobs/inserieren"><sup>6</sup></a> <a class="ref" href="https://www.medi-karriere.ch/arbeitgeber/preisliste/"><sup>8</sup></a>.</p>
+<p class="gnote"><b>Limit:</b> the directory is run by an agency that sells job ads <a class="ref" href="https://www.jobboardindex.ch/ueber-uns"><sup>7</sup></a>. List prices, not realised prices. JobCloud’s realised price per ad is not published.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">And three of the rivals sell whole networks, one of them fed by an ATS for free.</p></div>
+<p class="foot"><a class="ref" href="https://www.jobboardindex.ch/jobboard-index">1</a> JobAd Agency, JobBoard Index, list of 66 boards with price per ad, read 18.12.2026. Own count of the 66 listed prices: medians, bands and the 57 without JobCloud brands · <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/">2</a> JobCloud AG, pricing page, copy of 02.12.2026 · <a class="ref" href="https://www.jobchannel.ch/">3</a> jobchannel ag, home page, domain count by the census · <a class="ref" href="https://www.jobchannel.ch/de/main/angebote/">4</a> jobchannel ag, offers page · <a class="ref" href="https://Jobmittelland.ch/static/preisliste.pdf">5</a> CH Media, jobmittelland.ch price list, undated · <a class="ref" href="https://weblaw.ch/en/produkte/lawjobs/inserieren">6</a> Weblaw, Lawjobs prices · <a class="ref" href="https://www.jobboardindex.ch/ueber-uns">7</a> JobBoard Index, about page · <a class="ref" href="https://www.medi-karriere.ch/arbeitgeber/preisliste/">8</a> Medi-Karriere, price list.</p>
+<p class="num">13</p>
+</section></div>
+
+<!-- slide 14: ch4-networks -->
+<div class="sl"><section id="ch4-networks">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 4 of 9</p><p class="st-off">Where the ads also go</p></div>
+<h1 class="t">Three rivals sell a whole network with one order, and one applicant tracking system, the software employers post from, sends every customer job to one of them by default, free of charge</h1>
+<p class="sub">The ad no longer travels one board at a time. Networks bundle dozens of sites into one booking, and the employer’s own software decides the channel before any sales call.</p>
+<div class="body"><div class="t4">
+<div class="tl">
+<p class="tl-k">NETWORK 1 · JOBCHANNEL</p>
+<p class="tl-n">125 <a class="ref" href="https://www.jobchannel.ch/"><sup>1</sup></a></p>
+<p class="tl-h">specialist and regional domains, one booking from CHF 390 <a class="ref" href="https://www.jobchannel.ch/de/main/angebote/"><sup>2</sup></a></p>
+<p class="tl-t">Gold CHF 390, Platin 540, Pink 660 for 30 days, contingents from CHF 288 per ad <a class="ref" href="https://www.jobchannel.ch/de/main/angebote/"><sup>2</sup></a>. 22 French-named domains, no Italian one <a class="ref" href="https://www.jobchannel.ch/"><sup>1</sup></a>. Reach self-reported, 4 million page views a month, no audit <a class="ref" href="https://www.jobchannel.ch/"><sup>1</sup></a>.</p>
+<p class="tl-q">Gold is 40&#160;% below jobs.ch Basic per ad <sup>a</sup>.</p>
+</div>
+<div class="tl">
+<p class="tl-k">NETWORK 2 · CH MEDIA CLASSIFIEDS</p>
+<p class="tl-n">7 <a class="ref" href="https://Jobmittelland.ch/static/preisliste.pdf"><sup>3</sup></a></p>
+<p class="tl-h">regional boards, CHF 420 for the first, CHF 250 for each further board <a class="ref" href="https://Jobmittelland.ch/static/preisliste.pdf"><sup>3</sup></a></p>
+<p class="tl-t">ostjob, zentraljob, myjob, jobmittelland, jobbern, jobbasel, jobzueri, sold with print and radio of the publisher, plus jobs.nzz.ch as an add-on at CHF 525 <a class="ref" href="https://Jobmittelland.ch/static/preisliste.pdf"><sup>3</sup></a>.</p>
+<p class="tl-q">All seven for about CHF 1,920, less than two jobs.ch Ultimate Plus ads <sup>a</sup>.</p>
+</div>
+<div class="tl">
+<p class="tl-k">NETWORK 3 · PUBLICJOBS.CH</p>
+<p class="tl-n">CHF 170 <a class="ref" href="https://www.jobboardindex.ch/jobboard-index"><sup>4</sup></a></p>
+<p class="tl-h">per ad on the public-sector board, which also posts each ad to over 50 other sites <a class="ref" href="https://cms.weka.ch/fileadmin_personal_schweiz/USERDATA/Produktuebersicht_RecruitingSoftware_Oktober_2024.pdf"><sup>7</sup></a></p>
+<p class="tl-t">Board and distributor in one, for the public sector, education, health and NPOs. 1,621 published ads in the directory <a class="ref" href="https://www.jobboardindex.ch/jobboard-index"><sup>4</sup></a>.</p>
+<p class="tl-q">A quarter of the jobs.ch entry price <sup>a</sup>.</p>
+</div>
+<div class="tl">
+<p class="tl-k">THE DEFAULT · JOIN</p>
+<p class="tl-n c-red">0 <a class="ref" href="https://join.com/en/job-boards/jobchannel"><sup>5</sup></a></p>
+<p class="tl-h">francs: every job written in JOIN goes to jobchannel by default, no jobchannel account needed</p>
+<p class="tl-t">Paid upgrades are sold inside JOIN at the board’s rate, applications return to JOIN <a class="ref" href="https://join.com/en/job-boards/jobchannel"><sup>5</sup></a>. Other recruiting systems send the ad by default to jobs.ch, jobup.ch, Indeed, LinkedIn and XING at once <a class="ref" href="https://join.com/de/blog/beste-jobboersen-schweiz"><sup>6</sup></a>.</p>
+<p class="tl-q">The channel choice sits in the employer’s software, not in a sales conversation.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Chapter 5. Where the job seekers start their search.</p></div>
+<p class="foot"><a class="ref" href="https://www.jobchannel.ch/">1</a> jobchannel ag, home page, 16.12.2026, domain count from the page · <a class="ref" href="https://www.jobchannel.ch/de/main/angebote/">2</a> jobchannel ag, offers page · <a class="ref" href="https://Jobmittelland.ch/static/preisliste.pdf">3</a> CH Media, jobmittelland.ch price list, undated · <a class="ref" href="https://www.jobboardindex.ch/jobboard-index">4</a> JobBoard Index, directory page, publicjobs.ch entry, read 18.12.2026 · <a class="ref" href="https://join.com/en/job-boards/jobchannel">5</a> JOIN, job board page jobchannel, 29.10.2026 · <a class="ref" href="https://join.com/de/blog/beste-jobboersen-schweiz">6</a> JOIN, blog · <a class="ref" href="https://cms.weka.ch/fileadmin_personal_schweiz/USERDATA/Produktuebersicht_RecruitingSoftware_Oktober_2024.pdf">7</a> WEKA, recruiting software overview, October 2024 · a Own calculation against jobs.ch Basic CHF 650 and Ultimate Plus CHF 1,490.</p>
+<p class="num">14</p>
+</section></div>
+
+<!-- slide 15: div5 -->
+<div class="sl"><section id="div5" class="div">
+<p class="dv-k">JOBCLOUD · AN OUTSIDE VIEW · CHAPTER 5 OF 9</p>
+<div class="dv-row">
+<div>
+<p class="dv-n">5</p>
+<p class="dv-t">Where the job seekers start their search</p>
+<p class="dv-q">Where does the search begin, and is it still a JobCloud page?</p>
+<p class="dv-a">The seeker still arrives in volume, but the first step moves: to the federal job portal job-room.ch with 2.5 million visits a month, to jobagent.ch with over 250,000 collected jobs, to AI assistants, which 65 % of surveyed seekers have used and in which JobCloud took 4 of 11 and 8 of 20 links in two own tests. What does not move is the relationship with the employer who pays.</p>
+<p class="dv-s">SLIDE 16</p>
+</div>
+<div class="dv-map"><svg aria-label="Small platform map, chapter 5: the parts this chapter touches are lit." width="360" height="360" viewBox="0 0 180 180">
+<line x1="90" y1="90" x2="32" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="148" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="52" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="138" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="90" y2="12" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="40" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="140" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<circle cx="32" cy="90" r="11" fill="#1b6f6a"/>
+<circle cx="148" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="52" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="138" r="11" fill="#d9dbdf"/>
+<circle cx="90" cy="12" r="8" fill="#1b6f6a"/>
+<circle cx="40" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="140" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="90" cy="90" r="20" fill="#d9dbdf"/>
+</svg><p class="mm-cap">WHERE THE SEEKER STARTS</p></div>
+</div>
+<p class="num">15</p>
+</section></div>
+
+<!-- slide 16: ch3-systems -->
+<div class="sl"><section id="ch3-systems">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 5 of 9</p><p class="st-off">Where the seekers start</p></div>
+<h1 class="t">The seeker still arrives in volume, but the first step moves. The posting, the collected job index, the recruiter agent and the start of the job search now sit in four systems JobCloud does not own</h1>
+<p class="sub">6.18 million visits a month still reach the three boards, estimate by a traffic measurement service <a class="ref" href="https://www.similarweb.com/website/jobs.ch/"><sup>14</sup></a>. These are the four places where the ad or the search now starts outside JobCloud, each with the one published figure that shows its weight.</p>
+<div class="body"><div class="t4">
+<div class="tl">
+<p class="tl-k">1 · THE EMPLOYER’S POSTING SOFTWARE</p>
+<p class="tl-n">1 ATS <a class="ref" href="https://join.com/en/job-boards/jobchannel"><sup>1</sup></a></p>
+<p class="tl-h">sends every customer job to a rival network by default, free of charge</p>
+<p class="tl-t">JOIN, an applicant tracking system (ATS), posts each job to jobchannel without a jobchannel account, and sells paid upgrades inside JOIN <a class="ref" href="https://join.com/en/job-boards/jobchannel"><sup>1</sup></a>. Another ATS sends the ad by default to jobs.ch, jobup.ch, Indeed, LinkedIn and XING at once <a class="ref" href="https://join.com/de/blog/beste-jobboersen-schweiz"><sup>2</sup></a>. The channel choice sits in the employer’s software.</p>
+<p class="tl-q">JobCloud has 4 ATS partners since June 2024 <a class="ref" href="https://www.jobcloud.ch/c/en/technical-solution/ats-partner-faq-en/"><sup>3</sup></a>. Terms with ATS vendors: not published.</p>
+</div>
+<div class="tl">
+<p class="tl-k">2 · THE COLLECTED JOB INDEX</p>
+<p class="tl-n">250,000+ <a class="ref" href="https://www.jobagent.ch/"><sup>4</sup></a></p>
+<p class="tl-h">jobs claimed by jobagent.ch, which collects ads automatically from company websites, against 48,113 published ads on jobs.ch <a class="ref" href="https://www.jobboardindex.ch/jobportale/jobs-ch"><sup>5</sup></a></p>
+<p class="tl-t">jobagent.ch, run by x28, claims over 250,000 jobs <a class="ref" href="https://www.jobagent.ch/"><sup>4</sup></a>. The directory lists 48,113 published ads for jobs.ch <a class="ref" href="https://www.jobboardindex.ch/jobportale/jobs-ch"><sup>5</sup></a>, the site counter showed 34,680 <a class="ref" href="https://jobs.ch/en"><sup>6</sup></a>. About five times, by the higher count <sup>a</sup>. x28’s collection software reads job boards too, so JobCloud’s ads are likely inside that index, inferred <a class="ref" href="https://www.gbnews.ch/wp-content/gbnews-uploads/2026/03/jobradar-Q4-2025.pdf"><sup>7</sup></a>.</p>
+<p class="tl-q">Crawled jobs against paid ads: two definitions, one direction.</p>
+</div>
+<div class="tl">
+<p class="tl-k">3 · THE RECRUITER AGENT</p>
+<p class="tl-n">2 years <sup>b</sup></p>
+<p class="tl-h">behind LinkedIn and Indeed on announcement dates</p>
+<p class="tl-t">LinkedIn Hiring Assistant announced October 2024, globally available 03.09.2025 <a class="ref" href="https://news.linkedin.com/2025/hiring-assistant-globally-available"><sup>13</sup></a>, Indeed Talent Scout 10.09.2025 <a class="ref" href="https://www.indeed.com/news/releases/indeed-introduces-new-suite-of-hiring-products-career-scout-talent-scout-premium-sponsored-jobs-and-indeed-connect?co=US"><sup>8</sup></a>. JobCloud hires a product manager for agentic recruiting and an Applied AI team from December 2026 <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10247/engineering-manager-applied-ai-build-the-team-that-ships-agentic-ai"><sup>9</sup></a>.</p>
+<p class="tl-q">On the seeker side JobCloud’s features are level with LinkedIn and Indeed, on the employer side behind them <sup>b</sup>.</p>
+</div>
+<div class="tl">
+<p class="tl-k">4 · WHERE THE JOB SEARCH BEGINS</p>
+<p class="tl-n">2.5 m <a class="ref" href="https://www.similarweb.com/website/job-room.ch/"><sup>10</sup></a></p>
+<p class="tl-h">visits a month on the federal job portal job-room.ch, rank 1 or 2 in the Swiss category <a class="ref" href="https://www.similarweb.com/website/job-room.ch/"><sup>10</sup></a></p>
+<p class="tl-t">Similarweb, November 2026 <a class="ref" href="https://www.similarweb.com/website/job-room.ch/"><sup>10</sup></a>. Jobseekers in many cantons receive jobagent.ch Premium free through vouchers of the regional employment centres (RAV), per the Canton of Zurich’s page of 14.12.2026 <sup>11</sup>. 65&#160;% of 5,787 surveyed registered seekers have used AI in their search <a class="ref" href="https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/wirtschaft-arbeit/wirtschaftszahlen/AMOSA_KI_Jobsuche_Recruiting_2026.pdf"><sup>12</sup></a>. In two own tests of one assistant’s web search, JobCloud pages took 4 of 11 links for a German query and 8 of 20 for a French one <sup>c</sup>.</p>
+<p class="tl-q">The search can start at the employment centre, in an assistant or in a collected index before it reaches a JobCloud board. In every case the employer still has to be asked whether the ad worked.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Chapter 6. The number nobody holds.</p></div>
+<p class="foot"><a class="ref" href="https://join.com/en/job-boards/jobchannel">1</a> JOIN, job board page jobchannel, price date 29.10.2026 · <a class="ref" href="https://join.com/de/blog/beste-jobboersen-schweiz">2</a> JOIN, blog · <a class="ref" href="https://www.jobcloud.ch/c/en/technical-solution/ats-partner-faq-en/">3</a> JobCloud, ATS partner FAQ · <a class="ref" href="https://www.jobagent.ch/">4</a> jobagent.ch home page, 16.12.2026, self-reported · <a class="ref" href="https://www.jobboardindex.ch/jobportale/jobs-ch">5</a> JobBoard Index, jobs.ch profile, 09.12.2026 · <a class="ref" href="https://jobs.ch/en">6</a> jobs.ch counters, 16.12.2026 · <a class="ref" href="https://www.gbnews.ch/wp-content/gbnews-uploads/2026/03/jobradar-Q4-2025.pdf">7</a> x28, Jobradar Q4 2025 · <a class="ref" href="https://www.indeed.com/news/releases/indeed-introduces-new-suite-of-hiring-products-career-scout-talent-scout-premium-sponsored-jobs-and-indeed-connect?co=US">8</a> Indeed, release 10.09.2025 · <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10247/engineering-manager-applied-ai-build-the-team-that-ships-agentic-ai">9</a> JobCloud, job ad 10247 · <a class="ref" href="https://www.similarweb.com/website/job-room.ch/">10</a> Similarweb · 11 Canton of Zurich, biz portal, page of 14.12.2026, via the jobchannel report · <a class="ref" href="https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/wirtschaft-arbeit/wirtschaftszahlen/AMOSA_KI_Jobsuche_Recruiting_2026.pdf">12</a> AMOSA study, April 2026 · a 250,000 divided by 48,113 · <a class="ref" href="https://news.linkedin.com/2025/hiring-assistant-globally-available">13</a> LinkedIn, release 03.09.2025 · b Own count from the three dates: LinkedIn October 2024, Indeed September 2025, JobCloud’s hiring for the role December 2026 · c Own tests, 16.12.2026, one assistant, two queries · <a class="ref" href="https://www.similarweb.com/website/jobs.ch/">14</a> Similarweb, jobs.ch, jobup.ch, jobscout24.ch, Oct. and Nov. 2026.</p>
+<p class="num">16</p>
+</section></div>
+
+<!-- slide 17: div6 -->
+<div class="sl"><section id="div6" class="div">
+<p class="dv-k">JOBCLOUD · AN OUTSIDE VIEW · CHAPTER 6 OF 9</p>
+<div class="dv-row">
+<div>
+<p class="dv-n">6</p>
+<p class="dv-t">The number nobody holds: did the ad lead to a hire</p>
+<p class="dv-q">How is it captured, and by when must it be?</p>
+<p class="dv-a">JobCloud holds four data sets nobody else has, and none says whether a hire happened. It can be captured without building anything new: one question to the employer, returned through recruiting software JobCloud already connects to, documented for the EU AI Act, whose rules for hiring systems apply from 2 December 2027.</p>
+<p class="dv-s">SLIDES 18 TO 20</p>
+</div>
+<div class="dv-map"><svg aria-label="Small platform map, chapter 6: the parts this chapter touches are lit." width="360" height="360" viewBox="0 0 180 180">
+<line x1="90" y1="90" x2="32" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="148" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="52" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="138" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="90" y2="12" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="40" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="140" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="138" y1="98" x2="104" y2="98" stroke="#b4423a" stroke-width="3" stroke-dasharray="5 4"/>
+<circle cx="32" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="148" cy="90" r="11" fill="#1b6f6a"/>
+<circle cx="52" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="138" r="11" fill="#d9dbdf"/>
+<circle cx="90" cy="12" r="8" fill="#d9dbdf"/>
+<circle cx="40" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="140" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="90" cy="90" r="20" fill="#1b6f6a"/>
+</svg><p class="mm-cap">THE MISSING FLOW</p></div>
+</div>
+<p class="num">17</p>
+</section></div>
+
+<!-- slide 18: ch1-gap -->
+<div class="sl"><section id="ch1-gap">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 6 of 9</p><p class="st-off">The number nobody holds</p></div>
+<h1 class="t">JobCloud sees 74 million visits and 5.5 million applications a year. After the application it sees nothing, and neither does anyone else in public</h1>
+<p class="sub">The funnel of the three boards jobs.ch, jobup.ch and jobscout24.ch, drawn to scale from a traffic measurement service’s estimates. The red line is where the public counting ends.</p>
+<div class="body"><div class="grow">
+<div class="fun">
+<svg aria-label="Funnel drawn to scale: about 74 million visits a year narrow to 5.5 million applications in 2025, 7 percent of the visits. A red line marks where the counting ends." width="1000" height="500" viewBox="0 0 1000 500">
+<polygon points="0,10 190,10 500,232 740,232 740,268 500,268 190,490 0,490" fill="#1b6f6a"/>
+<rect x="772" y="0" width="4" height="500" fill="#b4423a"/>
+</svg>
+<p class="lb l-cap c-soft" style="left:20px; top:150px">VISITS</p>
+<p class="lb l-big c-light" style="left:20px; top:174px">74 m</p>
+<p class="lb l-txt c-light" style="left:20px; top:246px">a year <a class="ref-l" href="https://www.similarweb.com/website/jobs.ch/"><sup>1</sup></a> <a class="ref-l" href="https://www.similarweb.com/website/jobup.ch/"><sup>2</sup></a> <a class="ref-l" href="https://www.similarweb.com/website/jobscout24.ch/"><sup>3</sup></a></p>
+<p class="lbw l-sm c-soft" style="left:20px; top:280px; width:158px">6.18 m a month on the three boards <a class="ref-l" href="https://www.similarweb.com/website/jobs.ch/"><sup>1</sup></a> <a class="ref-l" href="https://www.similarweb.com/website/jobup.ch/"><sup>2</sup></a> <a class="ref-l" href="https://www.similarweb.com/website/jobscout24.ch/"><sup>3</sup></a>, times twelve. Estimate.</p>
+<p class="lb l-cap c-teal" style="left:510px; top:118px">APPLICATIONS 2025 <a class="ref" href="https://www.ringier.com/?p=23690"><sup>4</sup></a></p>
+<p class="lb l-big c-teal" style="left:510px; top:142px">5.5 m</p>
+<p class="lb l-txt c-ink" style="left:510px; top:282px">7&#160;% of the visits <sup>a</sup></p>
+<p class="lb l-cap c-red" style="left:800px; top:8px">PUBLIC COUNTING ENDS HERE</p>
+<div class="nb" style="top:40px"><p class="nb-n">Interviews</p><p class="nb-t">held in part by the employer’s recruiting software, by nobody as a series</p></div>
+<div class="nb" style="top:185px"><p class="nb-n">Hires</p><p class="nb-t">the employer knows and tells nobody</p></div>
+<div class="nb" style="top:330px"><p class="nb-n">Time to fill</p><p class="nb-t">and quality of hire: held by nobody</p></div>
+</div>
+<div class="gside">
+<p class="gbig c-red">0</p>
+<p class="gbt">public sources count any stage after the application: not JobCloud, not the employers as a series, not the public employment service.<sup>6</sup></p>
+<p class="gcl">COUNTED TODAY</p>
+<div class="gbar-on"><p class="gbar-t c-light">Visits and applications</p></div>
+<p class="gcl">COUNTED BY NOBODY</p>
+<div class="gbar-off"><p class="gbar-t c-red">Interviews, hires, time to fill</p></div>
+<p class="gnote">Beside the flow: 750,000 new profiles in 2025 <a class="ref" href="https://www.ringier.com/?p=23690"><sup>4</sup></a>, registrations plus 47&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>5</sup></a>, application starts plus 25&#160;% <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets"><sup>5</sup></a>. The seekers come. What becomes of their applications is not recorded.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">That blindness is not a lack of data.</p></div>
+<p class="foot"><a class="ref" href="https://www.similarweb.com/website/jobs.ch/">1</a> <a class="ref" href="https://www.similarweb.com/website/jobup.ch/">2</a> <a class="ref" href="https://www.similarweb.com/website/jobscout24.ch/">3</a> Similarweb, a traffic measurement service, estimates, jobs.ch and jobscout24.ch November 2026, jobup.ch October 2026. JobCloud’s own 2024 deck gave 7.94 m a month · <a class="ref" href="https://www.ringier.com/?p=23690">4</a> Ringier AG, media release, 05.05.2026 · <a class="ref" href="https://report.tx.group/2025/ar/en/tx-markets">5</a> TX Group, Annual Report 2025, TX Markets · 6 Searched and not found, 16.12.2026: JobCloud’s pages and owner reports, the four ATS vendors’ pages, SECO’s monitoring reports. A claim of absence, open to correction · a Own calculation: 5.5 m applications divided by 74 m visits.</p>
+<p class="num">18</p>
+</section></div>
+
+<!-- slide 19: ch1-data -->
+<div class="sl"><section id="ch1-data">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 6 of 9</p><p class="st-off">The number nobody holds</p></div>
+<h1 class="t">That blindness is not a lack of data. JobCloud holds four data sets nobody else in Switzerland has, and none of them can say whether a hire happened</h1>
+<p class="sub">What JobCloud holds, by size, what each data set describes, and the one that is missing.</p>
+<div class="body">
+<div class="dts">
+<div class="dt"><p class="dt-num">7.3 m</p><p class="dt-k">AD ARCHIVE <a class="ref" href="https://www.jobcloud.ch/wp-content/uploads/2026/06/jobs.ch-KI-Report.pdf"><sup>1</sup></a></p><p class="dt-t">Ads from 2019 to 2025, 18 occupation groups, 19 regions, with their performance.<a class="ref" href="https://www.jobcloud.ch/wp-content/uploads/2026/06/jobs.ch-KI-Report.pdf"><sup>1</sup></a> Nobody else in Switzerland holds it.</p><p class="dt-q">DOES IT SAY WHETHER A HIRE HAPPENED?</p><p class="dt-a">No</p></div>
+<div class="dt"><p class="dt-num">288,000</p><p class="dt-k">SALARY DATA <a class="ref" href="https://www.jobcloud.ch/wp-content/uploads/2026/06/jobs.ch-KI-Report.pdf"><sup>1</sup></a></p><p class="dt-t">Ads with a salary entry, first quarter 2022 to first quarter 2026.<a class="ref" href="https://www.jobcloud.ch/wp-content/uploads/2026/06/jobs.ch-KI-Report.pdf"><sup>1</sup></a> The only Swiss series of its size.</p><p class="dt-q">DOES IT SAY WHETHER A HIRE HAPPENED?</p><p class="dt-a">No</p></div>
+<div class="dt"><p class="dt-num">5.5 m</p><p class="dt-k">SEEKER BEHAVIOUR <a class="ref" href="https://www.ringier.com/?p=23690"><sup>2</sup></a></p><p class="dt-t">Applications in 2025, plus 750,000 new profiles.<a class="ref" href="https://www.ringier.com/?p=23690"><sup>2</sup></a> What seekers search, open and send.</p><p class="dt-q">DOES IT SAY WHETHER A HIRE HAPPENED?</p><p class="dt-a">No</p></div>
+<div class="dt"><p class="dt-num">100 m+</p><p class="dt-k">PARSER <a class="ref" href="https://www.jobcloud.ch/c/en/product/new-hr-tech-solutions/"><sup>5</sup></a></p><p class="dt-t">Parses a year, built in Vienna.<a class="ref" href="https://www.jobcloud.ch/c/en/product/new-hr-tech-solutions/"><sup>5</sup></a> Sold as a component, as HR Tech products.<a class="ref" href="https://www.jobcloud.ch/c/en/product/new-hr-tech-solutions/"><sup>5</sup></a></p><p class="dt-q">DOES IT SAY WHETHER A HIRE HAPPENED?</p><p class="dt-a">No</p></div>
+<div class="dt dt-off"><p class="dt-num">?</p><p class="dt-k">THE OUTCOME <sup>4</sup></p><p class="dt-t">What happens after the application: interview, hire, time to fill. Held by nobody.<sup>4</sup></p><p class="dt-q">DOES IT SAY WHETHER A HIRE HAPPENED?</p><p class="dt-a">It would</p></div>
+</div>
+<div class="cav">
+<div><p class="cav-k">WHAT IS UNPROVEN</p><p class="cav-t">My reading: the advantage of the four data sets is unproven until a model trained on them is measured against a generic one. Hiring labels are the scarcest data asset in this market.</p></div>
+<div><p class="cav-k">WHAT IS NOT PUBLIC</p><p class="cav-t">Candidate ranking and filtering are named only in the compliance platform’s case study, not in JobCloud’s public feature list.<a class="ref" href="https://www.modulos.ai/resources/switzerland-s-leading-job-platform"><sup>6</sup></a> <a class="ref" href="https://www.jobs.ch/en/ai-faq/"><sup>3</sup></a></p></div>
+</div>
+</div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">How the hire is captured, and by when.</p></div>
+<p class="foot"><a class="ref" href="https://www.jobcloud.ch/wp-content/uploads/2026/06/jobs.ch-KI-Report.pdf">1</a> JobCloud AG, jobs.ch KI Report 2026, June 2026 · <a class="ref" href="https://www.ringier.com/?p=23690">2</a> Ringier AG, media release on the financial year 2025, 05.05.2026 · <a class="ref" href="https://www.jobs.ch/en/ai-faq/">3</a> JobCloud AG, AI Usage Guide for JobCloud Platforms, copy of 05.12.2026 · 4 Who holds the outcome: my reading of the four ATS vendors’ product pages and JobCloud’s terms, 16.12.2026 · <a class="ref" href="https://www.jobcloud.ch/c/en/product/new-hr-tech-solutions/">5</a> JobCloud AG, HR Tech solutions page · <a class="ref" href="https://www.modulos.ai/resources/switzerland-s-leading-job-platform">6</a> Modulos AG, case study on JobCloud, 22.04.2026.</p>
+<p class="num">19</p>
+</section></div>
+
+<!-- slide 20: ch6-capture -->
+<div class="sl"><section id="ch6-capture">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 6 of 9</p><p class="st-off">The number nobody holds</p></div>
+<h1 class="t">The hire can be captured without building anything new: one question to the employer, returned through one of the four recruiting systems JobCloud already connects to</h1>
+<p class="sub" data-fit="shrink">Who holds each step after the application today, and the pilot I would run to close the last one. No recruiting system of JobCloud’s own, no scoring of candidates, only an exchange of three events: application received, interview held, hire made.</p>
+<div class="body"><div class="grow">
+<div class="hb">
+<svg aria-label="Three horizontal bars, people per role in the strict count of 251 visible staff: key account management 11, account management 18, client success 12, together 41. Below, a four-step ladder of the outcome after the application: application receipt held by JobCloud, screening partly in the ATS, interview confirmation only, hire not held." width="1000" height="500" viewBox="0 0 1000 500">
+
+<rect x="0" y="60" width="240" height="114" fill="#1b6f6a"/>
+<polygon points="240,100 252,117 240,134" fill="#5b6168"/>
+<rect x="253" y="60" width="240" height="114" fill="#cfe6e3"/>
+<polygon points="493,100 505,117 493,134" fill="#5b6168"/>
+<rect x="506" y="60" width="240" height="114" fill="#cfe6e3"/>
+<polygon points="746,100 758,117 746,134" fill="#5b6168"/>
+<rect x="761" y="62" width="236" height="110" fill="#fbf0ee" stroke="#b4423a" stroke-width="3" stroke-dasharray="10 7"/>
+</svg>
+<p class="hv" style="left:16px; top:76px; color:#fdfdfc">Application received</p><p class="hl" style="left:16px; top:106px; width:210px; color:#fdfdfc">JobCloud holds it</p>
+<p class="hv" style="left:269px; top:76px; color:#1d2126">Screening</p><p class="hl" style="left:269px; top:106px; width:210px; color:#1d2126">employer’s software, in part</p>
+<p class="hv" style="left:522px; top:76px; color:#1d2126">Interview</p><p class="hl" style="left:522px; top:106px; width:210px; color:#1d2126">employer’s software, confirmation only</p>
+<p class="hv" style="left:775px; top:76px; color:#b4423a">Hire</p><p class="hl" style="left:775px; top:106px; width:210px; color:#b4423a">held by nobody</p>
+<p class="hs" style="left:0; top:20px; width:1000px; font-size:16px; font-weight:700; letter-spacing:1.5px; color:#5b6168">WHO HOLDS EACH STEP AFTER THE APPLICATION TODAY <sup>3</sup></p>
+<p class="hs" style="left:0; top:190px; width:1000px">Application receipt at JobCloud, screening partly in the employer’s software, the interview at best as a confirmation, the hire known to the employer and told to nobody unless both sides agree to confirm it <sup>3</sup>. The 4 recruiting systems connected to JobCloud since June 2024: Recruitee, Refline, Teamtailor, Arca24 <a class="ref" href="https://www.jobcloud.ch/c/en/technical-solution/ats-partner-faq-en/"><sup>2</sup></a>.</p>
+</div>
+<div class="gside">
+<p class="gbig c-teal">4</p>
+<p class="gbt">applicant tracking systems (ATS), the recruiting software employers use, already connected to JobCloud since June 2024: Recruitee, Refline, Teamtailor, Arca24 <a class="ref" href="https://www.jobcloud.ch/c/en/technical-solution/ats-partner-faq-en/"><sup>2</sup></a>. The pilot uses one of them.</p>
+<p class="gcl">THE PILOT I PROPOSE <sup>4</sup></p>
+<div class="calc">
+<div class="crow"><p class="c-l">Who takes part</p><p class="c-v">willing employers, one connected ATS</p></div>
+<div class="crow"><p class="c-l">What travels back</p><p class="c-v">three events</p></div>
+<div class="crow"><p class="c-l">What JobCloud builds</p><p class="c-v">nothing new</p></div>
+<div class="crow"><p class="c-l">What is scored or automated</p><p class="c-v">nothing</p></div>
+</div>
+<p class="gnote"><b>What it buys:</b> an exchange of three events, application received, interview held, hire made, through a connection that exists <sup>4</sup>. The hire is confirmed by both sides when they agree to it <sup>3</sup>. Size, cost and date are for JobCloud to set once the employers are found. I do not know them from outside.</p>
+<p class="gnote"><b>By when:</b> high-risk duties of the EU AI Act for employment systems apply from 02.12.2027, and candidate ranking and filtering, which the compliance platform’s case study names, fall under them <a class="ref" href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj?locale=en"><sup>5</sup></a> <a class="ref" href="https://www.modulos.ai/resources/switzerland-s-leading-job-platform"><sup>6</sup></a>.&nbsp;</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Chapter 7. Who inside JobCloud talks to the employers.</p></div>
+<p class="foot"><a class="ref" href="https://www.jobcloud.ch/c/en/technical-solution/ats-partner-faq-en/">2</a> JobCloud AG, ATS partner FAQ, and <a class="ref" href="https://www.jobcloud.ch/wp-content/uploads/2024/07/Details-ATS-Partner-Evaluation.pdf">ATS partner evaluation</a>, July 2024 · 3 Who holds which step: my reading of the four ATS vendors’ product pages and JobCloud’s terms, 16.12.2026 · 4 My proposal · <a class="ref" href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj?locale=en">5</a> Regulation (EU) 2026/1744 with Regulation (EU) 2024/1689 · <a class="ref" href="https://www.modulos.ai/resources/switzerland-s-leading-job-platform">6</a> Modulos, case study 22.04.2026.</p>
+<p class="num">20</p>
+</section></div>
+
+<!-- slide 21: div7 -->
+<div class="sl"><section id="div7" class="div">
+<p class="dv-k">JOBCLOUD · AN OUTSIDE VIEW · CHAPTER 7 OF 9</p>
+<div class="dv-row">
+<div>
+<p class="dv-n">7</p>
+<p class="dv-t">Who inside JobCloud talks to the employers: 107 of 251</p>
+<p class="dv-q">Almost half of the visible staff. Who measures what?</p>
+<p class="dv-a">107 of 251 visible staff work in sales and sales support, 41 hold the employer relationship by title. They carry the revenue, their work runs in short cycles in the sales software, and nobody measures it. The lever is not a new team.</p>
+<p class="dv-s">SLIDES 22 TO 23</p>
+</div>
+<div class="dv-map"><svg aria-label="Small platform map, chapter 7: the parts this chapter touches are lit." width="360" height="360" viewBox="0 0 180 180">
+<line x1="90" y1="90" x2="32" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="148" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="52" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="138" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="90" y2="12" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="40" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="140" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<circle cx="32" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="148" cy="90" r="11" fill="#1b6f6a"/>
+<circle cx="52" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="138" r="11" fill="#d9dbdf"/>
+<circle cx="90" cy="12" r="8" fill="#d9dbdf"/>
+<circle cx="40" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="140" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="90" cy="90" r="20" fill="#1b6f6a"/>
+</svg><p class="mm-cap">WHO TALKS TO THE EMPLOYERS</p></div>
+</div>
+<p class="num">21</p>
+</section></div>
+
+<!-- slide 22: ch5-people -->
+<div class="sl"><section id="ch5-people">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 7 of 9</p><p class="st-off">Who talks to the employers</p></div>
+<h1 class="t">107 of 251 visible staff, almost half, work in sales and sales support. They carry the revenue, and they are the group with the least published AI support</h1>
+<p class="sub">Staff visible on JobCloud’s public team page and in public profiles, 251 with a clear role, counted per activity <sup>1</sup>, against what is published about AI support for each activity. Teal: the two activities that make up sales and sales support.</p>
+<div class="body"><div class="grow">
+<div class="hb">
+<svg aria-label="Horizontal bars of visible staff per activity, own count of 251: employer acquisition and account management 59, ad intake and sales operations 48, product and platform 79, seeker acquisition 19, people and culture 13, finance 14, active sourcing 7. The first two are priority 1 and 2 in the ecosystem report heat map, with the lowest readiness scores." width="1000" height="500" viewBox="0 0 1000 500">
+<rect x="340" y="28" width="295" height="40" fill="#1b6f6a"/>
+<rect x="340" y="82" width="240" height="40" fill="#1b6f6a"/>
+<rect x="340" y="136" width="395" height="40" fill="#9aa0a6"/>
+<rect x="340" y="190" width="95" height="40" fill="#9aa0a6"/>
+<rect x="340" y="244" width="65" height="40" fill="#9aa0a6"/>
+<rect x="340" y="298" width="70" height="40" fill="#9aa0a6"/>
+<rect x="340" y="352" width="35" height="40" fill="#9aa0a6"/>
+<line x1="340" y1="22" x2="340" y2="410" stroke="#1d2126" stroke-width="2"/>
+</svg>
+<p class="hs" style="left:0; top:0; width:330px; font-weight:700; letter-spacing:1.5px">ACTIVITY</p><p class="hs" style="left:340px; top:0; font-weight:700; letter-spacing:1.5px">VISIBLE STAFF <sup>1</sup></p><p class="hs" style="left:800px; top:0; font-weight:700; letter-spacing:1.5px">PUBLIC AI EVIDENCE <sup>2</sup></p>
+<p class="hl" style="left:0; top:37px; width:330px; font-size:16px">Employer acquisition and account management</p>
+<p class="hv" style="left:645px; top:37px; color:#1b6f6a">59</p>
+<p class="hv" style="left:800px; top:37px; color:#b4423a; font-weight:400; font-size:16px">none published</p>
+<p class="hl" style="left:0; top:91px; width:330px; font-size:16px">Ad intake, quality control and sales operations</p>
+<p class="hv" style="left:590px; top:91px; color:#1b6f6a">48</p>
+<p class="hv" style="left:800px; top:91px; color:#3b4048; font-weight:400; font-size:16px">none published</p>
+<p class="hl" style="left:0; top:145px; width:330px; font-size:16px">Product and platform operations</p>
+<p class="hv" style="left:745px; top:145px; color:#3b4048">79</p>
+<p class="hv" style="left:800px; top:145px; color:#3b4048; font-weight:400; font-size:16px">AI in every job ad</p>
+<p class="hl" style="left:0; top:199px; width:330px; font-size:16px">Seeker acquisition and brand</p>
+<p class="hv" style="left:445px; top:199px; color:#3b4048">19</p>
+<p class="hv" style="left:800px; top:199px; color:#3b4048; font-weight:400; font-size:16px">search and AI-assistant visibility roles</p>
+<p class="hl" style="left:0; top:253px; width:330px; font-size:16px">People and culture</p>
+<p class="hv" style="left:415px; top:253px; color:#3b4048">13</p>
+<p class="hv" style="left:800px; top:253px; color:#3b4048; font-weight:400; font-size:16px">training statement, no numbers</p>
+<p class="hl" style="left:0; top:307px; width:330px; font-size:16px">Finance and data intelligence</p>
+<p class="hv" style="left:420px; top:307px; color:#3b4048">14</p>
+<p class="hv" style="left:800px; top:307px; color:#3b4048; font-weight:400; font-size:16px">none published</p>
+<p class="hl" style="left:0; top:361px; width:330px; font-size:16px">Active sourcing, Spotted</p>
+<p class="hv" style="left:385px; top:361px; color:#3b4048">7</p>
+<p class="hv" style="left:800px; top:361px; color:#3b4048; font-weight:400; font-size:16px">AI matching claimed</p>
+<p class="hs" style="left:0; top:420px; width:1000px">Staff: own count of 251 visible staff from the public team page and public profiles, strict assignment, aggregates without names, 15.12.2026 <sup>1</sup>. Not a headcount. The other 12 of the 251 sit in activities with fewer than 7 visible staff each <sup>1</sup>. Public AI evidence: what JobCloud’s job ads and careers pages say about AI for each activity, read 16.12.2026. “None published” is not proof of absence <sup>2</sup>.</p>
+</div>
+<div class="gside">
+<p class="gbig c-teal">107 of 251</p>
+<p class="gbt">visible staff in employer acquisition, account management, ad intake, quality control and sales operations, 42.6&#160;% <sup>1</sup>.</p>
+<p class="gcl">WHY THIS GROUP FIRST</p>
+<div class="calc">
+<div class="crow"><p class="c-l">Share of visible staff</p><p class="c-v">42.6&#160;% <sup>1</sup></p></div>
+<div class="crow"><p class="c-l">Share of revenue contact: the only paying sides</p><p class="c-v">all of it</p></div>
+<div class="crow"><p class="c-l">Public statement on AI tools, training or targets</p><p class="c-v c-red">none <sup>2</sup></p></div>
+<div class="crow"><p class="c-l">Engineering and marketing, 98 staff: AI in job profiles</p><p class="c-v">every ad <sup>2</sup></p></div>
+</div>
+<p class="gnote"><b>What it means:</b> the work of this group runs in short transactional cycles in the sales software (CRM), with ads still checked by hand at intake <a class="ref" href="https://careers.jobcloud.ch/en/departments/"><sup>4</sup></a>. Repeatable tasks, measurable in weeks. Indeed chose sales and support first for its agents, with revenue per employee as the metric <a class="ref" href="https://www.indeed.com/lead/adding-ai-to-workflows-heres-what-weve-learned-at-indeed?co=US"><sup>5</sup></a>.</p>
+<p class="gnote"><b>Limit:</b> the counts rest on who is visible in public, not on payroll <sup>1</sup>.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Inside the 107: the 41 who hold the employer relationship.</p></div>
+<p class="foot">1 Own data, public team page and public profiles, aggregates without names, 15.12.2026 · 2 JobCloud job ads and careers pages, read 16.12.2026 · <a class="ref" href="https://careers.jobcloud.ch/en/departments/">4</a> JobCloud careers, departments page · <a class="ref" href="https://www.indeed.com/lead/adding-ai-to-workflows-heres-what-weve-learned-at-indeed?co=US">5</a> Indeed Lead, adding AI to workflows.</p>
+<p class="num">22</p>
+</section></div>
+
+<!-- slide 23: ch7-41 -->
+<div class="sl"><section id="ch7-41">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 7 of 9</p><p class="st-off">Who talks to the employers</p></div>
+<h1 class="t">Inside the 107, 41 people hold the employer relationship by title. They are the ones who could ask whether the ad led to a hire, and nobody measures their work in public</h1>
+<p class="sub">Key accounts, account management and client success, counted among the 251 visible staff with a clear role <sup>1</sup>, and the three grounds on which I would put this group first for AI enablement.</p>
+<div class="body"><div class="grow">
+<div class="hb"><svg aria-label="Three horizontal bars, people per role in the strict count of 251 visible staff: key account management 11, account management 18, client success 12, together 41." width="1000" height="500" viewBox="0 0 1000 500"><rect x="300" y="20" width="264" height="56" fill="#1b6f6a"/><rect x="300" y="92" width="432" height="56" fill="#1b6f6a"/><rect x="300" y="164" width="288" height="56" fill="#1b6f6a"/><line x1="300" y1="10" x2="300" y2="236" stroke="#1d2126" stroke-width="2"/></svg>
+<p class="hl" style="left:0; top:36px; width:290px; font-size:19px">Key account management</p><p class="hv c-teal" style="left:576px; top:36px; font-size:21px">11</p><p class="hl" style="left:0; top:108px; width:290px; font-size:19px">Account management</p><p class="hv c-teal" style="left:744px; top:108px; font-size:21px">18</p><p class="hl" style="left:0; top:180px; width:290px; font-size:19px">Client success</p><p class="hv c-teal" style="left:600px; top:180px; font-size:21px">12</p><p class="hs" style="left:0; top:250px; width:1000px">People per role among the 251 visible staff with a clear role, own data from the public team page and public profiles, aggregates without names, 15.12.2026 <sup>1</sup>. Counting probable roles too, the same three roles have 51 people inside 321 <sup>1</sup>. These are the people whose job title says they hold an employer relationship.</p><p class="hs" style="left:0; top:310px; width:1000px; font-size:16px; font-weight:700; letter-spacing:1.5px; color:#5b6168">THREE GROUNDS FOR PUTTING THIS GROUP FIRST</p><p class="hs" style="left:0; top:340px; width:320px; font-size:17px; color:#1d2126"><b>1 · The revenue.</b> Employers and agencies are the only paying sides, and these are the people who sell to them (chapter 1).</p><p class="hs" style="left:340px; top:340px; width:320px; font-size:17px; color:#1d2126"><b>2 · The work.</b> Short transactional cycles in the sales software (CRM), ads still checked by hand at intake <a class="ref" href="https://careers.jobcloud.ch/en/departments/"><sup>2</sup></a>: repeatable tasks, measurable in weeks.</p><p class="hs" style="left:680px; top:340px; width:320px; font-size:17px; color:#1d2126"><b>3 · The gap.</b> No public statement on AI tools, training or targets for this group, while engineering and marketing name AI in every job profile <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10253/senior-software-engineer-frontend-build-fast-accessible-web-experiences-with-ai-native-engineering"><sup>3</sup></a>.</p>
+</div>
+<div class="gside">
+<p class="gbig c-teal">41</p>
+<p class="gbt">people who speak to the employers who know whether the hire happened. The question is not yet part of their work <sup>1</sup>.</p>
+<p class="gcl">WHO MEASURES WHAT TODAY, IN PUBLIC</p>
+<div class="calc">
+<div class="crow"><p class="c-l">Revenue per account manager</p><p class="c-v c-red">not published</p></div>
+<div class="crow"><p class="c-l">Handling time per ad or ticket</p><p class="c-v c-red">not published</p></div>
+<div class="crow"><p class="c-l">AI tool use in sales and service</p><p class="c-v c-red">no statement <sup>1</sup></p></div>
+<div class="crow"><p class="c-l">AI in engineering job ads</p><p class="c-v">required in every ad <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10253/senior-software-engineer-frontend-build-fast-accessible-web-experiences-with-ai-native-engineering"><sup>3</sup></a></p></div>
+</div>
+<p class="gnote"><b>What it means:</b> the lever is not a new team. It is 107 people who already talk to the employers who pay, and whose work has no measured starting point. That measurement, a baseline of how long each task takes today, is the first deliverable of an enablement manager, before any tool.</p>
+<p class="gnote"><b>Limit:</b> counts rest on who is visible in public, not on payroll. Nothing here says these people do not use AI. It says nothing is published about it.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Chapter 8. What is known about AI inside JobCloud, and what the peers show.</p></div>
+<p class="foot">1 Own data, public team page and public profiles of JobCloud, aggregates without names, 15.12.2026 · <a class="ref" href="https://careers.jobcloud.ch/en/departments/">2</a> JobCloud careers, departments page · <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10253/senior-software-engineer-frontend-build-fast-accessible-web-experiences-with-ai-native-engineering">3</a> JobCloud AG, job ad 10253 and further engineering ads read 16.12.2026.</p>
+<p class="num">23</p>
+</section></div>
+
+<!-- slide 24: div8 -->
+<div class="sl"><section id="div8" class="div">
+<p class="dv-k">JOBCLOUD · AN OUTSIDE VIEW · CHAPTER 8 OF 9</p>
+<div class="dv-row">
+<div>
+<p class="dv-n">8</p>
+<p class="dv-t">What is known about AI inside JobCloud, and what the peers show</p>
+<p class="dv-q">Where is AI visible, and what do the large platforms measure?</p>
+<p class="dv-a">JobCloud’s visible AI is engineering: every engineering job ad requires AI tools, and for the 107 in sales and sales support nothing is published. The large job platforms publish engineering results too, and no sales-side figure. JobCloud has to build its own baseline, and that is an enablement manager’s job.</p>
+<p class="dv-s">SLIDES 25 TO 26</p>
+</div>
+<div class="dv-map"><svg aria-label="Small platform map, chapter 8: the parts this chapter touches are lit." width="360" height="360" viewBox="0 0 180 180">
+<line x1="90" y1="90" x2="32" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="148" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="52" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="138" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="90" y2="12" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="40" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="140" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<circle cx="32" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="148" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="52" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="138" r="11" fill="#d9dbdf"/>
+<circle cx="90" cy="12" r="8" fill="#d9dbdf"/>
+<circle cx="40" cy="160" r="8" fill="#1b6f6a"/>
+<circle cx="140" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="90" cy="90" r="20" fill="#1b6f6a"/>
+</svg><p class="mm-cap">AI INSIDE JOBCLOUD</p></div>
+</div>
+<p class="num">24</p>
+</section></div>
+
+<!-- slide 25: ch5-ready -->
+<div class="sl"><section id="ch5-ready">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 8 of 9</p><p class="st-off">AI inside JobCloud</p></div>
+<h1 class="t">JobCloud’s visible AI is engineering: every engineering job ad requires AI tools. For the 107 in sales and sales support, the largest group, nothing is published on tools, training or targets</h1>
+<p class="sub">What is published about AI inside JobCloud, read on 16.12.2026, against who works where. Not published does not mean absent.</p>
+<div class="body"><div class="grow">
+<div>
+<p class="gcl">WHAT IS PUBLISHED ABOUT AI, BY GROUP OF VISIBLE STAFF <sup>2</sup></p>
+<div class="hb" style="height:275px">
+<svg aria-label="Three horizontal bars of visible staff: engineering and marketing 98, sales and sales support 107, all other groups 46, out of 251. Beside each bar, what JobCloud publishes about AI for that group." width="1000" height="290" viewBox="0 0 1000 290">
+<rect x="0" y="10" width="882" height="64" fill="#1b6f6a"/>
+<rect x="0" y="104" width="963" height="64" fill="#fbf0ee" stroke="#b4423a" stroke-width="3" stroke-dasharray="10 7"/>
+<rect x="0" y="198" width="414" height="64" fill="#cfd4d8"/>
+</svg>
+<p class="hv" style="left:16px; top:22px; color:#fdfdfc">Engineering and marketing · 98 <sup>1</sup></p><p class="hl" style="left:16px; top:50px; width:850px; color:#fdfdfc">AI named in the job profiles, Copilot and coding agents required in every engineering ad <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10253/senior-software-engineer-frontend-build-fast-accessible-web-experiences-with-ai-native-engineering"><sup>3</sup></a></p>
+<p class="hv" style="left:16px; top:116px; color:#b4423a">Sales and sales support · 107 <sup>1</sup></p><p class="hl" style="left:16px; top:144px; width:930px; color:#b4423a">No public statement on tools, training or targets <sup>2</sup></p>
+<p class="hv" style="left:16px; top:210px; color:#1d2126">All other groups · 46 <sup>1</sup></p><p class="hl" style="left:16px; top:238px; width:560px; color:#1d2126">A training statement without numbers on the careers page <a class="ref" href="https://careers.jobcloud.ch/en/why-jobcloud/"><sup>4</sup></a></p>
+</div>
+<p class="read">Bars: staff visible on the public team page and in public profiles, 251 with a clear role, own count of 15.12.2026, not a headcount <sup>1</sup>. Text: what JobCloud’s job ads, careers pages and media releases say about AI for that group, read 16.12.2026 <sup>2</sup>.</p>
+<p class="gcl" style="margin-top:22px">WHAT JOBCLOUD PUBLISHES ABOUT ITS OWN USE OF AI <sup>2</sup></p>
+<div class="calc" style="width:1000px">
+<div class="crow"><p class="c-l">Tools required of engineers: GitHub Copilot, coding agents, tests and human review of generated code <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10253/senior-software-engineer-frontend-build-fast-accessible-web-experiences-with-ai-native-engineering"><sup>3</sup></a></p><p class="c-v c-teal">in every engineering ad</p></div>
+<div class="crow"><p class="c-l">Training in AI for all staff: stated on the careers page <a class="ref" href="https://careers.jobcloud.ch/en/why-jobcloud/"><sup>4</sup></a></p><p class="c-v">no numbers</p></div>
+<div class="crow"><p class="c-l">Measured results of AI use, in any department <sup>2</sup></p><p class="c-v c-red">none published</p></div>
+</div>
+</div>
+<div class="gside">
+<p class="gbig c-red">107 of 251</p>
+<p class="gbt">visible staff in sales and sales support, the largest group, with no public statement on AI tools, training or targets <sup>1</sup> <sup>2</sup>.</p>
+<p class="gcl">WHAT EXISTS IN PUBLIC, 16.12.2026 <sup>2</sup></p>
+<div class="calc">
+<div class="crow"><p class="c-l">An AI Hub, credited to the outgoing CEO <a class="ref" href="https://www.ringier.com/christian-nowak-appointed-as-ceo-of-jobcloud/"><sup>6</sup></a></p><p class="c-v">exists</p></div>
+<div class="crow"><p class="c-l">Head of AI Hub posting, team of about ten planned <a class="ref" href="https://www.linkedin.com/jobs/view/head-of-ai-hub-at-jobcloud-sa-jobup-ch-jobs-ch-4348766374/"><sup>7</sup></a></p><p class="c-v">02.02.2026</p></div>
+<div class="crow"><p class="c-l">Compliance platform in place <a class="ref" href="https://www.modulos.ai/resources/switzerland-s-leading-job-platform"><sup>8</sup></a></p><p class="c-v">since 05.03.2026</p></div>
+<div class="crow"><p class="c-l">Measured results of internal AI use published</p><p class="c-v c-red">none <sup>2</sup></p></div>
+</div>
+<p class="gnote">“Ten planned” is the posting’s design, not a headcount. The Hub’s reporting line is not public <sup>2</sup>.</p>
+<p class="gnote"><b>What it means:</b> nothing here says staff do not use AI. It says public sources show it only for engineering, which is also where the peers publish theirs, and not for the largest group. The next slide shows that this is the industry’s blind spot, not only JobCloud’s.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">What the large platforms measure, and where nobody does.</p></div>
+<p class="foot">1 Own data, public team page and public profiles, aggregates without names, 15.12.2026 · 2 JobCloud job ads, careers pages and media releases, read 16.12.2026 · <a class="ref" href="https://mycareer.jobcloud.ch/en/jobs/10253/senior-software-engineer-frontend-build-fast-accessible-web-experiences-with-ai-native-engineering">3</a> JobCloud AG, job ad 10253 · <a class="ref" href="https://careers.jobcloud.ch/en/why-jobcloud/">4</a> JobCloud careers, Why JobCloud · <a class="ref" href="https://www.ringier.com/christian-nowak-appointed-as-ceo-of-jobcloud/">6</a> Ringier, media release 09.12.2026 · <a class="ref" href="https://www.linkedin.com/jobs/view/head-of-ai-hub-at-jobcloud-sa-jobup-ch-jobs-ch-4348766374/">7</a> JobCloud, Head of AI Hub posting, on LinkedIn · <a class="ref" href="https://www.modulos.ai/resources/switzerland-s-leading-job-platform">8</a> Modulos, case study 22.04.2026.</p>
+<p class="num">25</p>
+</section></div>
+
+<!-- slide 26: ch5-bench -->
+<div class="sl"><section id="ch5-bench">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 8 of 9</p><p class="st-off">AI inside JobCloud</p></div>
+<h1 class="t">Even SEEK, Indeed, REA and LinkedIn publish AI results from engineering only. No company in the set publishes a sales-side figure, so JobCloud has to build its own baseline</h1>
+<p class="sub">What six job and classifieds companies publish about enabling their own staff, one figure each, and the unit of each figure. Different units, so no common chart.</p>
+<div class="body"><div class="grow">
+<div class="t4" style="grid-template-columns: repeat(3, 1fr); gap: 12px 36px">
+<div class="tl" style="min-height:230px">
+<p class="tl-k">SEEK · 3,091 EMPLOYEES <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nm4gt83pqzq.pdf"><sup>1</sup></a></p>
+<p class="tl-n" style="font-size:52px">&gt;85&#160;% <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nm4gt83pqzq.pdf"><sup>1</sup></a></p>
+<p class="tl-h">adoption of leading internal AI tools</p>
+<p class="tl-t">Over 75&#160;% of code written with AI assistance. Savings written into the FY2027 budget. ISO 42001 certified <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nm4gt83pqzq.pdf"><sup>1</sup></a></p>
+</div>
+<div class="tl" style="min-height:230px">
+<p class="tl-k">INDEED · ABOUT 11,000 EMPLOYEES <a class="ref" href="https://www.indeed.com/lead/adding-ai-to-workflows-heres-what-weve-learned-at-indeed?co=US"><sup>3</sup></a></p>
+<p class="tl-n" style="font-size:52px">25 to 97&#160;% <a class="ref" href="https://newsletter.getdx.com/p/2x-the-power-users-how-structured"><sup>2</sup></a></p>
+<p class="tl-h">weekly AI tool use in engineering, before and after training</p>
+<p class="tl-t">Coding time minus about 20&#160;% <a class="ref" href="https://newsletter.getdx.com/p/2x-the-power-users-how-structured"><sup>2</sup></a>. Agents first for sales and support, metric revenue per employee <a class="ref" href="https://www.indeed.com/lead/adding-ai-to-workflows-heres-what-weve-learned-at-indeed?co=US"><sup>3</sup></a>. Model of a few AI champions per team replaced by training for all <a class="ref" href="https://newsletter.getdx.com/p/2x-the-power-users-how-structured"><sup>2</sup></a></p>
+</div>
+<div class="tl" style="min-height:230px">
+<p class="tl-k">REA GROUP</p>
+<p class="tl-n" style="font-size:52px">88&#160;% <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260806/pdf/072gll4f7pt49b.pdf"><sup>4</sup></a></p>
+<p class="tl-h">of employees completed the AI literacy programme, the training in using AI</p>
+<p class="tl-t">The CEO’s incentive includes the group’s approach to AI. AI governance checked for 214 new suppliers <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260806/pdf/072gll4f7pt49b.pdf"><sup>4</sup></a></p>
+</div>
+<div class="tl" style="min-height:230px">
+<p class="tl-k">LINKEDIN</p>
+<p class="tl-n" style="font-size:52px">5 to 8&#160;% <a class="ref" href="https://fortune.com/2026/04/03/ai-adoption-employee-agency-linkedin-hanson-shroff/"><sup>5</sup></a></p>
+<p class="tl-h">measurable performance improvement after AI coaching, secondary source</p>
+<p class="tl-t">Enablement owned jointly by the Chief People Officer and the Head of Engineering. Function heads build the agent for their function <a class="ref" href="https://fortune.com/2026/04/03/ai-adoption-employee-agency-linkedin-hanson-shroff/"><sup>5</sup></a></p>
+</div>
+<div class="tl" style="min-height:230px">
+<p class="tl-k">RINGIER · OWNER OF JOBCLOUD</p>
+<p class="tl-n" style="font-size:52px">21 months <a class="ref" href="https://www.netzwoche.ch/news/2025-09-23/chief-innovation-and-ai-officer-verlaesst-ringier"><sup>6</sup></a></p>
+<p class="tl-h">of a central chief AI officer, then enablement moved into the divisions and the people function</p>
+<p class="tl-t">Weekly AI learning hour for about 5,000 employees. ChatGPT Enterprise rollout since 31.08.2026 <a class="ref" href="https://www.netzwoche.ch/news/2025-09-23/chief-innovation-and-ai-officer-verlaesst-ringier"><sup>6</sup></a></p>
+</div>
+<div class="tl" style="min-height:230px">
+<p class="tl-k">TX GROUP, TAMEDIA · OWNER OF JOBCLOUD</p>
+<p class="tl-n" style="font-size:52px">8 people <a class="ref" href="https://www.horizont.net/schweiz/nachrichten/ki-in-der-medienprodukjtion-tamedia-darf-bei-ai-launchpad-mitmachen-218324"><sup>10</sup></a></p>
+<p class="tl-h">in the AI team of a group with 2,874 full-time positions <a class="ref" href="https://www.horizont.net/schweiz/nachrichten/ki-in-der-medienprodukjtion-tamedia-darf-bei-ai-launchpad-mitmachen-218324"><sup>10</sup></a> <a class="ref" href="https://report.tx.group/2025/ar/downloads/en/tx-group-Annual-Report-2025-en.pdf"><sup>7</sup></a></p>
+<p class="tl-t">All Tamedia employees trained in responsible AI use by end of 2025 <a class="ref" href="https://report.tx.group/2025/ar/downloads/en/tx-group-Annual-Report-2025-en.pdf"><sup>7</sup></a>. JobCloud’s Hub: about ten planned for 272 full-time positions <a class="ref" href="https://www.linkedin.com/jobs/view/head-of-ai-hub-at-jobcloud-sa-jobup-ch-jobs-ch-4348766374/"><sup>8</sup></a></p>
+</div>
+</div>
+<div class="gside">
+<p class="gcl">WHAT I TAKE FROM THIS FOR A COMPANY OF 272 FULL-TIME POSITIONS <a class="ref" href="https://report.tx.group/2025/ar/downloads/en/tx-group-Annual-Report-2025-en.pdf"><sup>7</sup></a></p>
+<div class="calc">
+<div class="crow"><p class="c-l">Structures defined per team or per week scale down. An executive seat does not.</p></div>
+<div class="crow"><p class="c-l">A central AI unit can be a phase: Ringier 21 months, Indeed’s champions replaced by training for all. <a class="ref" href="https://www.netzwoche.ch/news/2025-09-23/chief-innovation-and-ai-officer-verlaesst-ringier"><sup>6</sup></a> <a class="ref" href="https://newsletter.getdx.com/p/2x-the-power-users-how-structured"><sup>2</sup></a></p></div>
+<div class="crow"><p class="c-l">A central unit of about ten for 272 people is a higher ratio than any disclosed case. <a class="ref" href="https://www.linkedin.com/jobs/view/head-of-ai-hub-at-jobcloud-sa-jobup-ch-jobs-ch-4348766374/"><sup>8</sup></a></p></div>
+<div class="crow"><p class="c-l">Published results are engineering results. A sales-heavy company must measure its own starting point.</p></div>
+</div>
+<p class="gnote">My reading of the published table, not measurements. Two companies tie AI use to money by rule: SEEK writes the savings into the budget <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nm4gt83pqzq.pdf"><sup>1</sup></a>, REA writes it into the CEO’s pay <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260806/pdf/072gll4f7pt49b.pdf"><sup>4</sup></a>.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Chapter 9. The first year of AI enablement at JobCloud.</p></div>
+<p class="foot"><a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nm4gt83pqzq.pdf">1</a> SEEK, Annual Report FY2026, 12.08.2026 · <a class="ref" href="https://newsletter.getdx.com/p/2x-the-power-users-how-structured">2</a> DX, engineering enablement at Indeed · <a class="ref" href="https://www.indeed.com/lead/adding-ai-to-workflows-heres-what-weve-learned-at-indeed?co=US">3</a> Indeed Lead · <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260806/pdf/072gll4f7pt49b.pdf">4</a> REA Group, Annual Report 2026 · <a class="ref" href="https://fortune.com/2026/04/03/ai-adoption-employee-agency-linkedin-hanson-shroff/">5</a> Fortune, 03.04.2026 · <a class="ref" href="https://www.netzwoche.ch/news/2025-09-23/chief-innovation-and-ai-officer-verlaesst-ringier">6</a> Netzwoche, 23.09.2025, <a class="ref" href="https://www.ringier.com/?p=24145">Ringier media release on the OpenAI enterprise agreement</a>, and <a class="ref" href="https://www.bfh.ch/de/aktuell/fachveranstaltungen/digitals-snack-ai-journey-ringier/">BFH event page on Ringier’s AI journey</a> · <a class="ref" href="https://report.tx.group/2025/ar/downloads/en/tx-group-Annual-Report-2025-en.pdf">7</a> TX Group, Annual Report 2025 · <a class="ref" href="https://www.linkedin.com/jobs/view/head-of-ai-hub-at-jobcloud-sa-jobup-ch-jobs-ch-4348766374/">8</a> JobCloud, Head of AI Hub posting, 02.02.2026 · <a class="ref" href="https://www.horizont.net/schweiz/nachrichten/ki-in-der-medienprodukjtion-tamedia-darf-bei-ai-launchpad-mitmachen-218324">10</a> Horizont, Tamedia AI team.</p>
+<p class="num">26</p>
+</section></div>
+
+<!-- slide 27: div9 -->
+<div class="sl"><section id="div9" class="div">
+<p class="dv-k">JOBCLOUD · AN OUTSIDE VIEW · CHAPTER 9 OF 9</p>
+<div class="dv-row">
+<div>
+<p class="dv-n">9</p>
+<p class="dv-t">The first year of AI enablement at JobCloud</p>
+<p class="dv-q">What would I do in the first year, in what order, and by when?</p>
+<p class="dv-a">Four weeks to measure how sales and service work today, before any tool. Then training for all staff, with completion tracked. One deadline that is not JobCloud’s to move: 2 December 2027, when the EU AI Act applies to hiring systems. The first month is a measurement, not a tool.</p>
+<p class="dv-s">SLIDES 28 TO 29</p>
+</div>
+<div class="dv-map"><svg aria-label="Small platform map, chapter 9: the parts this chapter touches are lit." width="360" height="360" viewBox="0 0 180 180">
+<line x1="90" y1="90" x2="32" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="148" y2="90" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="52" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="42" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="128" y2="138" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="90" y2="12" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="40" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<line x1="90" y1="90" x2="140" y2="160" stroke="#c9ccd1" stroke-width="2"/>
+<circle cx="32" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="148" cy="90" r="11" fill="#d9dbdf"/>
+<circle cx="52" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="42" r="11" fill="#d9dbdf"/>
+<circle cx="128" cy="138" r="11" fill="#d9dbdf"/>
+<circle cx="90" cy="12" r="8" fill="#d9dbdf"/>
+<circle cx="40" cy="160" r="8" fill="#d9dbdf"/>
+<circle cx="140" cy="160" r="8" fill="#1b6f6a"/>
+<circle cx="90" cy="90" r="20" fill="#1b6f6a"/>
+</svg><p class="mm-cap">THE FIRST YEAR</p></div>
+</div>
+<p class="num">27</p>
+</section></div>
+
+<!-- slide 28: ch6-start -->
+<div class="sl"><section id="ch6-start">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 9 of 9</p><p class="st-off">The first year</p></div>
+<h1 class="t">The first month is a measurement, not a tool: four weeks of counting today’s tasks in sales, sales operations and service, then training for all, tracked against the best published levels at SEEK and REA</h1>
+<p class="sub">What I would do as AI enablement manager, in sequence through 2027, the two levels the peers publish that the first year would be measured against, and the one date set by law.</p>
+<div class="body"><div class="grow">
+<div class="tlx">
+<svg aria-label="Timeline of 2027 in four steps: days 1 to 30, days 31 to 90 with the four-week baseline, second quarter, third and fourth quarter. The first two steps are marked as the start." width="1000" height="500" viewBox="0 0 1000 500">
+<line x1="0" y1="40" x2="1000" y2="40" stroke="#1d2126" stroke-width="2"/>
+<circle cx="12" cy="40" r="10" fill="#1b6f6a"/>
+<rect x="0" y="70" width="230" height="6" fill="#1b6f6a"/>
+<circle cx="262" cy="40" r="10" fill="#1b6f6a"/>
+<rect x="250" y="70" width="230" height="6" fill="#1b6f6a"/>
+<circle cx="512" cy="40" r="10" fill="#1b6f6a"/>
+<circle cx="762" cy="40" r="10" fill="#b4423a"/>
+</svg>
+<div class="tq" style="left:0px; top:86px"><p class="tq-k" style="color:#1b6f6a">WEEKS 1 TO 4</p><p class="tq-t">The measurement: in sales, sales operations and service, how many tasks of which kind, how long each takes, errors and rework, by site, language and role. Tasks are counted, not the hours of individual people <sup>1</sup>.</p></div>
+<div class="tq" style="left:250px; top:86px"><p class="tq-k" style="color:#1b6f6a">FROM MONTH 2</p><p class="tq-t">Training for all staff in using AI, with completion tracked, sales, sales operations and service first. Tools go to one group first, with a comparison group, so the effect can be shown against the measurement <sup>1</sup>.</p></div>
+<div class="tq" style="left:500px; top:86px"><p class="tq-k" style="color:#5b6168">IN PARALLEL</p><p class="tq-t">The hire pilot of chapter 6: willing employers and one of the four connected recruiting systems return three events to JobCloud, application received, interview held, hire made. Nothing is built, nothing is scored <sup>1</sup>.</p></div>
+<div class="tq" style="left:750px; top:86px"><p class="tq-k" style="color:#b4423a">BEFORE 02.12.2027</p><p class="tq-t">Every system that ranks or filters candidates documented and compliant with the EU AI Act’s rules for high-risk systems, which apply from that date <a class="ref" href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj?locale=en"><sup>5</sup></a>. Fines for breaches: up to EUR 15 million or 3&#160;% of worldwide turnover <a class="ref" href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj?locale=en"><sup>5</sup></a>.</p></div>
+<p class="hs" style="left:0; top:400px; width:1000px">My sequence for 2027, built on the facts of chapters 1 to 8. Not a JobCloud plan. Size, budget and owners of each step are for JobCloud to set. I do not know them from outside <sup>1</sup>.</p>
+</div>
+<div class="gside">
+<p class="gbig c-teal">4 weeks</p>
+<p class="gbt">of measuring today’s tasks before any tool <sup>1</sup>. Without it no result can be shown, and every published result in chapter 8 is a measured one.</p>
+<p class="gcl">THE TWO LEVELS THE PEERS PUBLISH</p>
+<div class="calc">
+<div class="crow"><p class="c-l">Staff using the internal AI tools, SEEK, FY2026 <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nm4gt83pqzq.pdf"><sup>3</sup></a></p><p class="c-v">over 85&#160;% <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nm4gt83pqzq.pdf"><sup>3</sup></a></p></div>
+<div class="crow"><p class="c-l">Staff with the AI training completed, REA, FY2026 <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260806/pdf/072gll4f7pt49b.pdf"><sup>4</sup></a></p><p class="c-v">88&#160;% <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260806/pdf/072gll4f7pt49b.pdf"><sup>4</sup></a></p></div>
+</div>
+<p class="gnote"><b>Why training first:</b> Article 4 of the EU AI Act has required AI literacy, trained staff, since 02.02.2025, <a class="ref" href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj?locale=en"><sup>5</sup></a>, and JobCloud put a compliance platform for the Act in place in March 2026 <a class="ref" href="https://www.modulos.ai/resources/switzerland-s-leading-job-platform"><sup>6</sup></a>. Training with completion tracking is the enablement manager’s measurable deliverable.</p>
+<p class="gnote"><b>What I would not do first:</b> a recruiting system of JobCloud’s own, autonomous agents, or any scoring of candidates. All three wait until the measurement and the data rights exist.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">What I could not see from outside, and what this deck refuses to claim.</p></div>
+<p class="foot">1 My plan and my measurement method · <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260812/pdf/072nm4gt83pqzq.pdf">3</a> SEEK, Annual Report FY2026 · <a class="ref" href="https://announcements.asx.com.au/asxpdf/20260806/pdf/072gll4f7pt49b.pdf">4</a> REA Group, Annual Report 2026 · <a class="ref" href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj?locale=en">5</a> Regulation (EU) 2026/1744, Digital Omnibus on AI, 08.07.2026, with Regulation (EU) 2024/1689, Articles 4 and 99 and Annex III · <a class="ref" href="https://www.modulos.ai/resources/switzerland-s-leading-job-platform">6</a> Modulos, case study on JobCloud, 22.04.2026.</p>
+<p class="num">28</p>
+</section></div>
+
+<!-- slide 29: ch6-blind -->
+<div class="sl"><section id="ch6-blind">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Chapter 9 of 9</p><p class="st-off">The first year</p></div>
+<h1 class="t">Seven figures that no public source holds, and eight claims that need internal evidence.</h1>
+<p class="sub">Left: what I looked for in public and did not find, each a number that would sharpen a chapter. Right: the claims I refuse to make until internal evidence exists.</p>
+<div class="body"><div class="two">
+<div>
+<p class="li-k">NOT PUBLIC, LOOKED FOR AND NOT FOUND <sup>1</sup></p>
+<p class="li"><b>Paid ads per year.</b> The directory shows 48,113 published ads on jobs.ch, the site counter 34,680, neither is a paid count <a class="ref" href="https://www.jobboardindex.ch/jobportale/jobs-ch"><sup>3</sup></a>.</p>
+<p class="li"><b>Revenue per ad.</b> Not published, and the paid ad count that an estimate would need is not published either, so it is on no slide <sup>1</sup>.</p>
+<p class="li"><b>Paying customers.</b> Three counts coexist, 30,000+, 35,000 and 49,000, none dated, none defined <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/"><sup>4</sup></a>.</p>
+<p class="li"><b>Conversion from application to hire,</b> for any cohort. The outcome is held by nobody <sup>2</sup>.</p>
+<p class="li"><b>National market share.</b> The 70&#160;% figure in circulation has no established basis, and this deck does not use it <sup>2</sup>.</p>
+<p class="li"><b>Which companies and sites the headcount covers.</b> Five figures with five definitions, from 169 visible people to “around 400” <sup>1</sup>.</p>
+<p class="li"><b>The Hub’s mandate and reporting line.</b> Not public. “About ten” is a posting’s design, not a team <a class="ref" href="https://www.linkedin.com/jobs/view/head-of-ai-hub-at-jobcloud-sa-jobup-ch-jobs-ch-4348766374/"><sup>5</sup></a>.</p>
+</div>
+<div>
+<p class="li-k">NOT ASSERTED WITHOUT INTERNAL EVIDENCE <sup>2</sup></p>
+<p class="li">No fixed payout, valuation or governance assumption about the owners.</p>
+<p class="li">No switch to billing by result for all. Pilots with invoices shown but not charged only.</p>
+<p class="li">No location or headcount target derived from public profiles.</p>
+<p class="li">No external market-share assertion.</p>
+<p class="li">No competitor economics inferred from traffic figures.</p>
+<p class="li">No consequential automated screening of candidates.</p>
+<p class="li">No general reduction of coverage or service.</p>
+<p class="li">No claim of realised adoption, benefits or staffing of the AI Hub.</p>
+</div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Where this outside view needs improvement, I would like to know. That is the conversation.</p></div>
+<p class="foot">1 Searches of 16.12.2026 across company pages, owner reports, registers and directories, by me and with the two research engines as tools · 2 My rule · <a class="ref" href="https://www.jobboardindex.ch/jobportale/jobs-ch">3</a> JobBoard Index, jobs.ch profile, 09.12.2026, and jobs.ch counters, 16.12.2026 · <a class="ref" href="https://www.jobcloud.ch/c/en/pricing/">4</a> JobCloud AG, pricing, careers and job ad pages, as read by the ecosystem report · <a class="ref" href="https://www.linkedin.com/jobs/view/head-of-ai-hub-at-jobcloud-sa-jobup-ch-jobs-ch-4348766374/">5</a> JobCloud, Head of AI Hub posting, 02.02.2026.</p>
+<p class="num">29</p>
+</section></div>
+
+<!-- slide 30: conclusion -->
+<div class="sl"><section id="conclusion">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">Conclusion</p><p class="st-off">One sentence</p></div>
+<h1 class="t">Read backwards, the nine chapters are one sentence</h1>
+<p class="sub">Each step is a chapter of this deck, with its figures and sources on its slides.</p>
+<div class="body">
+<div class="co"><div class="co-s"><p class="co-n">1</p><p class="co-t">Information stops after the application</p></div><div class="co-s"><p class="co-n">2</p><p class="co-t">so JobCloud sells time, not results</p></div><div class="co-s"><p class="co-n">3</p><p class="co-t">and since 2025 its revenue falls faster than the market</p></div><div class="co-s"><p class="co-n">4</p><p class="co-t">while the ad gets cheaper and more mobile</p></div><div class="co-s"><p class="co-n">5</p><p class="co-t">and the seeker’s first step moves away.</p></div><div class="co-s"><p class="co-n">6</p><p class="co-t">What closes that gap is one question to the employer, returned through software JobCloud already connects to,</p></div><div class="co-s"><p class="co-n">7</p><p class="co-t">the people who can operate it already hold the employer relationship,</p></div><div class="co-s"><p class="co-n">8</p><p class="co-t">nobody, not even the large platforms, has measured that side,</p></div><div class="co-s"><p class="co-n">9</p><p class="co-t">so 2027 begins with four weeks of measurement, not with a tool.</p></div></div>
+<p class="co-end">AI enablement at JobCloud might not be necessarily a tool rollout, but accompanying sales people who talk to employers to ask the one question, and building the connection that carries the answer back.</p>
+</div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Marcelo Caballero · 17.12.2026 · Work sample for the conversation about the AI Enablement Manager role.&nbsp;</p></div>
+<p class="foot">Method and limits on the next slide.</p>
+<p class="num">30</p>
+</section></div>
+
+<!-- slide 31: method -->
+<div class="sl"><section id="method">
+<p class="kicker">JOBCLOUD · AN OUTSIDE VIEW · WORK SAMPLE</p>
+<div class="sticker"><p class="st-on">About this deck</p><p class="st-off">Method and limits</p></div>
+<h1 class="t">How I know this: public sources, two AI research engines as tools, one register, every claim with its source. The judgments are mine</h1>
+<p class="sub">Six facts about how this deck was made, and what it cannot show.</p>
+<div class="body"><div class="craft">
+<div class="ct"><p class="ct-num">4</p><p class="ct-k">REPORTS FROM TWO AI ENGINES <sup>1</sup></p><p class="ct-t">Claude and ChatGPT, each on its own. Two reports on one common brief, two on the competitors. All dated 16.12.2026.</p></div>
+<div class="ct"><p class="ct-num">298</p><p class="ct-k">STATEMENTS IN ONE REGISTER <sup>2</sup></p><p class="ct-t">All four reports read and registered. Each statement keeps the report’s own confidence label: high, medium, low or inferred.</p></div>
+<div class="ct"><p class="ct-num">65</p><p class="ct-k">LINKED SOURCES ON THESE SLIDES <sup>3</sup></p><p class="ct-t">Every number on a slide carries a mark that leads to its source. No figure rests on an AI report’s own calculation. The reports served to find documents, the documents are the sources.</p></div>
+<div class="ct"><p class="ct-num">8</p><p class="ct-k">RULES FOR CONTRADICTIONS <sup>2</sup></p><p class="ct-t">The first four: a primary source beats both engines. A primary reference beats a secondary one. Two independent reports beat one. The newest dated source is the current state.</p></div>
+<div class="ct"><p class="ct-num">2</p><p class="ct-k">OWN DATA SETS <sup>4</sup></p><p class="ct-t">The public team page as aggregates, without names. Two live tests of how visible JobCloud is in an AI assistant’s search, in German and French.</p></div>
+<div class="ct"><p class="ct-num">Public only</p><p class="ct-k">WHAT THIS DECK CANNOT SHOW</p><p class="ct-t">No internal data, processes or systems. The engines gathered and registered. The priorities, the plan and the recommendation are mine.</p></div>
+</div></div>
+<div class="folge"><div class="folbar"></div><p class="folge-t">Where this outside view needs improvement, I would like to know. That is the conversation.</p></div>
+<p class="foot">1 The four reports: ecosystem report and competitor census (Claude), strategic review and jobchannel comparison (ChatGPT), 16.12.2026 · 2 Own register of 16.12.2026 · 3 Own count of the distinct source links in this deck · 4 Own data: public team page, 15.12.2026, and two assistant tests, 16.12.2026.</p>
+<p class="num">31</p>
+</section></div>
+
+</div>
+<style id="jc-nav-css">
+@media print{.sl{margin:0!important}}
+#jc-nav{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;align-items:center;gap:6px;background:rgba(253,253,252,.97);border:1.5px solid #c9ccd1;border-radius:10px;padding:8px 10px;box-shadow:0 6px 22px rgba(0,0,0,.14);font-family:'Fira Sans',Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:15px;color:#1d2126;user-select:none}
+#jc-nav button,#jc-nav a{appearance:none;border:1.5px solid #1b6f6a;background:#fdfdfc;color:#1b6f6a;font:inherit;font-weight:700;border-radius:7px;min-width:44px;height:44px;padding:0 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+#jc-nav button:hover,#jc-nav a:hover{background:#e3f0ee}
+#jc-nav button:focus-visible,#jc-nav a:focus-visible{outline:3px solid #1d2126;outline-offset:2px}
+#jc-nav .arrow{font-size:24px;background:#1b6f6a;color:#fdfdfc}
+#jc-nav .arrow:hover{background:#145652}
+#jc-nav .count{min-width:130px;text-align:center;font-weight:700;padding:0 6px}
+#jc-nav .count small{display:block;font-weight:400;color:#5b6168;font-size:12px;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jc-nav .sep{width:1px;height:28px;background:#c9ccd1;margin:0 4px}
+#jc-nav .grip{cursor:grab;color:#9aa2ab;font-size:18px;letter-spacing:-2px;padding:0 6px 0 2px;user-select:none;touch-action:none;line-height:1}
+#jc-nav.drag{cursor:grabbing;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#jc-nav.drag .grip{cursor:grabbing}
+#jc-menu{position:fixed;right:18px;bottom:84px;z-index:2147483001;max-height:60vh;width:min(600px,92vw);overflow:auto;background:#fdfdfc;border:1.5px solid #c9ccd1;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;display:none;font-family:'Fira Sans',Inter,Arial,sans-serif;font-size:15px}
+#jc-menu.open{display:block}
+#jc-menu div{padding:8px 10px;border-radius:6px;cursor:pointer;display:grid;grid-template-columns:36px 1fr;gap:8px;color:#1d2126}
+#jc-menu div:hover,#jc-menu div.cur{background:#e3f0ee}
+#jc-menu div b{color:#1b6f6a}
+#jc-hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:2147483001;background:#1d2126;color:#fdfdfc;padding:14px 18px;border-radius:10px;font-family:'Fira Sans',Inter,Arial,sans-serif;font-size:16px;line-height:1.45;max-width:min(720px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;gap:14px;align-items:flex-start}
+#jc-hint.open{display:flex}
+#jc-hint b{color:#cfe6e3}
+#jc-hint button{appearance:none;border:1px solid #fdfdfc;background:transparent;color:#fdfdfc;border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit;flex:none}
+@media (max-width:700px){#jc-nav{left:10px;right:10px;bottom:10px;justify-content:space-between;padding:6px}#jc-nav .count{min-width:0}#jc-nav .count small{display:none}#jc-nav .full,#jc-nav .sep{display:none}}
+@media print{#jc-nav,#jc-menu,#jc-hint{display:none!important}}
+</style>
+<div id="jc-hint" role="status"><div><b>How to navigate:</b> use the buttons bottom right, the arrow keys, the mouse wheel or swipe. "Go to slide" opens the table of contents, "Overview" returns to the start page. Drag the handle on the left of the bar to move it.</div><button type="button" id="jc-hint-x" aria-label="Close hint">Got it</button></div>
+<div id="jc-menu" role="listbox" aria-label="Go to slide"></div>
+<nav id="jc-nav" aria-label="Navigation">
+ <span class="grip" id="jc-grip" title="Move the bar" aria-hidden="true">&#8942;&#8942;</span>
+ <button type="button" class="arrow" id="jc-prev" aria-label="Previous slide" title="Back (left arrow)">&#8249;</button>
+ <div class="count" id="jc-count" aria-live="polite">Slide 1 of 1<small></small></div>
+ <button type="button" class="arrow" id="jc-next" aria-label="Next slide" title="Next (right arrow)">&#8250;</button>
+ <span class="sep"></span>
+ <button type="button" id="jc-toc" title="Table of contents">Go to slide</button>
+ <button type="button" class="full" id="jc-full" title="Full screen (key F)">Full screen</button>
+ <button type="button" id="jc-help" aria-label="How to navigate" title="How to navigate">?</button>
+ <a href="../index.html" title="Back to the start page">Overview</a>
+</nav>
+<script>
+(function(){
+  var wraps = Array.prototype.slice.call(document.querySelectorAll('.deck > .sl'));
+  var n = wraps.length, cur = -1;
+  var count = document.getElementById('jc-count'), menu = document.getElementById('jc-menu'), hint = document.getElementById('jc-hint'), nav = document.getElementById('jc-nav');
+  var W = 1920, H = 1080, GAP = 40;
+
+  /* scaling to the window width. The v7 deck has its own fit() in the head (transform plus negative
+     margins, capped at scale 1). This replaces the global binding so the deck's own load and resize
+     listeners call this version: same mechanics, no cap, so the deck fills a 2560 px window too. */
+  function jcFit(){
+    var s = Math.max(0.2, (window.innerWidth - 48) / W);
+    for (var i=0;i<n;i++){ var w = wraps[i]; w.style.transform = 'scale(' + s + ')'; w.style.marginBottom = (-H*(1-s)) + 'px'; w.style.marginRight = (-W*(1-s)) + 'px'; }
+  }
+  if (typeof fit === 'function') { window.removeEventListener('load', fit); window.removeEventListener('resize', fit); }
+  window.fit = jcFit; jcFit(); window.addEventListener('resize', jcFit); window.addEventListener('load', jcFit);
+
+  /* labels */
+  function txt(el){ return el ? (el.textContent || '').replace(/\s+/g,' ').trim() : ''; }
+  function label(i){
+    var sec = wraps[i].querySelector('section'); if (!sec) return 'Slide ' + (i+1);
+    if (sec.classList.contains('div')) { var k = txt(sec.querySelector('.dv-n')), tt = txt(sec.querySelector('.dv-t')); return (k ? 'Chapter ' + k + ': ' : '') + tt; }
+    if (sec.classList.contains('kcover')) return 'Cover: ' + txt(sec.querySelector('h1'));
+    var st = txt(sec.querySelector('.st-on')), h = txt(sec.querySelector('h1'));
+    if (st && /^Chapter/i.test(st)) return st + '. ' + h;
+    return st || h || ('Slide ' + (i+1));
+  }
+
+  function go(i){
+    i = Math.max(0, Math.min(n-1, i));
+    wraps[i].scrollIntoView({behavior:'smooth', block:'start'});
+    try { history.replaceState(null, '', '#s' + (i+1)); } catch(e) {}
+    hint.classList.remove('open');
+  }
+  function render(){ count.firstChild.nodeValue = 'Slide ' + (cur+1) + ' of ' + n; count.querySelector('small').textContent = label(cur); var rows = menu.children; for (var j=0;j<rows.length;j++) rows[j].classList.toggle('cur', j===cur); }
+  for (var i=0;i<n;i++) (function(i){ var d = document.createElement('div'); d.setAttribute('role','option'); d.innerHTML = '<b>' + (i+1) + '</b><span></span>'; d.lastChild.textContent = label(i); d.onclick = function(){ menu.classList.remove('open'); go(i); }; menu.appendChild(d); })(i);
+  function nearest(){ var mid = window.innerHeight / 2, best = 0, bd = Infinity; for (var i=0;i<n;i++){ var r = wraps[i].getBoundingClientRect(); var d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } } return best; }
+  function sync(){ var c = nearest(); if (c !== cur) { cur = c; render(); } }
+  setInterval(sync, 200); window.addEventListener('scroll', sync); window.addEventListener('resize', sync);
+
+  /* start: slide from the hash, else slide 1 */
+  try { history.scrollRestoration = 'manual'; } catch(e) {}
+  (function start(){
+    var m = /^#s?(\d+)$/.exec(location.hash);
+    if (m) { var i = Math.max(0, Math.min(n-1, Number(m[1])-1)); setTimeout(function(){ wraps[i].scrollIntoView({block:'start'}); sync(); }, 0); }
+    else if (!location.hash) { setTimeout(function(){ window.scrollTo(0,0); sync(); }, 0); }
+    else sync();
+  })();
+
+  document.getElementById('jc-prev').onclick = function(){ go(cur-1); };
+  document.getElementById('jc-next').onclick = function(){ go(cur+1); };
+  document.getElementById('jc-toc').onclick = function(){ menu.classList.toggle('open'); placeMenu(); };
+  document.getElementById('jc-full').onclick = function(){ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); };
+  document.getElementById('jc-help').onclick = function(){ hint.classList.add('open'); };
+  document.getElementById('jc-hint-x').onclick = function(){ hint.classList.remove('open'); try { localStorage.setItem('jc-nav-hint','1'); } catch(e) {} };
+  document.addEventListener('click', function(e){ if (!menu.contains(e.target) && !nav.contains(e.target)) menu.classList.remove('open'); });
+
+  window.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur+1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur-1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(n-1); }
+    else if (k === 'f' || k === 'F') { document.getElementById('jc-full').click(); }
+    else if (k === 'Escape') { menu.classList.remove('open'); hint.classList.remove('open'); }
+  });
+
+  /* first-open hint, 7 seconds */
+  var seen = false; try { seen = !!localStorage.getItem('jc-nav-hint'); } catch(e) {}
+  if (!seen) { hint.classList.add('open'); setTimeout(function(){ hint.classList.remove('open'); }, 7000); }
+
+  /* draggable bar, position remembered; the menu follows the bar */
+  function placeMenu(){ var r = nav.getBoundingClientRect(); menu.style.right = 'auto'; menu.style.bottom = 'auto'; menu.style.left = Math.max(8, Math.min(window.innerWidth - menu.offsetWidth - 8, r.right - menu.offsetWidth)) + 'px'; var top = r.top - menu.offsetHeight - 8; if (top < 8) top = r.bottom + 8; menu.style.top = top + 'px'; }
+  function setPos(x, y){ x = Math.max(0, Math.min(window.innerWidth - nav.offsetWidth, x)); y = Math.max(0, Math.min(window.innerHeight - nav.offsetHeight, y)); nav.style.left = x + 'px'; nav.style.top = y + 'px'; nav.style.right = 'auto'; nav.style.bottom = 'auto'; }
+  try { var p = JSON.parse(localStorage.getItem('jc-nav-pos') || 'null'); if (p && typeof p.x === 'number') setPos(p.x, p.y); } catch(e) {}
+  var grip = document.getElementById('jc-grip'), dx = 0, dy = 0;
+  grip.addEventListener('pointerdown', function(e){ var r = nav.getBoundingClientRect(); dx = e.clientX - r.left; dy = e.clientY - r.top; nav.classList.add('drag'); grip.setPointerCapture(e.pointerId); e.preventDefault(); });
+  grip.addEventListener('pointermove', function(e){ if (!nav.classList.contains('drag')) return; setPos(e.clientX - dx, e.clientY - dy); if (menu.classList.contains('open')) placeMenu(); });
+  function drop(e){ if (!nav.classList.contains('drag')) return; nav.classList.remove('drag'); var r = nav.getBoundingClientRect(); try { localStorage.setItem('jc-nav-pos', JSON.stringify({x:r.left, y:r.top})); } catch(err) {} }
+  grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
+  menu.addEventListener('wheel', function(e){ e.stopPropagation(); }, {passive:true});
+  menu.addEventListener('keydown', function(e){ e.stopPropagation(); });
+})();
+</script>
+</body></html>
