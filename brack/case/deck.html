@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRACK.Alltron Case, Marcelo Caballero, Master-Deck, 10.08.2026</title>
+<style>
+.slide.m1{
+  --bg:#20201e;
+  --paper:#faf9f7;
+  --ink:#1d1a17;
+  --muted:#6a635b;
+  --line:#d8d0c6;
+  --soft:#f1ece5;
+  --white:#fff;
+  --red:#b43b2f;
+  --redsoft:#fff2f0;
+  --amber:#a66f22;
+  --green:#2f684f;
+  --blue:#345d72;
+  --beige:#ded2c3;
+}
+
+*{box-sizing:border-box}
+
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Inter,Helvetica,Arial,sans-serif;color:var(--ink)}
+
+.deck{height:calc(100vh - 48px);display:flex;align-items:center;justify-content:center}
+.slide.m1{
+  width:1600px;height:900px;display:none;position:relative;overflow:hidden;
+  background:var(--paper);padding:44px 64px 40px;box-shadow:0 18px 50px rgba(0,0,0,.22);
+  transform-origin:center center;
+}
+.slide.m1.active{display:block}
+
+body.presenting .deck{height:100vh}
+
+body.presenting .slide{box-shadow:none}
+
+body.presenting .nav{display:none}
+.slide.m1 h1, .slide.m1 h2, .slide.m1 h3, .slide.m1 p{margin:0}
+.slide.m1 h1{font-size:58px;line-height:1.02;letter-spacing:-.048em;max-width:1250px}
+.slide.m1 h2{font-size:42px;line-height:1.06;letter-spacing:-.035em;max-width:1420px}
+.slide.m1 h3{font-size:25px;line-height:1.14;letter-spacing:-.02em}
+.slide.m1 .kicker{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:850;margin-bottom:10px}
+.slide.m1 .question{display:inline-block;margin-top:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:850;color:#514b44}
+.slide.m1 .sub{font-size:24px;line-height:1.36;color:var(--muted);margin-top:18px;max-width:1180px}
+.slide.m1 .body{font-size:20px;line-height:1.36}
+.slide.m1 .small{font-size:16px;line-height:1.38;color:var(--muted)}
+.slide.m1 .mini{font-size:13px;line-height:1.32;color:var(--muted)}
+.slide.m1 .num{font-variant-numeric:tabular-nums}
+.slide.m1 .metric{font-size:48px;line-height:1;font-weight:900;letter-spacing:-.05em}
+.slide.m1 .big{font-size:76px;line-height:.96;font-weight:900;letter-spacing:-.06em}
+.slide.m1 .label{font-size:16px;color:var(--muted);line-height:1.25;margin-top:8px}
+.slide.m1 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.slide.m1 .card.soft{background:var(--soft)}
+.slide.m1 .card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slide.m1 .card.dark .label, .slide.m1 .card.dark .small, .slide.m1 .card.dark .mini{color:#d7d0c7}
+.slide.m1 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.slide.m1 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.slide.m1 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.slide.m1 .rule{height:1px;background:var(--line);margin:18px 0}
+.slide.m1 .callout{border-left:6px solid var(--ink);background:#fff;padding:16px 20px;font-size:23px;line-height:1.28;font-weight:650}
+.slide.m1 .warning{border:1px solid var(--red);background:var(--redsoft);color:#6f231c;border-radius:12px;padding:16px 18px}
+.slide.m1 .takeaway{margin-top:16px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:14px 18px;font-size:22px;line-height:1.25;font-weight:850;letter-spacing:-.01em}
+.slide.m1 .takeaway .prefix{display:none}
+.slide.m1 .explain{font-size:18px;line-height:1.34;color:#443e37}
+.slide.m1 .equation{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:16px}
+.slide.m1 .eqbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:116px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.slide.m1 .eqbox strong{font-size:30px;line-height:1;font-weight:900;letter-spacing:-.04em}
+.slide.m1 .eqbox span{font-size:15px;color:var(--muted);line-height:1.25;margin-top:8px}
+.slide.m1 .eqop{font-size:30px;font-weight:900;color:var(--muted)}
+.slide.m1 .widegrid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.slide.m1 .refnote{font-size:14px;color:var(--muted);line-height:1.28}
+.slide.m1 .gaplist{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
+.slide.m1 .gaprow{display:grid;grid-template-columns:270px 1fr 1.15fr;gap:14px;align-items:stretch}
+.slide.m1 .gaprow>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.slide.m1 .gaprow .topic{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.slide.m1 .gaprow .topic strong{font-size:22px;line-height:1.08}
+.slide.m1 .gaprow .topic span{font-size:13px;line-height:1.25;color:#d7d0c7;margin-top:8px}
+.slide.m1 .gaprow h3{font-size:20px;margin-bottom:8px}
+.slide.m1 .gaprow p{font-size:15px;line-height:1.32;margin:0;color:#4a443e}
+.slide.m1 .status{display:inline-block;border:1px solid var(--line);border-radius:999px;background:#fff;padding:6px 10px;font-size:13px;font-weight:850;color:#5c554e}
+.slide.m1 .footer{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;color:#8b847b;font-size:12px}
+.slide.m1 .legend{position:absolute;left:64px;right:64px;bottom:42px;color:#6f6860;font-size:13px;line-height:1.25;border-top:1px solid var(--line);padding-top:7px}
+.slide.m1 .legend strong{color:#3f3a34}
+.slide.m1 .sectionmark{position:absolute;right:42px;top:28px;font-size:13px;font-weight:850;color:#8b847b;letter-spacing:.08em;text-transform:uppercase}
+
+.nav{position:fixed;left:0;right:0;bottom:0;height:48px;background:#20201e;display:flex;justify-content:center;align-items:center;gap:12px;color:#d2cec7;font-size:12px}
+
+.nav button{background:#30302d;color:#e5e1da;border:1px solid #56524d;border-radius:6px;padding:6px 10px;cursor:pointer}
+
+.progress{height:4px;width:200px;border-radius:99px;background:#48443f;overflow:hidden}
+.progress>div{height:100%;background:#d7d0c6;width:0}
+.slide.m1.backup{background:#f7f4ef}
+.slide.m1 .waterfall{position:relative;height:410px;border-bottom:3px solid var(--ink)}
+.slide.m1 .wseg{position:absolute;width:9%;border-radius:4px 4px 0 0}
+.slide.m1 .wanchor{background:var(--ink)}
+.slide.m1 .wdown{background:var(--beige);border:1px solid #c7bbae;border-radius:0 0 4px 4px}
+.slide.m1 .wmut{background:var(--muted)}
+.slide.m1 .wgap{position:absolute;width:9%;border:3px dashed var(--red);border-radius:4px}
+.slide.m1 .wconn{position:absolute;height:0;border-top:2px dashed #918a82}
+.slide.m1 .wlab{position:absolute;width:9%;text-align:center;font-weight:900;font-size:19px}
+.slide.m1 .wsub{position:absolute;width:13.5%;text-align:center;font-size:13px;line-height:1.25;color:var(--muted)}
+.slide.m1 .wred{color:var(--red)}
+.slide.m1 .causebar{display:grid;grid-template-columns:38fr 27fr 21fr 14fr;height:112px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.slide.m1 .causebar>div{display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;font-weight:900;border-right:2px solid #fff}
+.slide.m1 .causebar>div:last-child{border-right:none}
+.slide.m1 .c1{background:#d8d0c5}
+.slide.m1 .c2{background:#e4ddd4}
+.slide.m1 .c3{background:#efe8df}
+.slide.m1 .c4{background:#f6f2ed}
+.slide.m1 .chain{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.slide.m1 .chain .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.slide.m1 .chain .step strong{font-size:20px;line-height:1.12}
+.slide.m1 .chain .step span{font-size:14px;color:var(--muted);line-height:1.25;margin-top:8px}
+.slide.m1 .blockgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.slide.m1 .block{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-height:210px}
+.slide.m1 .block h3{font-size:22px}
+.slide.m1 .block ul{margin:14px 0 0 0;padding-left:18px}
+.slide.m1 .block li{font-size:16px;line-height:1.34;margin-bottom:8px}
+.slide.m1 .table{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.slide.m1 .row{display:grid;grid-template-columns:1.1fr 1.55fr 1.15fr;border-bottom:1px solid var(--line)}
+.slide.m1 .row:last-child{border-bottom:none}
+.slide.m1 .cell{padding:13px 15px;border-right:1px solid var(--line);font-size:16px;line-height:1.3}
+.slide.m1 .cell:last-child{border-right:none}
+.slide.m1 .head .cell{background:var(--ink);color:#fff;font-size:13px;font-weight:850;text-transform:uppercase;letter-spacing:.07em}
+.slide.m1 .dense .cell{padding:9px 13px;font-size:14px;line-height:1.27}
+.slide.m1 .factgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.slide.m1 .fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:128px}
+.slide.m1 .fact .v{font-size:26px;font-weight:900;letter-spacing:-.035em}
+.slide.m1 .fact .t{font-size:14px;line-height:1.28;color:var(--muted);margin-top:8px}
+
+@media print{
+  body{overflow:visible;background:#fff}.deck{display:block;height:auto}.slide{display:block!important;zoom:1!important;page-break-after:always;box-shadow:none}.nav{display:none}
+}
+/* ---- scope m2 ---- */
+.slide.m2{
+  --bg:#20201e;
+  --paper:#faf9f7;
+  --ink:#1d1a17;
+  --muted:#655e56;
+  --line:#d8d0c6;
+  --soft:#f1ece5;
+  --white:#fff;
+  --red:#b43b2f;
+  --redsoft:#fff2f0;
+  --amber:#a66f22;
+  --ambersoft:#fff6e8;
+  --green:#2f684f;
+  --greensoft:#edf6f1;
+  --blue:#345d72;
+  --bluesoft:#edf4f7;
+  --beige:#ded2c3;
+}
+.slide.m2{width:1600px;height:900px;display:none;position:relative;overflow:hidden;background:var(--paper);padding:42px 64px 40px;box-shadow:0 18px 50px rgba(0,0,0,.22);transform-origin:center center}
+.slide.m2.active{display:block}
+.slide.m2 h1, .slide.m2 h2, .slide.m2 h3, .slide.m2 p{margin:0}
+.slide.m2 h1{font-size:57px;line-height:1.02;letter-spacing:-.047em;max-width:1360px}
+.slide.m2 h2{font-size:41px;line-height:1.06;letter-spacing:-.035em;max-width:1430px}
+.slide.m2 h3{font-size:23px;line-height:1.13;letter-spacing:-.02em}
+.slide.m2 .kicker{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:850;margin-bottom:10px}
+.slide.m2 .question{display:inline-block;margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:850;color:#514b44}
+.slide.m2 .takeaway{margin-top:14px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:13px 18px;font-size:21px;line-height:1.24;font-weight:850;letter-spacing:-.01em}
+.slide.m2 .sub{font-size:22px;line-height:1.34;color:var(--muted);margin-top:16px;max-width:1180px}
+.slide.m2 .body{font-size:18px;line-height:1.33}
+.slide.m2 .small{font-size:15px;line-height:1.33;color:var(--muted)}
+.slide.m2 .mini{font-size:12px;line-height:1.26;color:var(--muted)}
+.slide.m2 .num{font-variant-numeric:tabular-nums}
+.slide.m2 .metric{font-size:43px;line-height:1;font-weight:900;letter-spacing:-.05em}
+.slide.m2 .big{font-size:74px;line-height:.96;font-weight:900;letter-spacing:-.06em}
+.slide.m2 .label{font-size:15px;color:var(--muted);line-height:1.25;margin-top:8px}
+.slide.m2 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.slide.m2 .card.soft{background:var(--soft)}
+.slide.m2 .card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slide.m2 .card.dark .label, .slide.m2 .card.dark .small, .slide.m2 .card.dark .mini{color:#d7d0c7}
+.slide.m2 .card.win{border:3px solid var(--green);background:var(--greensoft)}
+.slide.m2 .card.warn{border:2px solid var(--amber);background:var(--ambersoft)}
+.slide.m2 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.slide.m2 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.slide.m2 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.slide.m2 .rule{height:1px;background:var(--line);margin:14px 0}
+.slide.m2 .callout{border-left:6px solid var(--ink);background:#fff;padding:14px 18px;font-size:21px;line-height:1.24;font-weight:760}
+.slide.m2 .warning{border:1px solid var(--red);background:var(--redsoft);color:#6f231c;border-radius:12px;padding:13px 15px}
+.slide.m2 .footer{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;color:#8b847b;font-size:12px}
+.slide.m2 .legend{position:absolute;left:64px;right:64px;bottom:39px;color:#6f6860;font-size:12px;line-height:1.22;border-top:1px solid var(--line);padding-top:5px;background:var(--paper)}
+.slide.m2 .sectionmark{position:absolute;right:42px;top:28px;font-size:13px;font-weight:850;color:#8b847b;letter-spacing:.08em;text-transform:uppercase}
+.slide.m2.backup{background:#f7f4ef}
+.slide.m2 .chain{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:28px}
+.slide.m2 .step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;min-height:148px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.slide.m2 .step strong{font-size:20px;line-height:1.1}
+.slide.m2 .step span{font-size:14px;line-height:1.25;color:var(--muted);margin-top:8px}
+.slide.m2 .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.slide.m2 .principle{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-height:178px}
+.slide.m2 .principle h3{font-size:22px}
+.slide.m2 .principle p{font-size:15px;line-height:1.3;color:#4a443e;margin-top:10px}
+.slide.m2 .stakegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.slide.m2 .stake{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;min-height:164px}
+.slide.m2 .stake h3{font-size:19px;margin-bottom:7px}
+.slide.m2 .stake p{font-size:14px;line-height:1.28;color:#4a443e;margin:0}
+.slide.m2 .stake p+p{margin-top:7px;border-top:1px solid var(--line);padding-top:7px}
+.slide.m2 .roadmap{display:grid;grid-template-columns:170px repeat(5,1fr);gap:6px;margin-top:22px}
+.slide.m2 .rh, .slide.m2 .lane, .slide.m2 .cell{border-radius:9px;padding:9px;background:#fff;border:1px solid var(--line)}
+.slide.m2 .rh{background:var(--ink);color:#fff;font-size:13px;line-height:1.18;font-weight:850;text-align:center;display:flex;align-items:center;justify-content:center;min-height:52px}
+.slide.m2 .lane{background:var(--soft);font-weight:850;font-size:14px;line-height:1.2;display:flex;align-items:center;min-height:72px}
+.slide.m2 .cell{font-size:12.6px;line-height:1.22;color:#413b35;min-height:72px}
+.slide.m2 .cell strong{display:block;font-size:12.8px;color:#1d1a17;margin-bottom:3px}
+.slide.m2 .optionrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:22px}
+.slide.m2 .option{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-height:300px}
+.slide.m2 .option h3{font-size:23px}
+.slide.m2 .option p{font-size:15.8px;line-height:1.3;color:#48413a;margin-top:10px}
+.slide.m2 .option .verdict{display:inline-block;margin-top:10px;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:900;background:var(--soft)}
+.slide.m2 .option.win{border:3px solid var(--green);background:var(--greensoft)}
+.slide.m2 .option.lose{background:#fff}
+.slide.m2 .decisiongrid{display:grid;grid-template-columns:1.1fr 1.1fr .9fr;gap:18px;margin-top:22px}
+.slide.m2 .decisionbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-height:254px}
+.slide.m2 .decisionbox h3{font-size:22px}
+.slide.m2 .decisionbox p{font-size:15.7px;line-height:1.31;color:#4c453e;margin-top:9px}
+.slide.m2 .eqgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:28px}
+.slide.m2 .eqbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;min-height:160px;display:flex;flex-direction:column;justify-content:center}
+.slide.m2 .eqbox strong{font-size:42px;font-weight:900;line-height:1;letter-spacing:-.05em}
+.slide.m2 .eqbox span{font-size:15px;line-height:1.27;color:var(--muted);margin-top:10px}
+.slide.m2 .stakegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.slide.m2 .stakecard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:195px}
+.slide.m2 .stakecard h3{font-size:20px;line-height:1.08;margin-bottom:8px}
+.slide.m2 .stakecard .want{font-size:14px;line-height:1.27;color:#4c453e;margin-top:8px}
+.slide.m2 .stakecard .tension{font-size:14px;line-height:1.27;color:#4c453e;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.slide.m2 .stakecard strong{color:#1d1a17}
+.slide.m2 .table{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.slide.m2 .row{display:grid;grid-template-columns:1.05fr 1.4fr 1.1fr;border-bottom:1px solid var(--line)}
+.slide.m2 .row:last-child{border-bottom:none}
+.slide.m2 .celltab{padding:12px 14px;border-right:1px solid var(--line);font-size:14.5px;line-height:1.27}
+.slide.m2 .celltab:last-child{border-right:none}
+.slide.m2 .head .celltab{background:var(--ink);color:#fff;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.07em}
+/* ---- scope m3 ---- */
+.slide.m3{
+  --bg:#20201e;
+  --paper:#faf9f7;
+  --ink:#1d1a17;
+  --muted:#6a635b;
+  --line:#d8d0c6;
+  --soft:#f1ece5;
+  --white:#fff;
+  --red:#b43b2f;
+  --redsoft:#fff2f0;
+  --amber:#a66f22;
+  --ambersoft:#fff6e8;
+  --green:#2f684f;
+  --greensoft:#edf6f1;
+  --blue:#345d72;
+  --bluesoft:#edf4f7;
+  --beige:#ded2c3;
+}
+.slide.m3{width:1600px;height:900px;display:none;position:relative;overflow:hidden;background:var(--paper);padding:44px 64px 42px;box-shadow:0 18px 50px rgba(0,0,0,.22);transform-origin:center center}
+.slide.m3.active{display:block}
+.slide.m3 h1, .slide.m3 h2, .slide.m3 h3, .slide.m3 p{margin:0}
+.slide.m3 h1{font-size:58px;line-height:1.02;letter-spacing:-.048em;max-width:1350px}
+.slide.m3 h2{font-size:40px;line-height:1.06;letter-spacing:-.034em;max-width:1450px}
+.slide.m3 h3{font-size:22px;line-height:1.12;letter-spacing:-.02em}
+.slide.m3 .kicker{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:850;margin-bottom:10px}
+.slide.m3 .question{display:inline-block;margin-top:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:850;color:#514b44}
+.slide.m3 .takeaway{margin-top:14px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:13px 17px;font-size:21px;line-height:1.25;font-weight:850;letter-spacing:-.01em}
+.slide.m3 .body{font-size:18px;line-height:1.34}
+.slide.m3 .small{font-size:15px;line-height:1.32;color:var(--muted)}
+.slide.m3 .mini{font-size:12px;line-height:1.28;color:var(--muted)}
+.slide.m3 .num{font-variant-numeric:tabular-nums}
+.slide.m3 .metric{font-size:44px;line-height:1;font-weight:900;letter-spacing:-.05em}
+.slide.m3 .big{font-size:74px;line-height:.96;font-weight:900;letter-spacing:-.06em}
+.slide.m3 .label{font-size:15px;color:var(--muted);line-height:1.25;margin-top:8px}
+.slide.m3 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.slide.m3 .card.soft{background:var(--soft)}
+.slide.m3 .card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slide.m3 .card.dark .label, .slide.m3 .card.dark .small, .slide.m3 .card.dark .mini{color:#d7d0c7}
+.slide.m3 .card.green{border:2px solid var(--green);background:var(--greensoft)}
+.slide.m3 .card.amber{border:2px solid var(--amber);background:var(--ambersoft)}
+.slide.m3 .card.red{border:2px solid var(--red);background:var(--redsoft)}
+.slide.m3 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.slide.m3 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.slide.m3 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.slide.m3 .rule{height:1px;background:var(--line);margin:14px 0}
+.slide.m3 .callout{border-left:6px solid var(--ink);background:#fff;padding:13px 17px;font-size:21px;line-height:1.25;font-weight:760}
+.slide.m3 .warning{border:1px solid var(--red);background:var(--redsoft);color:#6f231c;border-radius:12px;padding:13px 15px}
+.slide.m3 .footer{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;color:#8b847b;font-size:12px}
+.slide.m3 .legend{position:absolute;left:64px;right:64px;bottom:42px;color:#6f6860;font-size:12.5px;line-height:1.22;border-top:1px solid var(--line);padding-top:6px;background:var(--paper)}
+.slide.m3 .sectionmark{position:absolute;right:42px;top:28px;font-size:13px;font-weight:850;color:#8b847b;letter-spacing:.08em;text-transform:uppercase}
+.slide.m3.backup{background:#f7f4ef}
+.slide.m3 .archflow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:24px}
+.slide.m3 .archnode{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 12px;min-height:120px;text-align:center;display:flex;flex-direction:column;justify-content:center;position:relative}
+.slide.m3 .archnode:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:45%;font-size:24px;color:var(--amber);font-weight:900;z-index:2}
+.slide.m3 .archnode strong{font-size:17px;line-height:1.12}
+.slide.m3 .archnode span{font-size:12px;line-height:1.22;color:var(--muted);margin-top:7px}
+.slide.m3 .belt{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.slide.m3 .belt .card{min-height:130px}
+.slide.m3 .hierarchy{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+.slide.m3 .hstep{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-height:210px;position:relative}
+.slide.m3 .hstep .n{font-size:33px;font-weight:900;color:#c9c1b6;line-height:1}
+.slide.m3 .hstep h3{margin-top:8px;font-size:21px}
+.slide.m3 .hstep p{font-size:14px;line-height:1.3;color:#4a443e;margin-top:9px}
+.slide.m3 .hstep:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:84px;color:var(--amber);font-size:28px;font-weight:900}
+.slide.m3 .causegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.slide.m3 .cause{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-height:200px}
+.slide.m3 .cause .pct{font-size:48px;font-weight:900;letter-spacing:-.05em}
+.slide.m3 .cause p{font-size:15px;line-height:1.3;color:#4a443e;margin-top:10px}
+.slide.m3 .equation{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.slide.m3 .eqbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.slide.m3 .eqbox strong{font-size:42px;line-height:1;font-weight:900;letter-spacing:-.05em}
+.slide.m3 .eqbox span{font-size:15px;line-height:1.25;color:var(--muted);margin-top:9px}
+.slide.m3 .routegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.slide.m3 .route{border-radius:16px;border:3px solid;padding:20px;min-height:315px;background:#fff}
+.slide.m3 .route h3{font-size:32px}
+.slide.m3 .route p{font-size:16px;line-height:1.3;margin-top:12px;color:#433d37}
+.slide.m3 .route.green{background:var(--greensoft);border-color:var(--green)}
+.slide.m3 .route.amber{background:var(--ambersoft);border-color:var(--amber)}
+.slide.m3 .route.red{background:var(--redsoft);border-color:var(--red)}
+.slide.m3 .incidentgrid{display:grid;grid-template-columns:.62fr 1fr 1fr;gap:20px;margin-top:24px}
+.slide.m3 .lane{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:330px}
+.slide.m3 .lanehead{padding:15px 18px;color:#fff;background:var(--ink);font-size:22px;font-weight:900}
+.slide.m3 .lane.red .lanehead{background:var(--red)}
+.slide.m3 .lanebody{padding:18px}
+.slide.m3 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.slide.m3 .chip{background:var(--soft);border-radius:7px;padding:8px 10px;font-size:14px;font-weight:800}
+.slide.m3 .requiregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.slide.m3 .req{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-height:185px}
+.slide.m3 .req h3{font-size:21px}
+.slide.m3 .req p{font-size:14px;line-height:1.3;color:#4a443e;margin-top:9px}
+.slide.m3 .decisionsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.slide.m3 .decisionstep{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-height:210px}
+.slide.m3 .decisionstep .n{font-size:32px;font-weight:900;color:#c9c1b6;line-height:1}
+.slide.m3 .decisionstep h3{font-size:21px;margin-top:8px}
+.slide.m3 .decisionstep p{font-size:14.5px;line-height:1.3;color:#4a443e;margin-top:9px}
+.slide.m3 .qagrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.slide.m3 .qacard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-height:285px}
+.slide.m3 .qacard h3{font-size:24px}
+.slide.m3 .qacard p, .slide.m3 .qacard li{font-size:15px;line-height:1.32;color:#4a443e}
+.slide.m3 .qacard ul{margin:10px 0 0 18px;padding:0}
+.slide.m3 .incsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.slide.m3 .incstep{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-height:210px}
+.slide.m3 .incstep h3{font-size:21px}
+.slide.m3 .incstep p{font-size:14.5px;line-height:1.3;color:#4a443e;margin-top:9px}
+.slide.m3 .table{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.slide.m3 .row{display:grid;grid-template-columns:1.05fr 1.45fr 1.1fr;border-bottom:1px solid var(--line)}
+.slide.m3 .row:last-child{border-bottom:none}
+.slide.m3 .cell{padding:12px 14px;border-right:1px solid var(--line);font-size:14.5px;line-height:1.28}
+.slide.m3 .cell:last-child{border-right:none}
+.slide.m3 .head .cell{background:var(--ink);color:#fff;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.07em}
+/* ---- scope m4 ---- */
+.slide.m4{
+  --bg:#20201e;
+  --paper:#faf9f7;
+  --ink:#1d1a17;
+  --muted:#6a635b;
+  --line:#d8d0c6;
+  --soft:#f1ece5;
+  --red:#b43b2f;
+  --redsoft:#fff2f0;
+  --amber:#a66f22;
+  --ambersoft:#fff6e8;
+  --green:#2f684f;
+  --greensoft:#edf6f1;
+  --blue:#345d72;
+  --bluesoft:#edf4f7;
+}
+.slide.m4{width:1600px;height:900px;display:none;position:relative;overflow:hidden;background:var(--paper);padding:44px 64px 42px;box-shadow:0 18px 50px rgba(0,0,0,.22);transform-origin:center center}
+.slide.m4.active{display:block}
+.slide.m4 h1, .slide.m4 h2, .slide.m4 h3, .slide.m4 p{margin:0}
+.slide.m4 h1{font-size:58px;line-height:1.02;letter-spacing:-.048em;max-width:1400px}
+.slide.m4 h2{font-size:41px;line-height:1.06;letter-spacing:-.034em;max-width:1460px}
+.slide.m4 h3{font-size:22px;line-height:1.12;letter-spacing:-.02em}
+.slide.m4 .kicker{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:850;margin-bottom:10px}
+.slide.m4 .question{display:inline-block;margin-top:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:850;color:#514b44}
+.slide.m4 .takeaway{margin-top:14px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:13px 17px;font-size:21px;line-height:1.25;font-weight:850;letter-spacing:-.01em}
+.slide.m4 .body{font-size:18px;line-height:1.34}
+.slide.m4 .small{font-size:15px;line-height:1.32;color:var(--muted)}
+.slide.m4 .mini{font-size:12px;line-height:1.28;color:var(--muted)}
+.slide.m4 .num{font-variant-numeric:tabular-nums}
+.slide.m4 .metric{font-size:42px;line-height:1;font-weight:900;letter-spacing:-.05em}
+.slide.m4 .big{font-size:72px;line-height:.96;font-weight:900;letter-spacing:-.06em}
+.slide.m4 .label{font-size:15px;color:var(--muted);line-height:1.25;margin-top:8px}
+.slide.m4 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.slide.m4 .card.soft{background:var(--soft)}
+.slide.m4 .card.green{border:2px solid var(--green);background:var(--greensoft)}
+.slide.m4 .card.amber{border:2px solid var(--amber);background:var(--ambersoft)}
+.slide.m4 .card.red{border:2px solid var(--red);background:var(--redsoft)}
+.slide.m4 .card.blue{border:2px solid var(--blue);background:var(--bluesoft)}
+.slide.m4 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.slide.m4 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.slide.m4 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.slide.m4 .rule{height:1px;background:var(--line);margin:14px 0}
+.slide.m4 .callout{border-left:6px solid var(--ink);background:#fff;padding:13px 17px;font-size:21px;line-height:1.25;font-weight:760}
+.slide.m4 .warning{border:1px solid var(--red);background:var(--redsoft);color:#6f231c;border-radius:12px;padding:13px 15px}
+.slide.m4 .footer{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;color:#8b847b;font-size:12px}
+.slide.m4 .legend{position:absolute;left:64px;right:64px;bottom:42px;color:#6f6860;font-size:12.5px;line-height:1.22;border-top:1px solid var(--line);padding-top:6px;background:var(--paper)}
+.slide.m4 .sectionmark{position:absolute;right:42px;top:28px;font-size:13px;font-weight:850;color:#8b847b;letter-spacing:.08em;text-transform:uppercase}
+.slide.m4.backup{background:#f7f4ef}
+.slide.m4 .domainrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:24px}
+.slide.m4 .domain{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-height:260px;border-top:7px solid var(--ink)}
+.slide.m4 .domain:nth-child(1){border-top-color:var(--blue)}
+.slide.m4 .domain:nth-child(2){border-top-color:var(--green)}
+.slide.m4 .domain:nth-child(3){border-top-color:var(--amber)}
+.slide.m4 .domain h3{font-size:27px}
+.slide.m4 .domain ul{margin:14px 0 0 18px;padding:0}
+.slide.m4 .domain li{font-size:16px;line-height:1.32;margin-bottom:8px;color:#4a443e}
+.slide.m4 .steeringrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:26px}
+.slide.m4 .steering{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-height:180px}
+.slide.m4 .steering h3{font-size:23px}
+.slide.m4 .steering p{font-size:16px;line-height:1.3;color:#4a443e;margin-top:9px}
+.slide.m4 .kpioverview{display:grid;grid-template-columns:.35fr 1.25fr 1fr .75fr 1.35fr;gap:0;margin-top:24px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.slide.m4 .kpirow{display:contents}
+.slide.m4 .kpicell{padding:13px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.28}
+.slide.m4 .kpirow:last-child .kpicell{border-bottom:none}
+.slide.m4 .kpicell:last-child{border-right:none}
+.slide.m4 .kpihead .kpicell{background:var(--ink);color:#fff;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.07em}
+.slide.m4 .kpino{font-size:23px;font-weight:900;color:var(--amber)}
+.slide.m4 .badge{display:inline-block;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900;background:var(--soft);color:#3f3a34}
+.slide.m4 .badge.input{background:var(--bluesoft);color:#24485b}
+.slide.m4 .badge.output{background:var(--greensoft);color:#24553f}
+.slide.m4 .badge.risk{background:var(--redsoft);color:#772a24}
+.slide.m4 .badge.value{background:var(--ambersoft);color:#76500f}
+.slide.m4 .rulesgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+.slide.m4 .rulerow{display:grid;grid-template-columns:.7fr 1.05fr 1.25fr 1.4fr;gap:10px}
+.slide.m4 .rulerow>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.28}
+.slide.m4 .rulerow.head>div{background:var(--ink);color:#fff;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.06em}
+.slide.m4 .eargrid{display:grid;grid-template-columns:.82fr 1.18fr;gap:24px;margin-top:26px}
+.slide.m4 .reasonlist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slide.m4 .reason{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:115px}
+.slide.m4 .reason h3{font-size:18px}
+.slide.m4 .reason p{font-size:14px;line-height:1.28;color:#4a443e;margin-top:7px}
+.slide.m4 .proofchain{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}
+.slide.m4 .proofnode{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;min-height:125px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:center}
+.slide.m4 .proofnode:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:45%;font-size:22px;color:var(--amber);font-weight:900;z-index:2}
+.slide.m4 .proofnode strong{font-size:17px;line-height:1.12}
+.slide.m4 .proofnode span{font-size:12.5px;line-height:1.22;color:var(--muted);margin-top:6px}
+.slide.m4 .testgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.slide.m4 .test{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:145px}
+.slide.m4 .test h3{font-size:19px}
+.slide.m4 .test p{font-size:14px;line-height:1.28;color:#4a443e;margin-top:8px}
+.slide.m4.backup-table{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:20px}
+.slide.m4 .brow{display:grid;grid-template-columns:.9fr 1.35fr 1.15fr;border-bottom:1px solid var(--line)}
+.slide.m4 .brow:last-child{border-bottom:none}
+.slide.m4 .bcell{padding:12px 14px;border-right:1px solid var(--line);font-size:14.3px;line-height:1.28}
+.slide.m4 .bcell:last-child{border-right:none}
+.slide.m4 .brow.head .bcell{background:var(--ink);color:#fff;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.07em}
+.slide.m1 .table.ledg4 .row{grid-template-columns:96px 1.5fr 1.15fr 150px}
+.slide.m1 .table.ledg3 .row{grid-template-columns:96px 1fr 170px}
+
+/* portfolio: executive summary slide, added 27.12.2026 */
+.slide.m1 .exsum{display:grid;grid-template-columns:1.08fr 1fr;gap:30px;margin-top:24px}
+.slide.m1 .exsum p{font-size:19px;line-height:1.38;color:#2c2824;margin-top:10px}
+.slide.m1 .exsum p:first-child{margin-top:0}
+.slide.m1 .exsum .lead{font-size:19.5px;font-weight:700;color:var(--ink)}
+.slide.m1 .exsum .rec{margin-top:14px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:14px 18px}
+.slide.m1 .exsum .rec .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:var(--red);margin-bottom:6px}
+.slide.m1 .exsum .rec p{font-size:18px;line-height:1.36;margin-top:6px}
+.slide.m1 .exsum .rec p:first-of-type{margin-top:0}
+.slide.m1 .exsum-h{font-size:40px;line-height:1.08;letter-spacing:-.04em;max-width:1460px;margin-top:6px}
+.slide.m1 .exsum-tag{position:absolute;right:64px;top:40px;display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;font-size:12px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.slide.m1 .exsum-tag span{padding:5px 10px}
+.slide.m1 .exsum-tag span:first-child{background:var(--ink);color:#fff}
+
+/* navigation after the JobCloud work sample, 27.12.2026 */
+html,body{overflow:auto!important;height:auto!important;background:#e9e9e7!important}
+.deck{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;height:auto!important;width:auto!important;padding:40px 0 120px!important;position:static!important}
+.sl{position:relative;width:1600px;height:900px;transform-origin:top left;margin-bottom:40px}
+.sl>section.slide{display:block!important;position:relative!important;left:auto!important;top:auto!important;zoom:1!important;transform:none!important;margin:0!important}
+#jc-nav{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;align-items:center;gap:6px;background:rgba(253,253,252,.97);border:1.5px solid #c9ccd1;border-radius:10px;padding:8px 10px;box-shadow:0 6px 22px rgba(0,0,0,.14);font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:15px;color:#1d1a17;user-select:none}
+#jc-nav button,#jc-nav a{appearance:none;border:1.5px solid #1d1a17;background:#fdfdfc;color:#1d1a17;font:inherit;font-weight:700;border-radius:7px;min-width:44px;height:44px;padding:0 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+#jc-nav button:hover,#jc-nav a:hover{background:#f1ece5}
+#jc-nav button:focus-visible,#jc-nav a:focus-visible{outline:3px solid #1d1a17;outline-offset:2px}
+#jc-nav .arrow{font-size:24px;background:#1d1a17;color:#fdfdfc}
+#jc-nav .arrow:hover{background:#000}
+#jc-nav .count{min-width:130px;text-align:center;font-weight:700;padding:0 6px}
+#jc-nav .count small{display:block;font-weight:400;color:#5b6168;font-size:12px;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jc-nav .sep{width:1px;height:28px;background:#c9ccd1;margin:0 4px}
+#jc-nav .grip{cursor:grab;color:#9aa2ab;font-size:18px;letter-spacing:-2px;padding:0 6px 0 2px;user-select:none;touch-action:none;line-height:1}
+#jc-nav.drag{cursor:grabbing;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#jc-nav.drag .grip{cursor:grabbing}
+#jc-menu{position:fixed;right:18px;bottom:84px;z-index:2147483001;max-height:60vh;width:min(600px,92vw);overflow:auto;background:#fdfdfc;border:1.5px solid #c9ccd1;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;display:none;font-family:Inter,Arial,sans-serif;font-size:15px}
+#jc-menu.open{display:block}
+#jc-menu div{padding:8px 10px;border-radius:6px;cursor:pointer;display:grid;grid-template-columns:36px 1fr;gap:8px;color:#1d1a17}
+#jc-menu div:hover,#jc-menu div.cur{background:#f1ece5}
+#jc-menu div b{color:#1d1a17}
+#jc-hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:2147483001;background:#1d1a17;color:#fdfdfc;padding:14px 18px;border-radius:10px;font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.45;max-width:min(720px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;gap:14px;align-items:flex-start}
+#jc-hint.open{display:flex}
+#jc-hint b{color:#f1e4d8}
+#jc-hint button{appearance:none;border:1px solid #fdfdfc;background:transparent;color:#fdfdfc;border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit;flex:none}
+@media (max-width:700px){#jc-nav{left:10px;right:10px;bottom:10px;justify-content:space-between;padding:6px}#jc-nav .count{min-width:0}#jc-nav .count small{display:none}#jc-nav .full,#jc-nav .sep{display:none}}
+@media print{#jc-nav,#jc-menu,#jc-hint{display:none!important}.sl{transform:none!important;margin:0!important}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<div class="sl"><section class="slide m1" data-section="Titel" data-label="Folie 1 / 25">
+  <div class="kicker">Case Study, Lead Product Automation &amp; Analytics</div>
+  <h1>Skalierung mit Kontrolle: der Pfad zu über 1,1 Mio. aktiven Artikeln</h1>
+  <div class="sub">Vier Pflichtaufgaben, eine Linie: Diagnose, Strategie und Entscheidungen, Automatisierungsarchitektur mit Qualitätssicherung, Analytics als Steuerungsinstrument.</div>
+  <div class="grid4" style="margin-top:42px">
+    <div class="card"><h3>1. Diagnose</h3><p class="small" style="margin-top:10px">Wo liegt der tatsächliche Engpass, und warum nicht dort, wo er auf den ersten Blick scheint?</p></div>
+    <div class="card"><h3>2. Strategie und Roadmap</h3><p class="small" style="margin-top:10px">18 Monate, fünf Workstreams und die drei erzwungenen Entscheidungen.</p></div>
+    <div class="card"><h3>3. Automation und QA</h3><p class="small" style="margin-top:10px">Verlässliche automatische Anlage bei 10-facher Menge, inklusive Schadensfall.</p></div>
+    <div class="card"><h3>4. Analytics</h3><p class="small" style="margin-top:10px">Fünf KPIs mit Entscheidungsregeln und der Nachweis, dass Datenqualität Umsatz bringt.</p></div>
+  </div>
+  <div class="grid3" style="margin-top:26px">
+    <div class="card soft"><h3>Präsentiert von</h3><p class="body" style="margin-top:8px">Marcelo Caballero</p></div>
+    <div class="card soft"><h3>Für</h3><p class="body" style="margin-top:8px">BRACK.Alltron</p></div>
+    <div class="card soft"><h3>Datum</h3><p class="body" style="margin-top:8px">10. August 2026</p></div>
+  </div>
+  <div class="legend"><strong>Referenzsystem:</strong> CF = nummerierter Case-Fakt. AS = offene Annahme. CS = konditionales Rechenszenario. Hauptteil und Backup sind separat nummeriert.</div>
+  <div class="footer"><span>BRACK.Alltron, Case-Präsentation</span><span>Folie 1 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1" data-section="Summary" data-label="Executive Summary">
+  <div class="kicker">BRACK.Alltron · Case Study Lead Product Automation &amp; Analytics · Arbeitsprobe</div>
+  <div class="exsum-tag"><span>Executive Summary</span><span>Eine Seite</span></div>
+  <h2 class="exsum-h">Der Engpass auf dem Weg zu über 1,1 Mio. Artikeln ist nicht die Kandidatenmenge, sondern die qualitätsgesicherte Conversion vom Lieferanteninput bis zum dauerhaft kaufbaren Artikel. Deshalb: Kontrolle zuerst beweisen, dann skalieren.</h2>
+  <div class="exsum">
+    <div>
+      <p><span class="lead">Der Auftrag.</span> BRACK will von rund 300'000 auf über 1,1 Mio. aktive Artikel bis Ende 2027 wachsen, primär über Dropshipping, bewusst ohne Marketplace. BRACK bleibt Händler und behält Produktdaten, Preis und Kundenversprechen. Dafür muss die Product Engine aus Discovery, Product Data und Creation etwa auf das Zehnfache skalieren (Folien 2, 7).</p>
+      <p><span class="lead">Die Diagnose.</span> 38'000 Kandidaten pro Woche kommen in den Funnel, 14'500 werden freigegeben, 61 Prozent gehen fehlerfrei automatisch live. 5'650 Fälle pro Woche landen in Nacharbeit, 4'200 werden abgearbeitet, die Queue wächst um 1'450 pro Woche. Die Ursachen sind benennbar: 38 Prozent fehlende Pflichtattribute, 27 Prozent mehrdeutige 1:n-Zuordnung, 21 Prozent fehlende Compliance-Attribute (Folien 3, 5). Der gemeldete Wochenflow von bis zu 13'050 läge nominell über dem Zielpfad von rund 10'256, doch «netto live» misst weder Dauerhaftigkeit noch Qualität. Für alle Verluste zusammen bleibt ein Puffer von 15 bis 21 Prozent (Folie 4).</p>
+      <p><span class="lead">Die Detektionslücke.</span> 4'000 fehlerhafte Artikel waren fünf Tage live und wurden von Kunden gefunden, nicht von einem System (Folie 5). Vier Punkte werden darum vor dem Hochlauf geklärt: der Nenner des Quality Gates, der Bestand der manuellen Queue, die Kapazität von PIM, ERP und QA, die Kostenbasen (Folie 6).</p>
+    </div>
+    <div>
+      <p><span class="lead">Die Entscheide.</span> Creation Engine v2, freigegeben nur, wenn der Control Layer nachweislich im Scope ist. Eine zusätzliche FTE, die den Loop von Fehlerursache zu dauerhafter Prävention besitzt, kein zusätzlicher Abarbeiter. Nearshore wird umgebaut statt abgebaut, die Arbeit verschiebt sich zu Exceptions, QA und Supplier-Learning. Verlierer ist das Routine-Volumenmodell des Providers, und dieser Verlust wird offen geführt (Folien 10 bis 12).</p>
+      <div class="rec">
+        <div class="k">Meine Empfehlung</div>
+        <p>Jede automatische Entscheidung läuft über Green-Amber-Red-Routing. Safety- und Compliance-Attribute sind fail-closed und bleiben evidenzpflichtig, das LLM arbeitet nur mit Gating und Kalibrierung. Kill Switch, Datenherkunft, Exposure-Mapping und Rollback stehen vor dem Hochlauf (Folien 13 bis 19).</p>
+        <p>Gesteuert wird mit fünf Executive-KPIs mit hinterlegten Entscheidungsregeln: Qualified Active Growth, End-to-End Yield, Constraint Pressure, Critical Escapes und Causal Contribution. Die Enrichment-Automation-Rate bleibt operative Diagnose, denn sie stieg von 41 auf 72 Prozent, während der Output um 9 Prozent sank (Folien 21 bis 23).</p>
+        <p>Nominal reicht der heutige Flow für das Ziel, bewiesen ist er nicht. Jede Skalierungsstufe erhält ein messbares Gate (Folie 25).</p>
+      </div>
+    </div>
+  </div>
+  <div class="legend"><strong>Lesehinweis:</strong> Jede Zahl dieser Seite steht auf der genannten Folie. Alle Annahmen und Rechenszenarien im Klartext-Ledger AS-001 bis AS-011 und CS-001 bis CS-006 (Backup L1 bis L3). Grundlage ist die Case-Aufgabe von BRACK.Alltron, keine internen Daten.</div>
+  <div class="footer"><span>BRACK.Alltron, Case-Präsentation</span><span>Executive Summary</span></div>
+</section></div>
+
+
+
+<div class="sl"><section class="slide m1" data-section="M1" data-label="Folie 2 / 25">
+  <div class="kicker">Modul 1, Diagnose, Main 1/5</div>
+  <h1>Ausgangslage: BRACK muss Sortiment skalieren und Qualität sichern, ohne manuelle Arbeit mitzuskalieren</h1>
+  <div class="question">Case-Kontext vor der Diagnose</div>
+  <div class="grid3" style="margin-top:48px">
+    <div class="card dark">
+      <div class="big num">~300'000</div>
+      <div class="label">aktive Artikel heute</div>
+    </div>
+    <div class="card">
+      <div class="big num">&gt;1,1 Mio.</div>
+      <div class="label">Ziel bis Ende 2027</div>
+    </div>
+    <div class="card">
+      <div class="big num">~800'000</div>
+      <div class="label">zusätzliche aktive Artikel als Ziellücke</div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:28px">
+    <div class="card soft"><h3>Wachstumspfad</h3><p class="body" style="margin-top:10px">Primär Dropshipping, aber kein Marketplace. BRACK bleibt Händler mit Kundenversprechen.</p></div>
+    <div class="card soft"><h3>Rollenauftrag</h3><p class="body" style="margin-top:10px">Product Discovery, Product Data und Product Creation müssen End-to-End funktionieren.</p></div>
+    <div class="card soft"><h3>Diagnosefrage</h3><p class="body" style="margin-top:10px">Ist der Engpass Menge, Menschen, Datenqualität, Identität oder Systemkontrolle?</p></div>
+  </div>
+  <div class="legend"><strong>Referenzsystem:</strong> CF = nummerierter Case-Fakt aus dem Case-Fakten-Mapping. AS = offene Annahme aus dem Assumption Log. CS = konditionales Rechenszenario. Diese IDs zeigen Rückverfolgbarkeit, die Folien selbst bleiben in Klartext.</div>
+  <div class="footer"><span>Quelle: BRACK Case, CF-01 bis CF-08, CF-44</span><span>Folie 2 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1" data-section="M2" data-label="Folie 3 / 25">
+  <div class="sectionmark">1 Diagnose</div>
+  <div class="kicker">Modul 1, Diagnose, Main 2/5</div>
+  <h2>Datenlage: Der Funnel produziert Volumen, baut aber jede Woche Rückstand auf</h2>
+  <div class="question">„Analysiere die Datenlage.“</div>
+  <div class="takeaway">Die Daten zeigen keinen Mangel an Kandidaten. Der Rückstand entsteht nach der Freigabe, weil 5'650 Fälle pro Woche in Nacharbeit gehen und nur 4'200 abgearbeitet werden.</div>
+
+  <div style="display:grid;grid-template-columns:1.72fr .82fr;gap:30px;margin-top:18px">
+    <div>
+      <div class="waterfall">
+        <div class="wseg wanchor" style="left:2%;bottom:0;height:350px"></div>
+        <div class="wseg wdown" style="left:18%;bottom:200px;height:150px"></div>
+        <div class="wseg wdown" style="left:34%;bottom:134px;height:66px"></div>
+        <div class="wseg wanchor" style="left:50%;bottom:0;height:134px"></div>
+        <div class="wseg wanchor" style="left:68%;bottom:0;height:82px"></div>
+        <div class="wseg wdown" style="left:68%;bottom:85px;height:49px"></div>
+        <div class="wseg wanchor" style="left:86%;bottom:0;height:82px"></div>
+        <div class="wseg wmut" style="left:86%;bottom:85px;height:39px"></div>
+        <div class="wgap" style="left:86%;bottom:127px;height:7px"></div>
+        <div class="wconn" style="left:11%;width:7%;bottom:350px"></div><div class="wconn" style="left:27%;width:7%;bottom:200px"></div><div class="wconn" style="left:43%;width:7%;bottom:134px"></div><div class="wconn" style="left:59%;width:9%;bottom:134px"></div><div class="wconn" style="left:77%;width:9%;bottom:134px"></div>
+        <div class="wlab num" style="left:2%;bottom:362px">38'000</div><div class="wlab num" style="left:18%;bottom:324px">−16'200</div><div class="wlab num" style="left:34%;bottom:179px">−7'300</div><div class="wlab num" style="left:50%;bottom:146px">14'500</div><div class="wlab num" style="left:68%;bottom:40px;color:#fff">8'850</div><div class="wlab num" style="left:68%;bottom:102px">5'650</div><div class="wlab num" style="left:86%;bottom:40px;color:#fff">8'850</div><div class="wlab num" style="left:86%;bottom:94px;color:#fff">4'200</div><div class="wlab wred num" style="left:86%;bottom:145px">+1'450</div>
+        <div class="wsub" style="left:0%;bottom:-50px">identifizierte Kandidaten</div><div class="wsub" style="left:16%;bottom:-50px">bereits Sortiment oder mehrfach</div><div class="wsub" style="left:32%;bottom:-50px">nicht Zielsortiment</div><div class="wsub" style="left:48%;bottom:-50px">für Auto-Anlage freigegeben</div><div class="wsub" style="left:66%;bottom:-50px">First-Pass live<br>oder manuell</div><div class="wsub" style="left:84%;bottom:-50px">bis zu ~13'050 live<br>+1'450 Queue</div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border:2px solid var(--ink)">
+        <div class="metric num">61%</div><div class="label">First-Pass Yield</div>
+        <div class="rule"></div>
+        <div class="metric num">5'650</div><div class="label">manueller Zufluss pro Woche</div>
+        <div class="rule"></div>
+        <div class="metric num">4'200</div><div class="label">Abarbeitungskapazität</div>
+        <div class="warning" style="margin-top:18px"><strong>Konsequenz:</strong><br>+1'450 Fälle Rückstand pro Woche.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="position:absolute;left:64px;right:64px;bottom:78px">Nicht die Kandidatenmenge ist knapp, sondern die kontrollierte Conversion: 39% der Freigaben fallen in manuelle Arbeit. Trend verschärft: Enrichment-Automation 41% → 72%, Netto-Output gleichzeitig −9% (Detail Modul 4).</div>
+  <div class="legend"><strong>Begriffe:</strong> First-Pass Yield = Anteil, der ohne Nacharbeit automatisch live geht. Auto-Anlage = automatische Artikelanlage. «bis zu ~13'050» unterstellt 100% manuelle Live-Ausbeute (AS-005, unbelegt).</div>
+  <div class="footer"><span>Details: Backup D1 und D2</span><span>Folie 3 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1" data-section="M3" data-label="Folie 4 / 25">
+  <div class="sectionmark">1 Diagnose</div>
+  <div class="kicker">Modul 1, Diagnose, Main 3/5</div>
+  <h2>Der scheinbare Widerspruch: 13'050 pro Woche wären nominell mehr als genug. Genau das ist die Falle.</h2>
+  <div class="question">„Warum ist der Engpass nicht dort, wo er auf den ersten Blick scheint?“</div>
+  <div class="takeaway">Der gemeldete Wochenflow liegt nominell über dem Zielpfad. Entscheidend ist, ob «netto live» dauerhaften, qualitätsbereinigten Bestandszuwachs misst.</div>
+
+  <div class="grid2" style="margin-top:16px;align-items:stretch">
+    <div class="card dark">
+      <div class="kicker" style="color:#d7d0c7">Gemeldeter Wochenflow</div>
+      <div class="big num">~13'050</div>
+      <div class="label">„netto live“ pro Woche</div>
+      <div class="rule" style="background:#55504a"></div>
+      <div class="metric num">~678'600 / Jahr</div>
+      <div class="label">13'050 × 52</div>
+    </div>
+    <div class="card">
+      <div class="kicker">Konditionaler Zielpfad</div>
+      <div class="big num">~10'256</div>
+      <div class="label">dauerhafte Netto-Zugänge pro Woche für +800'000 in 78 Wochen (Zeitanker: 18 Monate ab Q3-Start, AS-006). Ab heute gerechnet bleiben ~72 Wochen, Bedarf ~11'100 pro Woche.</div>
+      <div class="rule"></div>
+      <div class="warning"><strong>Antwort:</strong> Mangelnder nomineller Creation Throughput ist nicht als Hauptengpass bewiesen.</div>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-top:10px;display:flex;align-items:center;gap:20px;padding:10px 18px">
+    <div class="metric num" style="white-space:nowrap">~15 bis 21%</div>
+    <div class="explain" style="font-size:16px"><strong>Verlustbudget (CS-005):</strong> Bei 13'050 Brutto-Live pro Woche bis Ende 2027: ~0,94 bis 1,02 Mio. Ereignisse. Für +800'000 netto dürfen nur ~140'000 bis 218'000 verloren gehen: Rejects, Delistings, Deaktivierungen, Minderausbeute.</div>
+  </div>
+
+  <div class="callout" style="margin-top:10px"><strong>Aber:</strong> „netto live“ ist nicht als dauerhaftes, quality-adjusted Netto-Bestandswachstum definiert und unterstellt 100% manuelle Live-Ausbeute (AS-005). Genau das ist die gefährliche Unschärfe.</div>
+  <div class="legend"><strong>Begriffe:</strong> „netto live“ = im Case genannter Live-Flow, aber nicht als dauerhaftes quality-adjusted Netto-Bestandswachstum bewiesen. CS = konditionales Rechenszenario. AS = offene Annahme.</div>
+  <div class="footer"><span>Details: Backup D3, CS-001 und CS-005, bedingte Rechnung, keine BRACK-Prognose</span><span>Folie 4 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1" data-section="M4" data-label="Folie 5 / 25">
+  <div class="sectionmark">1 Diagnose</div>
+  <div class="kicker">Modul 1, Diagnose, Main 4/5</div>
+  <h2>Tatsächlicher Engpass: lokal Queue, systemisch End-to-End-Conversion</h2>
+  <div class="question">„Wo liegt der tatsächliche Engpass für die Skalierung?“</div>
+  <div class="takeaway">Die Queue ist der sichtbare Engpass. Die Ursachen liegen upstream in Datenwahrheit, Identität und Compliance.</div>
+
+  <div class="grid2" style="margin-top:16px;align-items:stretch">
+    <div class="card" style="border:2px solid var(--ink)">
+      <div class="kicker">Lokal nachgewiesen</div>
+      <div class="big num">+1'450 / Woche</div>
+      <div class="label">manuelle Queue wächst: 5'650 Fälle hinein, 4'200 heraus</div>
+      <div class="rule"></div>
+      <div class="grid2" style="gap:12px">
+        <div class="card soft" style="padding:14px"><div class="metric num">38%</div><div class="label">fehlende oder widersprüchliche Pflichtattribute<br><strong class="num">~2'147 Fälle/Woche</strong></div></div>
+        <div class="card soft" style="padding:14px"><div class="metric num">27%</div><div class="label">mehrdeutige 1:n-Zuordnung<br><strong class="num">~1'526 Fälle/Woche</strong></div></div>
+        <div class="card soft" style="padding:14px"><div class="metric num">21%</div><div class="label">fehlende Compliance-Attribute<br><strong class="num">~1'187 Fälle/Woche</strong></div></div>
+        <div class="card soft" style="padding:14px"><div class="metric num">14%</div><div class="label">sonstige Ursachen<br><strong class="num">~791 Fälle/Woche</strong></div></div>
+      </div>
+      <div class="warning" style="margin-top:14px"><strong>Wichtig:</strong> 86% sind benennbare Ursachencluster, aber noch kein Supplier-Qualitätsbeweis.</div>
+    </div>
+    <div class="card soft">
+      <div class="kicker">Systemischer Skalierungsengpass</div>
+      <h3 style="font-size:34px">Quality-controlled End-to-End Conversion</h3><p class="small" style="margin-top:8px">also: kontrollierte Umwandlung vom Lieferanteninput bis zum kaufbaren aktiven Artikel</p>
+      <div class="rule"></div>
+      <div class="chain" style="grid-template-columns:1fr;gap:8px">
+        <div class="step" style="min-height:46px;padding:10px 14px"><strong>Supplier Input → eindeutige Produktidentität</strong><span>keine ungeklärte 1:n-Mehrdeutigkeit</span></div>
+        <div class="step" style="min-height:46px;padding:10px 14px"><strong>Pflichtattribute → Compliance</strong><span>vollständig, konsistent, belegbar</span></div>
+        <div class="step" style="min-height:46px;padding:10px 14px"><strong>PIM / ERP / Quality Gate</strong><span>technisch releasbar und qualitätsgesichert</span></div>
+        <div class="step" style="min-height:46px;padding:10px 14px"><strong>findbarer, kaufbarer, dauerhaft aktiver Artikel</strong><span>nicht nur technisches Live-Ereignis</span></div>
+      </div>
+      <div class="warning" style="margin-top:12px;padding:10px 14px"><strong>Detektionslücke belegt:</strong> 4'000 fehlerhafte Artikel, fünf Tage unentdeckt, gefunden durch Kunden statt durch ein System.</div>
+    </div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> 1:n = ein Quellidentifikator verweist auf mehrere mögliche BRACK-Produkte. PIM = Product Information Management. ERP = Enterprise Resource Planning. Quality Gate = Qualitätsprüfung.</div>
+  <div class="footer"><span>Details: Backup D4</span><span>Folie 5 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1" data-section="M5" data-label="Folie 6 / 25">
+  <div class="sectionmark">1 Diagnose</div>
+  <div class="kicker">Modul 1, Diagnose, Main 5/5</div>
+  <h2>Vor dem Skalierungshochlauf muss BRACK vier Kontrollfragen klären</h2>
+  <div class="question">„Benenne Inkonsistenzen, Widersprüche und Unvollständigkeiten und dokumentiere Annahmen.“</div>
+  <div class="takeaway">Die Diagnose ist nicht: «Wir schätzen die offenen Punkte später.» Ohne diese vier Klärungen kann BRACK Zielpfad und 10x-Ramp nicht belastbar steuern.</div>
+
+  <div class="gaplist" style="margin-top:14px;gap:10px">
+    <div class="gaprow">
+      <div class="topic"><strong>1. Bestand vs. Wochenfluss</strong><span>Was zählt wirklich zum Ziel?</span></div>
+      <div><h3>Was ist offen?</h3><p>Die Zahl ~13'050 «netto live» ist ein Wochenfluss. Das Ziel >1,1 Mio. ist ein Bestand zu einem Stichtag. Offen ist, ob jeder Live-Vorgang einen neuen dauerhaft aktiven Artikel im Bestand erzeugt.</p></div>
+      <div><h3>Warum ist das wichtig?</h3><p>Delistings, Deaktivierungen, Reaktivierungen und Updates können die Bestandszahl verändern oder gar keinen neuen Artikel hinzufügen. Ohne diese Reconciliation kann 13'050/Woche nicht als Zielpfad-Beweis gelten.</p></div>
+    </div>
+
+    <div class="gaprow">
+      <div class="topic"><strong>2. Quality Gate</strong><span>8% von welcher Grundgesamtheit?</span></div>
+      <div><h3>Was ist offen?</h3><p>Das Quality Gate weist 8% der automatisch angelegten Artikel zurück. Offen ist, wo es im Funnel sitzt und welcher Nenner gilt: freigegebene Kandidaten, erzeugte Versuche oder Artikel vor Publikation.</p></div>
+      <div><h3>Warum ist das wichtig?</h3><p>Je nach Nenner bedeuten 8% ungefähr 708 oder 1'160 Fälle pro Woche. Diese Rejects dürfen nicht doppelt zur Queue addiert werden, solange der Prozesspunkt nicht definiert ist.</p></div>
+    </div>
+
+    <div class="gaprow">
+      <div class="topic"><strong>3. System-, Team- und Queue-Kapazität</strong><span>Was kann 10x wirklich tragen?</span></div>
+      <div><h3>Was ist offen?</h3><p>PIM, ERP, Quality Assurance und Nachtfenster sind als Engpässe genannt, aber nicht quantifiziert. Ebenso fehlen der heutige Bestand der manuellen Queue, die manuelle Live-Ausbeute und die Tätigkeitsaufteilung der 12 Nearshore-FTE.</p></div>
+      <div><h3>Warum ist das wichtig?</h3><p>Ob in der Queue 5'000 oder 50'000 Fälle liegen, entscheidet, ob BRACK ein Bestands- oder ein Flussproblem steuert. Und wenn upstream mehr durchläuft, kann der Engpass zu PIM, ERP, Quality Gate oder QA wandern.</p></div>
+    </div>
+
+    <div class="gaprow">
+      <div class="topic"><strong>4. Entscheidungsprämissen</strong><span>Wovon hängen die späteren Entscheidungen ab?</span></div>
+      <div><h3>Was ist offen?</h3><p>Drei Prämissen tragen die späteren Entscheide: der Engpass-Ort, die Control-Layer-Abdeckung der gewählten IT-Option und ein realer Ownership- und Capacity-Gap. Zudem sind die Kostenbasen CHF 9.40 / 0.35 / 0.12 ohne definierten Umfang (Voll- vs. Grenzkosten).</p></div>
+      <div><h3>Warum ist das wichtig?</h3><p>Ist eine Prämisse falsch, wird die Entscheidung angepasst statt mit falscher Sicherheit skaliert. Der Budget-Entscheid hängt direkt an den Kostenbasen, und der 18-Monats-Plan muss mit dem Ende-2027-Ziel abgeglichen werden.</p></div>
+    </div>
+  </div>
+
+  <div class="legend" style="bottom:24px"><strong>Begriffe:</strong> Bestand = Anzahl aktiver Artikel zu einem Stichtag. Wochenfluss = Artikelbewegung pro Woche. Nenner = Grundgesamtheit, auf die sich eine Prozentzahl bezieht. Voll- vs. Grenzkosten = mit oder ohne System-, Plattform- und Overhead-Anteile. PIM = Product Information Management. ERP = Enterprise Resource Planning. FTE = Full-Time Equivalent.</div>
+  <div class="footer" style="bottom:6px"><span>Details: Backup D5 und D6</span><span>Folie 6 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2" data-section="M2.1" data-label="Folie 7 / 25">
+  <div class="kicker">Modul 2, Strategie und Roadmap, Main 1/6</div>
+  <h1>Strategie: Fehler an der Quelle verhindern, statt sie später teuer zu reparieren</h1>
+  <div class="question">„Wie sieht deine Strategie aus, um auf mehr als 1,1 Mio. aktive Artikel zu skalieren?“</div>
+  <div class="takeaway">BRACK skaliert nicht durch mehr Nacharbeit, sondern durch eine durchgängige Product Engine: Supplier-Daten, Identität, Compliance, Anlage, Publikation und Kundenwirkung werden als ein System gesteuert.</div>
+
+  <div class="chain">
+    <div class="step"><strong>Supplier Input</strong><span>Fehler so früh wie möglich verhindern, korrigieren oder zurückweisen</span></div>
+    <div class="step"><strong>Discovery</strong><span>nur relevante Kandidaten in den Prozess lassen</span></div>
+    <div class="step"><strong>Product Data</strong><span>Identität, Pflichtattribute und Compliance absichern</span></div>
+    <div class="step"><strong>Creation</strong><span>kontrollierte Anlage mit Stopps und Nachvollziehbarkeit</span></div>
+    <div class="step"><strong>Release</strong><span>Quality Gate, PIM, ERP und Publikation</span></div>
+    <div class="step"><strong>Customer Outcome</strong><span>Findbarkeit, Kaufbarkeit, Retouren und Umsatzwirkung</span></div>
+  </div>
+
+  <div class="principles">
+    <div class="principle"><h3>Source-first</h3><p>Wenn die Ursache beim Lieferanten liegt, wird sie beim Lieferanten verbessert: Datenstandard, Validierung, Schulung, Korrekturpflicht oder API.</p></div>
+    <div class="principle"><h3>Compliance early</h3><p>Produkte mit Compliance-Pflicht dürfen nicht erst kurz vor Publikation auffallen. Die Regel muss früh im Prozess greifen.</p></div>
+    <div class="principle"><h3>Control before scale</h3><p>Volumen steigt erst, wenn Fehlerursachen, Systemkapazität und Stopplogik messbar funktionieren.</p></div>
+    <div class="principle"><h3>Manual work becomes learning</h3><p>Manuelle Arbeit bleibt nur für echte Ausnahmen. Wiederholfehler werden in Regeln, Supplier-Korrektur oder Produktlogik zurückgeführt.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Product Engine = durchgängiges Steuerungssystem von Produktkandidat bis kaufbarem aktiven Artikel. API = technische Schnittstelle für strukturierte Datenübertragung. PIM = Product Information Management. ERP = Enterprise Resource Planning.</div>
+  <div class="footer"><span>Details: Backup S1 und S2</span><span>Folie 7 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2" data-section="M2.2" data-label="Folie 8 / 25">
+  <div class="sectionmark">2 Strategie</div>
+  <div class="kicker">Modul 2, Strategie und Roadmap, Main 2/6</div>
+  <h2>Die Strategie muss acht Stakeholder-Perspektiven in ein gemeinsames System bringen</h2>
+  <div class="question">Warum ist die Roadmap mehr als ein IT-Plan?</div>
+  <div class="takeaway">Der Case beschreibt keinen einzelnen Engpass-Eigentümer. Der Skalierungspfad funktioniert nur, wenn Volumen, Sortiment, IT, Governance, Lieferantenqualität und operative Ausnahmebearbeitung zusammengeführt werden.</div>
+
+  <div class="stakegrid">
+    <div class="stakecard">
+      <h3>CCO</h3>
+      <p class="want"><strong>Erwartung:</strong> >1,1 Mio. Artikel bis Ende 2027.</p>
+      <p class="tension"><strong>Spannung:</strong> Volumen darf nicht gewinnen, wenn Qualität und Bestandsdefinition unklar bleiben.</p>
+    </div>
+    <div class="stakecard">
+      <h3>Category Management</h3>
+      <p class="want"><strong>Erwartung:</strong> lieber kaufbare Artikel als Datenmüll. Neue Dropship-Artikel haben relativ höhere Retouren.</p>
+      <p class="tension"><strong>Spannung:</strong> Sortiment muss skalieren, aber Category muss Qualität, Findbarkeit und Kundenerlebnis schützen.</p>
+    </div>
+    <div class="stakecard">
+      <h3>IT Product Management</h3>
+      <p class="want"><strong>Erwartung:</strong> genau ein grosses IT-Vorhaben.</p>
+      <p class="tension"><strong>Spannung:</strong> Die gewählte Option muss den Control Layer liefern, sonst ist die IT-Wahl falsch.</p>
+    </div>
+    <div class="stakecard">
+      <h3>Governance</h3>
+      <p class="want"><strong>Erwartung:</strong> automatische Anlage drosseln, wenn die Rückweisungsquote über 10% steigt.</p>
+      <p class="tension"><strong>Spannung:</strong> Compliance und Qualität können Tempo bremsen, müssen aber Stop-Rechte behalten.</p>
+    </div>
+    <div class="stakecard">
+      <h3>CFO</h3>
+      <p class="want"><strong>Erwartung:</strong> genau eine Zusatzinvestition.</p>
+      <p class="tension"><strong>Spannung:</strong> kein paralleles Wetten auf Tool, FTE und LLM-Ops ohne bewiesene Prämisse.</p>
+    </div>
+    <div class="stakecard">
+      <h3>Supplier</h3>
+      <p class="want"><strong>Erwartung an sie:</strong> Fehler an der Quelle korrigieren, nicht bei BRACK reparieren lassen.</p>
+      <p class="tension"><strong>Spannung:</strong> bessere APIs, Pflichtattribute und Compliance-Nachweise können Aufwand und Disziplin auf Supplier-Seite erhöhen.</p>
+    </div>
+    <div class="stakecard">
+      <h3>Nearshore, 12 FTE</h3>
+      <p class="want"><strong>Heutige Rolle:</strong> manuelle Freigabe und nachträgliche Anreicherung.</p>
+      <p class="tension"><strong>Spannung:</strong> Routinevolumen soll sinken, aber Kapazität wird kurzfristig noch gebraucht, weil die Queue wächst.</p>
+    </div>
+    <div class="stakecard">
+      <h3>Lead und Business Owner</h3>
+      <p class="want"><strong>Rolle:</strong> End-to-End-Entscheidungen über Discovery, Product Data und Creation verbinden.</p>
+      <p class="tension"><strong>Spannung:</strong> lokale Optimierung muss dem quality-adjusted End-to-End-Ergebnis untergeordnet werden.</p>
+    </div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Rückweisungsquote = Anteil der automatisch angelegten Artikel, die im Quality Gate zurückgewiesen werden. CEv2 = Creation Engine v2. FTE = Full-Time Equivalent. LLM-Ops = Betrieb von Large-Language-Model-Lösungen.</div>
+  <div class="footer"><span>Details: Backup S3, Stakeholder Map</span><span>Folie 8 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2" data-section="M2.3" data-label="Folie 9 / 25">
+  <div class="sectionmark">2 Strategie</div>
+  <div class="kicker">Modul 2, Strategie und Roadmap, Main 3/6</div>
+  <h2>18 Monate Roadmap: fünf Workstreams bauen gemeinsam Durchgängigkeit auf</h2>
+  <div class="question">„Entwickle Strategie und Roadmap für 18 Monate.“</div>
+  <div class="takeaway">Die Roadmap ist kein Kalender mit abstrakten Phasen. Jede Zeile hat ein Verb, ein Ergebnis und einen Abhängigkeitspunkt für den nächsten Schritt.</div>
+
+  <div class="roadmap">
+    <div class="rh">Workstream</div><div class="rh">M0 bis M2</div><div class="rh">M2 bis M5</div><div class="rh">M5 bis M9</div><div class="rh">M9 bis M13</div><div class="rh">M13 bis M18</div>
+    <div class="lane">Supplier und Source Data</div><div class="cell"><strong>segmentieren</strong>nach Volumen, Format, Fehlerursache</div><div class="cell"><strong>Feedback einführen</strong>Pflichtdaten und Korrekturweg</div><div class="cell"><strong>beweisen</strong>erste Supplier-Gruppen end-to-end</div><div class="cell"><strong>ausweiten</strong>nur Gruppen mit stabiler Qualität</div><div class="cell"><strong>differenzieren</strong>Rechte nach Datenqualität</div>
+    <div class="lane">Product Data und Identity</div><div class="cell"><strong>definieren</strong>Bestand, Wochenfluss, 1:n-Zustände</div><div class="cell"><strong>standardisieren</strong>Attribute, Mapping, Compliance</div><div class="cell"><strong>messen</strong>Fehlergrund bis Outcome</div><div class="cell"><strong>automatisieren</strong>wiederkehrende sichere Entscheidungen</div><div class="cell"><strong>institutionalisieren</strong>Data Stewardship</div>
+    <div class="lane">Creation und IT</div><div class="cell"><strong>prüfen</strong>CEv2-Scope und Headroom</div><div class="cell"><strong>bauen</strong>Zustände, Stopps, Quarantäne</div><div class="cell"><strong>testen</strong>PIM, ERP, Rollback</div><div class="cell"><strong>skalieren</strong>bewiesene Produktgruppen</div><div class="cell"><strong>härten</strong>Betrieb und Monitoring</div>
+    <div class="lane">Governance und Quality</div><div class="cell"><strong>klären</strong>Quality-Gate-Nenner und Stopprechte</div><div class="cell"><strong>kalibrieren</strong>Risiko, Sampling, Freigabe</div><div class="cell"><strong>anwenden</strong>Drosselung und Incident-Regeln</div><div class="cell"><strong>steuern</strong>Qualität vor Volumen</div><div class="cell"><strong>verankern</strong>KPI-Entscheidungsregeln</div>
+    <div class="lane">People und Adoption</div><div class="cell"><strong>entscheiden</strong>Owner, Nearshore Q4</div><div class="cell"><strong>umbauen</strong>Work Families und Skills</div><div class="cell"><strong>führen</strong>Exceptions und Supplier-Lernen</div><div class="cell"><strong>anpassen</strong>Kapazität nach Bedarf</div><div class="cell"><strong>stabilisieren</strong>Zielmodell und Rollen</div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Workstream = paralleler Arbeitsstrang. CEv2 = Creation Engine v2. PIM = Product Information Management. ERP = Enterprise Resource Planning. KPI = Key Performance Indicator.</div>
+  <div class="footer"><span>Details: Backup S4, operative Roadmap</span><span>Folie 9 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2" data-section="M2.4" data-label="Folie 10 / 25">
+  <div class="sectionmark">2 Strategie</div>
+  <div class="kicker">Modul 2, Strategie und Roadmap, Main 4/6</div>
+  <h2>IT-Entscheidung: Creation Engine v2, aber nur mit bestätigter Control-Layer-Funktion</h2>
+  <div class="question">„Welches der drei IT-Vorhaben wählst du?“</div>
+  <div class="takeaway">Der belegte Verlust entsteht nach der Freigabe. Deshalb priorisiere ich die kontrollierte Artikelanlage, nicht mehr Kandidatensuche.</div>
+
+  <div class="optionrow">
+    <div class="option lose">
+      <h3>Discovery Rebuild</h3>
+      <span class="verdict">verliert</span>
+      <p>Der Case zeigt heute keinen Kandidatenmangel: 38'000 Produktkandidaten pro Woche kommen bereits in den Funnel.</p>
+      <p><strong>Neu prüfen, wenn:</strong> validierte Kandidatenmenge später den Zielpfad begrenzt.</p>
+    </div>
+    <div class="option lose">
+      <h3>Supplier Data Hub</h3>
+      <span class="verdict">verliert knapp</span>
+      <p>Die Source-first-Logik ist wichtig. Aber 19% der Supplier liefern 55% des Volumens, das ist noch kein Qualitätsnachweis.</p>
+      <p><strong>Neu prüfen, wenn:</strong> supplier-owned Defects den Loss dominieren.</p>
+    </div>
+    <div class="option win">
+      <h3>Creation Engine v2</h3>
+      <span class="verdict">gewählt, niedrige Sicherheit</span>
+      <p>Sie gewinnt, wenn sie Zustände, Validierung, Stopps, Quarantäne, Telemetrie, PIM und ERP steuert.</p>
+      <p><strong>Warum niedrige Sicherheit:</strong> Der Case nennt den Namen, aber nicht den Funktionsumfang.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:18px">Freigabekriterium vor Investitionsstart: CEv2 muss die Steuerungsschicht vom freigegebenen Kandidaten bis zum qualitätsgesicherten Release tatsächlich abdecken.</div>
+  <div class="legend"><strong>Begriffe:</strong> Control Layer = Steuerungsschicht für Zustände, Prüfungen, Stopps, Freigaben und Nachvollziehbarkeit. PIM = Product Information Management. ERP = Enterprise Resource Planning.</div>
+  <div class="footer"><span>Details: Backup S5, IT-Entscheidung, AS-003</span><span>Folie 10 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2" data-section="M2.5" data-label="Folie 11 / 25">
+  <div class="sectionmark">2 Strategie</div>
+  <div class="kicker">Modul 2, Strategie und Roadmap, Main 5/6</div>
+  <h2>Budget-Entscheidung: eine FTE für den Closed Loop von Fehlerursache zu Prävention</h2>
+  <div class="question">„Welche Budget-Option wählst du: FTE, Tool oder LLM-Ops?“</div>
+  <div class="takeaway">Ich kaufe nicht zuerst mehr Technik. Ich schliesse zuerst die Ownership-Lücke zwischen Fehlerursache, Supplier-Korrektur, Produktdatenregel und kontrollierter Skalierung.</div>
+
+  <div class="optionrow">
+    <div class="option win">
+      <h3>1 zusätzliche FTE</h3>
+      <span class="verdict">gewählt, bedingt</span>
+      <p>Mandat: wiederkehrende Fehler erkennen, Ursache zuordnen, Supplier korrigieren lassen, Regel oder Mapping ändern und prüfen, ob der Fehler verschwindet.</p>
+      <p><strong>Nicht:</strong> zusätzliche Person für Queue-Abarbeitung.</p>
+    </div>
+    <div class="option lose">
+      <h3>Externes Tool bis CHF 250'000</h3>
+      <span class="verdict">verliert vorerst</span>
+      <p>Ein Tool-Gap ist nicht belegt. Der Cap ist ein Kostenlimit, kein nachgewiesener Nutzen.</p>
+      <p>Ein Tool kann helfen, aber es ersetzt keine Owner-Entscheidung.</p>
+    </div>
+    <div class="option lose">
+      <h3>LLM Operations ausbauen</h3>
+      <span class="verdict">verliert vorerst</span>
+      <p>Das Problem ist nicht nur mangelnde Attributgenerierung. Der Case nennt bereits Fehlraten bei generierten Attributen.</p>
+      <p>Mehr probabilistische Automation vor sauberem Gating erhöht Risiko.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:18px">Bedingung: Wenn eine bestehende Rolle dieses Mandat und die Kapazität bereits besitzt, wird keine zusätzliche FTE eingestellt.</div>
+  <div class="legend"><strong>Begriffe:</strong> FTE = Full-Time Equivalent, also volle Stelle. LLM = Large Language Model. Gating = verbindliche Prüflogik, bevor Automation publizieren darf.</div>
+  <div class="footer"><span>Details: Backup S6, Budget-Entscheidung, AS-004</span><span>Folie 11 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2" data-section="M2.6" data-label="Folie 12 / 25">
+  <div class="sectionmark">2 Strategie</div>
+  <div class="kicker">Modul 2, Strategie und Roadmap, Main 6/6</div>
+  <h2>Nearshore: nicht sofort abbauen, sondern Routinearbeit in Prävention und Exceptions umbauen</h2>
+  <div class="question">„Nearshore verlängern, abbauen oder umbauen, und wer verliert?“</div>
+  <div class="takeaway">Die 12 FTE reichen heute nicht aus, um den Rückstand zu stoppen. Deshalb wäre sofortiger Abbau unlogisch. Verlierer ist der Nearshore-Provider mit seinem Routine-Volumenmodell, nicht automatisch jede einzelne Person.</div>
+
+  <div class="decisiongrid">
+    <div class="decisionbox">
+      <h3>1. Q4-Kontinuität sichern</h3>
+      <p>Der auslaufende Vertrag wird nur soweit verlängert, wie Service, Backlog und Übergang es brauchen. Die +18% dürfen kein Autopilot sein.</p>
+      <p><strong>Warum:</strong> Die Queue wächst heute bereits um 1'450 Fälle pro Woche.</p>
+    </div>
+    <div class="decisionbox">
+      <h3>2. Arbeit umbauen</h3>
+      <p>Von repetitiver Freigabe und Anreicherung zu 1:n-Entscheidungen, Compliance-Ausnahmen, Quality Assurance, Supplier-Feedback und Learning.</p>
+      <p><strong>Warum:</strong> Wiederholfehler müssen an die Quelle zurückgeführt werden.</p>
+    </div>
+    <div class="decisionbox">
+      <h3>3. Headcount später</h3>
+      <p>Ob später 12, 10 oder 6 FTE nötig sind, zeigt erst sinkendes Exception-Volumen bei stabiler Qualität.</p>
+      <p><strong>Offen:</strong> externer Provider oder captive Einheit ist im Case nicht sauber beschrieben.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:22px">Führungssatz: Ich reduziere zuerst die Nachfrage nach manueller Arbeit. Erst danach entscheide ich über Kapazität.</div>
+  <div class="legend"><strong>Begriffe:</strong> Nearshore = vertragliche Datenoperationskapazität. FTE = Full-Time Equivalent. Exception = Ausnahmefall. Quality Assurance = Qualitätssicherung. Headcount = Anzahl eingesetzter Personen oder Stellen.</div>
+  <div class="footer"><span>Details: Backup S6, Zielmodell</span><span>Folie 12 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3" data-section="M3.1" data-label="Folie 13 / 25">
+  <div class="kicker">Modul 3, Automation und Qualitätssicherung, Main 1/7</div>
+  <h1>10x-Automation braucht einen kontrollierten Produktfluss, nicht 10x schnellere Artikelanlage</h1>
+  <div class="question">„Konzept, mit dem die automatische Anlage bei 10-facher Menge verlässlich bleibt.“</div>
+  <div class="takeaway">Fehler werden am frühestmöglichen Punkt verhindert. Nur verbleibende Unsicherheit wandert weiter.</div>
+
+  <div class="archflow">
+    <div class="archnode"><strong>Supplier-Daten</strong><span>Quelle, Feed, Batch, Dokument</span></div>
+    <div class="archnode"><strong>Identität und Product Type</strong><span>eindeutiges Produkt und Regelkontext</span></div>
+    <div class="archnode"><strong>Pflichtattribute und Evidenz</strong><span>vollständig, belegbar, versioniert</span></div>
+    <div class="archnode"><strong>Validierung und AI-Unterstützung</strong><span>harte Regeln zuerst, LLM nur begrenzt</span></div>
+    <div class="archnode"><strong>Risikoklassifizierung</strong><span>Green, Amber oder Red</span></div>
+    <div class="archnode"><strong>Artikelanlage und Systeme</strong><span>PIM, ERP und Quality Gate</span></div>
+    <div class="archnode"><strong>Publikation und Monitoring</strong><span>findbar, kaufbar, überwacht</span></div>
+  </div>
+
+  <div class="belt">
+    <div class="card soft"><h3>Datenherkunft</h3><p class="small" style="margin-top:8px">Jeder kritische Wert kennt Quelle, Version und Zeitpunkt.</p></div>
+    <div class="card soft"><h3>Stop-Recht</h3><p class="small" style="margin-top:8px">Supplier, Feed, Batch oder Modellpfad gezielt anhalten.</p></div>
+    <div class="card soft"><h3>Backpressure</h3><p class="small" style="margin-top:8px">Queue, Quality Gate, PIM oder ERP bremsen den Ramp.</p></div>
+    <div class="card soft"><h3>Rollback</h3><p class="small" style="margin-top:8px">Auf die letzte bekannte gültige Version zurücksetzen.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> PIM = Product Information Management. ERP = Enterprise Resource Planning. LLM = Large Language Model. AI = künstliche Intelligenz. Backpressure = automatischer Stopp oder Drosselung, wenn ein nachgelagerter Schritt überlastet. Bezug: Dieses Zielbild ist der Funktionsumfang, den die gewählte Creation Engine v2 abdecken muss (Modul 2, AS-003).</div>
+  <div class="footer"><span>Details: Backup A1 und A6, Zielzustandsmodell</span><span>Folie 13 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3" data-section="M3.2" data-label="Folie 14 / 25">
+  <div class="sectionmark">3 Automation</div>
+  <div class="kicker">Modul 3, Automation und Qualitätssicherung, Main 2/7</div>
+  <h2>1:n wird in vier Stufen gelöst: Regel, AI-Unterstützung, Mensch, kontrolliertes Lernen</h2>
+  <div class="question">„Wie gehst du mit den 1:n-Fällen um: automatisch entscheiden, Menschen einbinden oder lernendes System?“</div>
+  <div class="takeaway">Die vier Stufen sind notwendig, aber nicht gleichberechtigt: automatisch so weit wie belastbar möglich, menschlich nur bei echter Restunsicherheit, Lernen erst nach Prüfung.</div>
+
+  <div class="decisionsteps">
+    <div class="decisionstep">
+      <div class="n">01</div>
+      <h3>Regel entscheidet automatisch</h3>
+      <p>Nur wenn Identität eindeutig ist: gültige GTIN, Hersteller, Herstellernummer, Variante und Product Type passen zusammen.</p>
+    </div>
+    <div class="decisionstep">
+      <div class="n">02</div>
+      <h3>AI unterstützt</h3>
+      <p>AI extrahiert Evidenz, vergleicht Kandidaten, ranked Optionen und markiert Unsicherheit. Sie darf keinen unsicheren Match publizieren.</p>
+    </div>
+    <div class="decisionstep">
+      <div class="n">03</div>
+      <h3>Mensch entscheidet</h3>
+      <p>Wenn mehrere reale Produkte möglich bleiben, geht nur diese Identitätsentscheidung an eine verantwortliche Person, nicht der ganze Artikel.</p>
+    </div>
+    <div class="decisionstep">
+      <div class="n">04</div>
+      <h3>Kontrolliert lernen</h3>
+      <p>Ursache, Evidenz und Entscheidung werden gespeichert. Erst wiederholte, getestete und freigegebene Muster werden Regel oder Modelllogik.</p>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:24px">
+    <div class="card red"><h3>Was nicht passieren darf</h3><p class="body" style="margin-top:8px">Eine einzelne manuelle Korrektur wird niemals automatisch zur neuen Produktionsregel.</p></div>
+    <div class="card"><h3>Warum das wichtig ist</h3><p class="body" style="margin-top:8px">1:n verursacht heute 27% der manuellen Fälle, ungefähr 1'526 Fälle pro Woche, und wächst mit jeder neuen Marke.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> 1:n = ein Quellobjekt kann mehreren möglichen BRACK-Produkten zugeordnet werden. GTIN = Global Trade Item Number. Product Type = Produkttyp mit eigenen Pflichtattributen und Regeln. AI = künstliche Intelligenz.</div>
+  <div class="footer"><span>Details: Backup A1, Identity States</span><span>Folie 14 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3" data-section="M3.3" data-label="Folie 15 / 25">
+  <div class="sectionmark">3 Automation</div>
+  <div class="kicker">Modul 3, Automation und Qualitätssicherung, Main 3/7</div>
+  <h2>Der manuelle Berg verschwindet nur, wenn wiederkehrende Fehler nicht mehr in die Queue gelangen</h2>
+  <div class="question">„Wie verhinderst du einen unkontrollierbar wachsenden manuellen Berg?“</div>
+  <div class="takeaway">10x People löst ein 10x-Prozessproblem nicht. Die Fehlerquote selbst muss sinken.</div>
+
+  <div class="equation">
+    <div class="eqbox"><strong class="num">5'650</strong><span>manuelle Fälle pro Woche entstehen heute</span></div>
+    <div class="eqbox"><strong class="num">4'200</strong><span>Fälle pro Woche kann Nearshore heute abarbeiten</span></div>
+    <div class="eqbox red"><strong class="num">+1'450</strong><span>zusätzlicher Rückstand pro Woche</span></div>
+    <div class="eqbox amber"><strong class="num">56'500</strong><span>manuelle Fälle pro Woche bei 10x Freigaben und gleicher Qualität</span></div>
+  </div>
+
+  <div class="causegrid">
+    <div class="cause"><div class="pct num">38%</div><h3>Pflichtattribute</h3><p>Fehlende oder widersprüchliche Pflichtattribute an Supplier, Mapping oder Datenregel zurückgeben.</p></div>
+    <div class="cause"><div class="pct num">27%</div><h3>Mehrdeutige 1:n-Zuordnung</h3><p>Produktidentität systematisch auflösen, statt jeden Konflikt als Einzelfall zu reparieren.</p></div>
+    <div class="cause"><div class="pct num">21%</div><h3>Compliance-Attribute</h3><p>fehlende Compliance-Evidenz beim Eingang blockieren, nicht erst nach der Artikelanlage finden.</p></div>
+  </div>
+
+  <div class="callout" style="margin-top:20px">Learning Loop: Exception → Ursache → Verantwortlicher → dauerhafte Korrektur an der Quelle → Wiederholungsrate messen.</div>
+  <div class="legend"><strong>Begriffe:</strong> Queue = manueller Rückstand. Nearshore = operative Kapazität für manuelle Produktdatenarbeit. Compliance = regulatorische oder rechtliche Pflichtinformationen.</div>
+  <div class="footer"><span>Details: Backup A2, 10x-Stresstest</span><span>Folie 15 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3" data-section="M3.4" data-label="Folie 16 / 25">
+  <div class="sectionmark">3 Automation</div>
+  <div class="kicker">Modul 3, Automation und Qualitätssicherung, Main 4/7</div>
+  <h2>1.1% Safety-Fehler sind als unkontrollierte Publikationsrate nicht akzeptabel</h2>
+  <div class="question">„Ist 1.1% bei sicherheitsrelevanten Attributen akzeptabel? Rechne die Konsequenz auf 800'000 neue Artikel hoch.“</div>
+  <div class="takeaway">Die direkte Antwort ist Nein: Ein Safety- oder Compliance-Attribut darf nicht ungeprüft aus einem LLM publiziert werden.</div>
+
+  <div class="grid2" style="margin-top:24px;grid-template-columns:.82fr 1.18fr">
+    <div>
+      <div class="card amber">
+        <h3>Was der Case liefert</h3>
+        <div class="metric num" style="margin-top:14px">2.8%</div>
+        <div class="label">Fehlerrate bei LLM-generierten Attributen insgesamt, Stichprobe n = 1'200</div>
+        <div class="metric num" style="margin-top:18px">1.1%</div>
+        <div class="label">Fehlerrate bei sicherheitsrelevanten Attributen. Die genaue Safety-Grundgesamtheit ist offen.</div>
+      </div>
+      <div class="warning" style="margin-top:18px"><strong>Grenze:</strong> Diese Werte sind Attributfehler, keine direkte Artikel-Fehlerquote.</div>
+    </div>
+
+    <div class="card">
+      <h3>Woher die 8'800 kommen</h3>
+      <div class="grid3" style="margin-top:16px">
+        <div class="eqbox"><strong class="num">800'000</strong><span>neue Artikel im Zielumfang</span></div>
+        <div class="eqbox"><strong class="num">1</strong><span>LLM-generiertes Safety-Attribut pro Artikel, reine Rechenannahme</span></div>
+        <div class="eqbox red"><strong class="num">1.1%</strong><span>Fehlerrate aus dem Case</span></div>
+      </div>
+      <div class="callout" style="margin-top:18px;font-size:25px"><span class="num">800'000 × 1 × 1.1% = 8'800</span> fehlerhafte Safety-Attribute</div>
+      <p class="body" style="margin-top:14px"><strong>Wichtig:</strong> Das gilt nur, wenn alle 800'000 Artikel genau ein Safety-Attribut vom LLM erhalten. Real braucht BRACK zuerst die Anzahl betroffener Artikel und die Anzahl Safety-Attribute pro Artikel. Weniger abgedeckte Artikel senken die Zahl, mehr Safety-Attribute pro Artikel erhöhen sie.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:22px">Managementpunkt: Der Durchschnittsfehler ist nur ein Teil des Risikos. Ein falscher Prompt, Feed, Mapping oder eine Modellversion kann denselben Fehler auf tausende Artikel replizieren.</div>
+  <div class="legend"><strong>Begriffe:</strong> LLM = Large Language Model. Safety-Attribut = sicherheitsrelevantes Attribut, etwa Gefahrgut oder Altersfreigabe. Blast Radius = Anzahl betroffener Artikel, Angebote oder Kunden bei einem systematischen Fehler.</div>
+  <div class="footer"><span>Details: Backup A3, LLM-Control, CS-004</span><span>Folie 16 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3" data-section="M3.5" data-label="Folie 17 / 25">
+  <div class="sectionmark">3 Automation</div>
+  <div class="kicker">Modul 3, Automation und Qualitätssicherung, Main 5/7</div>
+  <h2>QA beginnt vor der Anlage, entscheidet vor Publikation und überwacht nach dem Go-live</h2>
+  <div class="question">„Gating-/QA-Konzept: Confidence-Schwellen, Stichproben, Human-in-the-Loop, was, wo, warum.“</div>
+  <div class="takeaway">Der Mensch prüft nicht alles. Er entscheidet nur die blockierende Unsicherheit, während klare Fehler früher gestoppt werden.</div>
+
+  <div class="qagrid">
+    <div class="qacard">
+      <h3>1. Vor der Artikelanlage</h3>
+      <p><strong>Ziel:</strong> schlechte Inputs gar nicht erst in Artikelanlage, LLM oder manuelle Nacharbeit schicken.</p>
+      <ul><li>Identität eindeutig?</li><li>Pflichtattribute vollständig?</li><li>Compliance-Evidenz vorhanden?</li><li>offensichtliche Widersprüche?</li></ul>
+      <p style="margin-top:10px"><strong>Ausgang:</strong> eligible, blockiert oder Evidenz nachfordern.</p>
+    </div>
+    <div class="qacard">
+      <h3>2. Vor der Publikation</h3>
+      <p><strong>Ziel:</strong> nur kontrollierte Artikel live lassen.</p>
+      <ul><li>automatisch bei niedriger Risikoklasse und vollständiger Evidenz</li><li>menschlich bei echter Mehrdeutigkeit</li><li>fail closed bei Safety oder Compliance ohne autoritative Evidenz</li></ul>
+      <p style="margin-top:10px"><strong>Ausgang:</strong> publizieren, prüfen, Quarantäne.</p>
+    </div>
+    <div class="qacard">
+      <h3>3. Nach der Publikation</h3>
+      <p><strong>Ziel:</strong> Fehler erkennen, bevor Kunden das Monitoring übernehmen.</p>
+      <ul><li>Supplier-, Batch- und Product-Type-Muster</li><li>Reklamationen und Retouren</li><li>Modell- oder Regelversionsdrift</li><li>Quality-Gate-Escapes</li></ul>
+      <p style="margin-top:10px"><strong>Ausgang:</strong> Stop, Korrektur oder Rollback.</p>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="card soft"><h3>Confidence-Schwellen</h3><p class="small" style="margin-top:8px">Keine erfundenen Zahlen. Schwellen werden mit BRACK-Testdaten je Produkttyp, Supplier, Quelle, Risikoklasse und Modellversion kalibriert.</p></div>
+    <div class="card soft"><h3>Stichproben</h3><p class="small" style="margin-top:8px">Nicht gleichmässig über alles, sondern risikogewichtet: mehr Stichproben bei neuen Suppliers, kritischen Attributen und veränderten Modellen.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> QA = Quality Assurance, Qualitätssicherung. Human-in-the-Loop = gezielte menschliche Entscheidung im Prozess. Quarantäne = nicht publizierbarer Kontrollzustand. Confidence = erst nach Kalibrierung belastbare Zuverlässigkeit.</div>
+  <div class="footer"><span>Details: Backup A4, Freigabelogik</span><span>Folie 17 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3" data-section="M3.6" data-label="Folie 18 / 25">
+  <div class="sectionmark">3 Automation</div>
+  <div class="kicker">Modul 3, Automation und Qualitätssicherung, Main 6/7</div>
+  <h2>Beim 4'000-Artikel-Incident entscheide ich nach Risikoklasse, nicht nach Bauchgefühl</h2>
+  <div class="question">„Sofort offline nehmen oder online lassen und nachbessern?“</div>
+  <div class="takeaway">Nicht pauschal alles offline, aber auch nicht weiterlaufen lassen. Zuerst Ausbreitung stoppen, dann den engsten sicheren Eingriff wählen.</div>
+
+  <div class="grid3" style="margin-top:24px;grid-template-columns:.7fr 1.15fr 1.15fr">
+    <div class="card red">
+      <div class="kicker">Case Incident</div>
+      <div class="big num">~4'000</div>
+      <div class="label">Artikel mit falschen technischen Daten</div>
+      <div class="rule"></div>
+      <div class="metric num">5 Tage</div>
+      <div class="label">live, entdeckt durch Kundenreklamationen</div>
+    </div>
+    <div class="card">
+      <h3>1. Sofort stoppen und Scope klären</h3>
+      <p class="body" style="margin-top:10px">Betroffenen Supplier, Feed, Batch, Product Type oder Modellpfad anhalten. Keine weitere Publikation aus demselben Fehlerkorridor.</p>
+      <div class="rule"></div>
+      <p class="body"><strong>Dann fragen:</strong> Welche Artikel, Offers, Felder, Bestellungen und Kunden sind betroffen?</p>
+    </div>
+    <div class="card">
+      <h3>2. Nach Risiko handeln</h3>
+      <p class="body" style="margin-top:10px"><strong>Safety oder Compliance möglich betroffen:</strong> offline, suppress oder quarantäne.</p>
+      <p class="body" style="margin-top:10px"><strong>Gültige alte Version vorhanden:</strong> Rollback auf last-known-good.</p>
+      <p class="body" style="margin-top:10px"><strong>Nichtkritisches isoliertes Feld:</strong> gezielte Feldkorrektur statt Vollabschaltung.</p>
+    </div>
+  </div>
+
+  <div class="incsteps">
+    <div class="incstep"><h3>Stop</h3><p>Weitere Ausbreitung verhindern.</p></div>
+    <div class="incstep"><h3>Scope</h3><p>Betroffene Artikel, Offers, Felder und Kunden bestimmen.</p></div>
+    <div class="incstep"><h3>Correct</h3><p>Ursache an Supplier, Mapping, Regel oder Modellversion beheben.</p></div>
+    <div class="incstep"><h3>Reinstate</h3><p>Erst nach Revalidierung und Systemabgleich kontrolliert wieder freigeben.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Suppress = Anzeige oder Verkauf gezielt unterdrücken. Quarantäne = isolierter Zustand ohne Publikation. Rollback = Rückkehr zur letzten bekannten gültigen Version. Last-known-good = letzte belegte korrekte Version.</div>
+  <div class="footer"><span>Details: Backup A5, Incident-RACI</span><span>Folie 18 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3" data-section="M3.7" data-label="Folie 19 / 25">
+  <div class="sectionmark">3 Automation</div>
+  <div class="kicker">Modul 3, Automation und Qualitätssicherung, Main 7/7</div>
+  <h2>Ohne Lineage, Exposure und Rollback ist „online oder offline?“ eine Bauchentscheidung</h2>
+  <div class="question">„Was muss vorher gebaut sein, damit diese Entscheidung nicht auf Bauchgefühl beruht?“</div>
+  <div class="takeaway">Die Architektur ist erst skalierbar, wenn BRACK Fehler innerhalb von Minuten finden, eingrenzen, stoppen und zurückrollen kann.</div>
+
+  <div class="requiregrid">
+    <div class="req"><h3>Datenherkunft und Versionierung</h3><p>Supplier, Feed, Batch, Originalquelle, Regelversion, Modellversion, Zeitpunkt, first bad version und last known good version.</p></div>
+    <div class="req"><h3>Exposure Mapping</h3><p>Welche Artikel, Offers, Produktgruppen, Bestellungen und Kunden sind tatsächlich betroffen?</p></div>
+    <div class="req"><h3>Technische Kontrolle</h3><p>Kill Switch, Quarantäne, gezielte Suppression, Rollback sowie PIM- und ERP-Abgleich.</p></div>
+    <div class="req"><h3>Entscheidungsrechte</h3><p>Eine benannte Rolle darf Automation stoppen, Publikation unterdrücken, Rollback freigeben und Wiederfreigabe genehmigen.</p></div>
+  </div>
+
+  <div class="grid3" style="margin-top:24px">
+    <div class="card soft"><h3>Post-Live-Detection</h3><p class="small" style="margin-top:8px">Monitoring nach Supplier, Batch, Product Type, Modellversion, Fehlerart, Reklamationen und Retouren.</p></div>
+    <div class="card soft"><h3>Systemabgleich</h3><p class="small" style="margin-top:8px">Was im Creation-System steht, muss mit PIM, ERP und Shop-Publikation reconciled werden.</p></div>
+    <div class="card soft"><h3>Wiederfreigabe</h3><p class="small" style="margin-top:8px">Keine Rückkehr live ohne Revalidierung, Regressionstest und dokumentierte Approval.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Lineage = technische Nachverfolgbarkeit eines Datenwerts. Exposure = tatsächlich betroffene Artikel, Angebote oder Kunden. PIM = Product Information Management. ERP = Enterprise Resource Planning.</div>
+  <div class="footer"><span>Details: Backup A6, Event Model und Incident Authority</span><span>Folie 19 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m4" data-section="M4.1" data-label="Folie 20 / 25">
+  <div class="kicker">Modul 4, Analytics und Steuerung, Main 1/5</div>
+  <h1>Mein Bereich steuert die Product Engine von Discovery über Product Data bis Creation</h1>
+  <div class="question">„Steuerungsmodell mit maximal fünf KPIs für deinen Bereich.“</div>
+  <div class="takeaway">Ich optimiere keinen Teilbereich isoliert. Discovery, Product Data und Creation werden auf ein gemeinsames End-to-End-Ergebnis gesteuert.</div>
+
+  <div class="domainrow">
+    <div class="domain">
+      <h3>Product Discovery</h3>
+      <ul>
+        <li>Welche Produkte sollen aufgenommen werden?</li>
+        <li>Kommen genügend relevante Kandidaten?</li>
+        <li>Sind Kandidaten wirtschaftlich und assortimentslogisch sinnvoll?</li>
+      </ul>
+    </div>
+    <div class="domain">
+      <h3>Product Data</h3>
+      <ul>
+        <li>Ist das Produkt eindeutig identifiziert?</li>
+        <li>Sind Pflichtattribute und Compliance vollständig?</li>
+        <li>Sind Daten korrekt, belegbar und vertrauenswürdig?</li>
+      </ul>
+    </div>
+    <div class="domain">
+      <h3>Product Creation</h3>
+      <ul>
+        <li>Wird daraus zuverlässig ein aktiver Artikel?</li>
+        <li>Funktionieren PIM, ERP, Quality Gate und Publikation?</li>
+        <li>Bleibt der Artikel findbar, kaufbar und aktiv?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="steeringrow">
+    <div class="steering"><h3>Input</h3><p>Kandidaten, Datenqualität, Queue, Kapazität und Systemzustand.</p></div>
+    <div class="steering"><h3>Conversion</h3><p>Schafft der Kandidat den Weg von Discovery über Product Data bis Creation?</p></div>
+    <div class="steering"><h3>Output</h3><p>Aktiver Bestand, Kundenrisiko und wirtschaftlicher Wert.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> KPI = Key Performance Indicator, hier Steuerkennzahl. PIM = Product Information Management. ERP = Enterprise Resource Planning. Quality Gate = Qualitätsprüfung vor oder nach Anlage.</div>
+  <div class="footer"><span>Modul 4, Bereichsdefinition und Steuerlogik</span><span>Folie 20 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m4" data-section="M4.2" data-label="Folie 21 / 25">
+  <div class="sectionmark">4 Analytics</div>
+  <div class="kicker">Modul 4, Analytics und Steuerung, Main 2/5</div>
+  <h2>Fünf KPIs steuern den Bereich, operative Detailmetriken bleiben darunter</h2>
+  <div class="question">„Input- und Output-Metriken unterscheiden.“</div>
+  <div class="takeaway">Die fünf KPIs sind die Executive-Steuerung. EAR, FPY, Supplier-Fehlerraten, Queue-Alter und PIM-Kapazität sind Diagnosemetriken unter diesen KPIs.</div>
+
+  <div class="kpioverview">
+    <div class="kpirow kpihead">
+      <div class="kpicell">#</div><div class="kpicell">KPI</div><div class="kpicell">Bereich</div><div class="kpicell">Typ</div><div class="kpicell">Managementfrage</div>
+    </div>
+    <div class="kpirow">
+      <div class="kpicell"><span class="kpino">1</span></div>
+      <div class="kpicell"><strong>Qualified Active Growth vs Target</strong></div>
+      <div class="kpicell">Gesamtbereich</div>
+      <div class="kpicell"><span class="badge output">Output</span></div>
+      <div class="kpicell">Wächst der nutzbare aktive Bestand schnell genug?</div>
+    </div>
+    <div class="kpirow">
+      <div class="kpicell"><span class="kpino">2</span></div>
+      <div class="kpicell"><strong>End-to-End Yield</strong></div>
+      <div class="kpicell">Discovery → Data → Creation</div>
+      <div class="kpicell"><span class="badge output">Conversion</span></div>
+      <div class="kpicell">Wie viele freigegebene Kandidaten werden wirklich zu validen, kaufbaren Artikeln?</div>
+    </div>
+    <div class="kpirow">
+      <div class="kpicell"><span class="kpino">3</span></div>
+      <div class="kpicell"><strong>Binding Constraint Pressure</strong></div>
+      <div class="kpicell">alle drei Bereiche</div>
+      <div class="kpicell"><span class="badge input">Input</span></div>
+      <div class="kpicell">Wo entsteht gerade mehr Arbeit, als verarbeitet werden kann?</div>
+    </div>
+    <div class="kpirow">
+      <div class="kpicell"><span class="kpino">4</span></div>
+      <div class="kpicell"><strong>Critical Defect Escape Rate</strong></div>
+      <div class="kpicell">Product Data + Creation</div>
+      <div class="kpicell"><span class="badge risk">Output / Risk</span></div>
+      <div class="kpicell">Wie viele kritische Fehler erreichen Kunden oder Shop?</div>
+    </div>
+    <div class="kpirow">
+      <div class="kpicell"><span class="kpino">5</span></div>
+      <div class="kpicell"><strong>Causal Product Data Contribution</strong></div>
+      <div class="kpicell">Product Data → Commercial</div>
+      <div class="kpicell"><span class="badge value">Output / Value</span></div>
+      <div class="kpicell">Erzeugt bessere Produktdaten tatsächlich zusätzlichen wirtschaftlichen Wert?</div>
+    </div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> EAR = Enrichment Automation Rate. FPY = First-Pass Yield. Binding Constraint = aktuell bindender Engpass. Escape = kritischer Fehler, der erst nach Publikation auffällt.</div>
+  <div class="footer"><span>Details: Backup K1, Definitionen und Nenner</span><span>Folie 21 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m4" data-section="M4.3" data-label="Folie 22 / 25">
+  <div class="sectionmark">4 Analytics</div>
+  <div class="kicker">Modul 4, Analytics und Steuerung, Main 3/5</div>
+  <h2>Jeder KPI braucht Input, Output und eine konkrete Entscheidungsregel</h2>
+  <div class="question">„Definiere pro KPI eine konkrete Entscheidungsregel.“</div>
+  <div class="takeaway">Die Logik ist immer: Signal X gegen Ziel oder Guardrail Y löst Massnahme Z aus. Keine Kennzahl bleibt reine Berichterstattung.</div>
+
+  <div class="rulesgrid">
+    <div class="rulerow head"><div>KPI</div><div>Input-Signale</div><div>Output / Zielbild</div><div>Konkrete Entscheidungsregel</div></div>
+    <div class="rulerow"><div><strong>1. Qualified Active Growth</strong></div><div>Candidate Supply, Deaktivierungen, Reaktivierungen, End-to-End Yield</div><div>dauerhaft aktive, nutzbare Artikel gegen Zielpfad</div><div><strong>Wenn Actual &lt; Required Path Increment:</strong> nicht Creation erhöhen, sondern Candidate Supply, Yield, Constraint, Quality und Lifecycle auseinandernehmen.</div></div>
+    <div class="rulerow"><div><strong>2. End-to-End Yield</strong></div><div>Identity Success, Pflichtattribute, Compliance, Quality Gate, PIM-/ERP-Fehler, EAR</div><div>freigegebene Kandidaten werden validierte, findbare und kaufbare Artikel</div><div><strong>Wenn Yield fällt:</strong> nächsten Cohort-Ramp stoppen und ersten Fehlerzustand seinem Owner zuweisen.</div></div>
+    <div class="rulerow"><div><strong>3. Constraint Pressure</strong></div><div>Arrivals, Backlog, Queue-Alter, Kapazität, Systemlast</div><div>sichtbarer aktueller Engpass im Bereich</div><div><strong>Wenn Zufluss &gt; Kapazität oder Kapazität unbekannt:</strong> nächster Scale-Step wird nicht freigegeben.</div></div>
+    <div class="rulerow"><div><strong>4. Critical Escapes</strong></div><div>Quality-Gate-Rejects, Detection Coverage, Supplier, Batch, Product Type, Modell-/Regelversion</div><div>kritische Fehler nach Publikation</div><div><strong>Jeder kritische Escape:</strong> Scope stoppen, Containment starten. Sinkende Rate bei sinkender Detection Coverage zählt nicht als Verbesserung.</div></div>
+    <div class="rulerow"><div><strong>5. Product Data Contribution</strong></div><div>Datenintervention, Findbarkeit, Preis, Verfügbarkeit, Promotion, Retouren, Kosten</div><div>zusätzlicher Deckungsbeitrag gegenüber der Vergleichsgruppe</div><div><strong>Nur skalieren:</strong> wenn wirtschaftliche Grenze erreicht wird und KPI 2 sowie KPI 4 stabil bleiben. Sonst stoppen oder redesignen.</div></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Required Path Increment = benötigter Zuwachs im Messfenster, Zielpfad gemäss CS-001 aus Modul 1. Cohort-Ramp = Ausweitung einer definierten Supplier-/Produktgruppe. Detection Coverage = Abdeckung der Fehlererkennung. Vergleichsgruppe = Artikelgruppe, die zeigt, was ohne Datenverbesserung passiert wäre.</div>
+  <div class="footer"><span>Details: Backup K1 und K2</span><span>Folie 22 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m4" data-section="M4.4" data-label="Folie 23 / 25">
+  <div class="sectionmark">4 Analytics</div>
+  <div class="kicker">Modul 4, Analytics und Steuerung, Main 4/5</div>
+  <h2>EAR kann steigen, obwohl die Product Engine schlechter läuft</h2>
+  <div class="question">„Warum führt die Enrichment Automation Rate allein in die Irre?“</div>
+  <div class="takeaway">Die Case-Daten beweisen keine Kausalität, aber sie beweisen: EAR allein misst das End-to-End-Ergebnis nicht.</div>
+
+  <div class="eargrid">
+    <div>
+      <div class="grid2">
+        <div class="card green"><div class="metric num">41% → 72%</div><div class="label">Enrichment Automation Rate, also automatisches Auffüllen von Attributen</div></div>
+        <div class="card red"><div class="metric num">−9%</div><div class="label">wöchentlicher Netto-Output im selben Zeitraum niedriger</div></div>
+      </div>
+      <div class="warning" style="margin-top:20px"><strong>Nicht behaupten:</strong> Diese zwei Werte beweisen nicht, dass mehr Automation den Output-Rückgang verursacht hat.</div>
+    </div>
+    <div class="reasonlist">
+      <div class="reason"><h3>Andere Einheit</h3><p>EAR zählt Attribute, der Bereich muss Artikel liefern.</p></div>
+      <div class="reason"><h3>Nur Product Data</h3><p>Identity, Compliance, Creation, Quality Gate, PIM und ERP können trotzdem bremsen.</p></div>
+      <div class="reason"><h3>Easy Work Bias</h3><p>Leichte Attribute werden automatisiert, schwierige Fälle bleiben manuell.</p></div>
+      <div class="reason"><h3>Problemverschiebung</h3><p>Mehr automatisierte Inputs können Last downstream erzeugen.</p></div>
+      <div class="reason"><h3>Kein Business Outcome</h3><p>Ein gefülltes Attribut ist noch kein aktiver, kaufbarer oder wirtschaftlich erfolgreicher Artikel.</p></div>
+      <div class="reason"><h3>Richtige Rolle</h3><p>EAR bleibt operative Diagnose unter KPI 2, aber kein Executive KPI.</p></div>
+    </div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> EAR = Enrichment Automation Rate. Executive KPI = Steuerkennzahl für Managemententscheidungen. Downstream = nachgelagerte Schritte. PIM = Product Information Management. ERP = Enterprise Resource Planning.</div>
+  <div class="footer"><span>Details: Backup K3, EAR-Fehllogik</span><span>Folie 23 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m4" data-section="M4.5" data-label="Folie 24 / 25">
+  <div class="sectionmark">4 Analytics</div>
+  <div class="kicker">Modul 4, Analytics und Steuerung, Main 5/5</div>
+  <h2>Datenqualität schafft belegten Wert erst mit einer Vergleichsgruppe</h2>
+  <div class="question">„Wie würdest du nachweisen, dass bessere Datenqualität tatsächlich Umsatz bringt und nicht nur Aufwand verursacht?“</div>
+  <div class="takeaway">Die Frage ist nicht, ob gute Artikel besser verkaufen. Die Frage ist: Was wäre mit vergleichbaren Artikeln ohne diese Datenverbesserung passiert?</div>
+
+  <div class="proofchain">
+    <div class="proofnode"><strong>Data Treatment</strong><span>definierte Verbesserung, z. B. Filterattribute oder Pflichtattribute</span></div>
+    <div class="proofnode"><strong>Findability</strong><span>mehr relevante Suche, Filter, Produktansichten</span></div>
+    <div class="proofnode"><strong>Customer Behaviour</strong><span>Add-to-Cart, Conversion, qualifizierte Nachfrage</span></div>
+    <div class="proofnode"><strong>Gross Outcome</strong><span>Orders, Umsatz, Marge als Zwischengrössen</span></div>
+    <div class="proofnode"><strong>Net Outcome</strong><span>Contribution nach Retouren, Service und Interventionskosten</span></div>
+  </div>
+
+  <div class="testgrid">
+    <div class="test"><h3>1. A/B-Test</h3><p>stärkste Methode, wenn technisch und rechtlich möglich.</p></div>
+    <div class="test"><h3>2. Stufenweise Einführung</h3><p>randomisierte Supplier- oder Produktgruppen-Ausweitung.</p></div>
+    <div class="test"><h3>3. Switchback</h3><p>zeitlicher Wechsel, wenn Plattformeffekte dominieren.</p></div>
+    <div class="test"><h3>4. Difference-in-Differences</h3><p>Vorher/nachher gegen Vergleichsgruppe.</p></div>
+    <div class="test"><h3>5. Matched Cohort</h3><p>schwächerer Fallback, wenn Randomisierung nicht möglich ist.</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="card soft"><h3>Kontrollieren</h3><p class="small" style="margin-top:8px">Preis, Verfügbarkeit, Promotion, Saison, Supplier, Product Type, Channel und Neuheit im Sortiment.</p></div>
+    <div class="card soft"><h3>Nicht nur Umsatz</h3><p class="small" style="margin-top:8px">Wegen höherer Dropship-Retouren zählt incremental Contribution nach Retouren, Service und Interventionskosten.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Vergleichsgruppe = Artikelgruppe, die zeigt, was ohne Datenverbesserung passiert wäre. Contribution = wirtschaftlicher Deckungsbeitrag nach relevanten Kosten. Difference-in-Differences = Vergleich von Veränderung zwischen Test- und Kontrollgruppe.</div>
+  <div class="footer"><span>Details: Backup K4, Testdesign</span><span>Folie 24 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1" data-section="Fazit" data-label="Folie 25 / 25">
+  <div class="sectionmark">Konklusion</div>
+  <div class="kicker">Konklusion über Modul 1 bis 4</div>
+  <h2>Konklusion: Kontrolle zuerst beweisen, dann skalieren</h2>
+  <div class="question">Alle vier Aufgaben, eine Linie</div>
+  <div class="takeaway">Der Engpass ist die qualitätsgesicherte End-to-End-Conversion, nicht die Kandidatenmenge. Deshalb entscheide ich Kontrollarchitektur vor Volumen und steuere den Hochlauf über messbare Gates.</div>
+  <div class="grid4" style="margin-top:18px">
+    <div class="card"><h3>1. Diagnose</h3><p class="small" style="margin-top:10px">Sichtbar ist die wachsende Queue, systemisch die kontrollierte Conversion vom Supplier-Input bis zum kaufbaren Artikel. «Netto live», Quality-Gate-Nenner, Queue-Bestand und Kostenbasen werden vor dem Ramp geklärt.</p></div>
+    <div class="card"><h3>2. Entscheidungen</h3><p class="small" style="margin-top:10px">Creation Engine v2, freigegeben nur mit bestätigtem Control Layer. Eine FTE schliesst den Loop von Fehlerursache zu Prävention. Nearshore wird umgebaut statt abgebaut, der Provider verliert Routinevolumen und wird offen geführt.</p></div>
+    <div class="card"><h3>3. Automation und QA</h3><p class="small" style="margin-top:10px">Green, Amber und Red routen jede Entscheidung. Safety und Compliance sind fail-closed, das LLM arbeitet nur mit Gating und Kalibrierung. Kill Switch, Lineage, Exposure und Rollback stehen vor dem Hochlauf.</p></div>
+    <div class="card"><h3>4. Steuerung</h3><p class="small" style="margin-top:10px">Fünf KPIs mit Entscheidungsregeln statt Berichtszahlen. EAR bleibt operative Diagnose. Der Wertbeweis der Datenqualität läuft über Vergleichsgruppen bis zum Net Contribution.</p></div>
+  </div>
+  <div class="callout" style="margin-top:16px">Volumen folgt bewiesener Qualität: Jede Skalierungsstufe hat ein Gate, jeder kritische Wert hat Herkunft und Rollback, und jede Annahme hat eine definierte Konsequenz, wenn sie falsch ist. So wird mehr als 1,1 Mio. ein gesteuertes Ergebnis.</div>
+  <div class="legend"><strong>Referenzen:</strong> AS-001 bis AS-011 und CS-001 bis CS-006, vollständiger Klartext-Ledger als Backup L1 bis L3. Verlierer-Führung in Modul 2, Folie 6. Detailnachweise in den Backups D, S, A und K.</div>
+  <div class="footer"><span>Konklusion</span><span>Folie 25 / 25</span></div>
+</section></div>
+
+<div class="sl"><section class="slide backup m1" data-section="Backup" data-label="Backup">
+  <div class="sectionmark">Backup</div>
+  <div class="kicker">Anhang, nur für Rückfragen</div>
+  <h1>Backup</h1>
+  <div class="sub">25 Folien, nach Modulen geordnet und separat nummeriert, inklusive Annahmen-Ledger L1 bis L3 am Ende. Im 45-Minuten-Vortrag nicht vorgesehen.</div>
+  <div class="grid4" style="margin-top:44px">
+    <div class="card"><h3>D1 bis D6</h3><p class="small" style="margin-top:10px">Diagnose: Funnel, Zusatzdaten, Zielrechnung, Yield, Datenlücken, Annahmen-Log.</p></div>
+    <div class="card"><h3>S1 bis S6</h3><p class="small" style="margin-top:10px">Strategie: Zielrechnung, Source-first, Stakeholder, Roadmap, Entscheide, Verlierer-Führung.</p></div>
+    <div class="card"><h3>A1 bis A6</h3><p class="small" style="margin-top:10px">Automation: Identity States, 10x-Stresstest, LLM-Kontrolle, QA-Stufen, Incident-RACI, Event Ledger.</p></div>
+    <div class="card"><h3>K1 bis K4</h3><p class="small" style="margin-top:10px">Analytics: KPI-Definitionen, Schwellenlogik, EAR-Fehllogik, Testdesign.</p></div>
+  </div>
+  <div class="legend"><strong>Navigation:</strong> Taste B springt zu dieser Folie. Pfeiltasten blättern. Taste F für Vollbild.</div>
+  <div class="footer"><span>Backup-Übersicht</span><span>Backup</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1 backup" data-section="D1" data-label="Backup 1 / 22">
+  <div class="sectionmark">Backup Diagnose</div>
+  <div class="kicker">Backup D1 zu Main 2</div>
+  <h2>Der Rückstand entsteht nach der Freigabe, nicht durch zu wenig Kandidaten</h2>
+  <div class="takeaway">Die Funnel-Zahlen sind rechnerisch konsistent. Das Problem beginnt dort, wo 14'500 freigegebene Produktkandidaten in automatische Anlage und manuelle Nacharbeit aufgeteilt werden.</div>
+
+  <div class="equation">
+    <div class="eqbox"><strong class="num">38'000</strong><span>Produktkandidaten pro Woche aus Lieferanten-Feeds</span></div>
+    <div class="eqop">−</div>
+    <div class="eqbox"><strong class="num">16'200</strong><span>bereits im Sortiment oder mehrfach in Feeds</span></div>
+    <div class="eqop">−</div>
+    <div class="eqbox"><strong class="num">7'300</strong><span>ausserhalb Zielsortiment, Kategorie, Marke oder Compliance</span></div>
+    <div class="eqop">=</div>
+    <div class="eqbox" style="border:2px solid var(--ink)"><strong class="num">14'500</strong><span>pro Woche zur automatischen Artikelanlage freigegeben</span></div>
+  </div>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card"><div class="metric num">8'850</div><div class="label">Artikel pro Woche gehen fehlerfrei automatisch live. Das entspricht 61.0% First-Pass Yield.</div></div>
+    <div class="card"><div class="metric num">5'650</div><div class="label">Fälle pro Woche gehen in die manuelle Nachbearbeitung. Das sind 39.0% der Freigaben.</div></div>
+    <div class="card" style="border:2px solid var(--red)"><div class="metric num">+1'450</div><div class="label">Fälle pro Woche bleiben zusätzlich liegen, weil Nearshore nur 4'200 Fälle pro Woche abarbeitet.</div></div>
+  </div>
+
+  <div class="callout" style="margin-top:22px">Bedeutung für die Diagnose: Nicht die Kandidatenmenge ist sichtbar knapp, sondern die kontrollierte Conversion nach der Freigabe.</div>
+  <div class="legend"><strong>Begriffe / Referenzen:</strong> First-Pass Yield = Anteil der freigegebenen Kandidaten, die ohne Nacharbeit automatisch live gehen. CF = nummerierter Case-Fakt.</div>
+  <div class="footer"><span>Backup zu Main 2, CF-10 bis CF-18</span><span>Backup 1 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1 backup" data-section="D2" data-label="Backup 2 / 22">
+  <div class="sectionmark">Backup Diagnose</div>
+  <div class="kicker">Backup D2 zu Main 2</div>
+  <h2>Mehr lokale Automation, tiefere Stückkosten und Supplier-Volumen beweisen noch keinen Scale</h2>
+  <div class="takeaway">Die Zusatzdaten verstärken die Diagnose: Ein lokaler Prozessschritt kann besser werden, während End-to-End-Output, Qualität, Detection und technische Skalierbarkeit offen bleiben.</div>
+
+  <div class="grid3" style="margin-top:24px">
+    <div class="card">
+      <h3>Lokale Automation ≠ Output</h3>
+      <div class="metric num" style="margin-top:14px">41% → 72%</div>
+      <div class="label">Enrichment Automation Rate, also automatisches Auffüllen von Attributen durch Crawling oder ähnliche Mechanismen.</div>
+      <div class="metric num" style="margin-top:18px">−9%</div>
+      <div class="label">wöchentlicher Netto-Output im selben Zeitraum niedriger. Keine Kausalitätsbehauptung.</div>
+    </div>
+    <div class="card">
+      <h3>Billiger ist nicht automatisch sicher</h3>
+      <div class="metric num" style="margin-top:14px">CHF 9.40</div>
+      <div class="label">manuelle Anlage oder Korrektur pro Artikel</div>
+      <div class="metric num" style="margin-top:14px">CHF 0.35 + 0.12</div>
+      <div class="label">vollautomatische Anlage plus zusätzliches LLM-Enrichment pro Artikel</div>
+    </div>
+    <div class="card">
+      <h3>Supplier-Volumen ist kein Qualitätsbeweis</h3>
+      <div class="metric num" style="margin-top:14px">19% → 55%</div>
+      <div class="label">19% der Lieferanten mit Standardformat liefern 55% der Kandidaten.</div>
+      <div class="warning" style="margin-top:14px">Für Qualität fehlt der Join zu First-Pass Yield, Fehlerursache, Quality Gate und Correction Outcome.</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:22px">Bedeutung für die Diagnose: BRACK muss End-to-End-Ergebnis und Fehlerfolgen messen, nicht nur Automationsrate, Stückkosten oder Supplier-Volumen.</div>
+  <div class="legend"><strong>Begriffe:</strong> EAR = Enrichment Automation Rate. LLM = Large Language Model. Quality Gate = Qualitätsprüfung. First-Pass Yield = Anteil ohne Nacharbeit.</div>
+  <div class="footer"><span>Backup zu Main 2, CF-19 bis CF-43</span><span>Backup 2 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1 backup" data-section="D3" data-label="Backup 3 / 22">
+  <div class="sectionmark">Backup Diagnose</div>
+  <div class="kicker">Backup D3 zu Main 3</div>
+  <h2>13'050 pro Woche wären rechnerisch genug, wenn «netto live» echter Netto-Zuwachs wäre</h2>
+  <div class="takeaway">Die Rechnung erklärt, warum der Engpass nicht einfach bei mehr Creation-Throughput liegen kann. Die offene Frage ist die Definition und Dauerhaftigkeit des Outputs.</div>
+
+  <div class="grid2" style="margin-top:26px">
+    <div class="card dark">
+      <h3>Gemeldeter Wochenflow</h3>
+      <div class="big num" style="margin-top:22px">13'050</div>
+      <div class="label">gemeldete «netto live»-Ereignisse pro Woche</div>
+      <div class="rule" style="background:#55504a"></div>
+      <div class="metric num">678'600 pro Jahr</div>
+      <div class="label">13'050 × 52 Wochen</div>
+      <div class="metric num" style="margin-top:18px">~978'600</div>
+      <div class="label">rechnerischer Bestand nach 12 Monaten ab ~300'000, falls jeder Vorgang dauerhaft netto aktiv bleibt</div>
+    </div>
+    <div class="card">
+      <h3>Konditionaler Zielpfad</h3>
+      <div class="big num" style="margin-top:22px">10'256</div>
+      <div class="label">dauerhafte Netto-Zugänge pro Woche für +800'000 in 78 Wochen (18 Monate ab Q3-Start, AS-006). Ab heute: ~72 Wochen, ~11'100 pro Woche.</div>
+      <div class="rule"></div>
+      <div class="metric num">61.3 Wochen</div>
+      <div class="label">würde 13'050 pro Woche für +800'000 brauchen, falls vergleichbar</div>
+      <div class="metric num" style="margin-top:16px">~15 bis 21%</div>
+      <div class="label">Verlustbudget (CS-005): 13'050 × 72 bis 78 Wochen = ~0,94 bis 1,02 Mio. Brutto-Live. Puffer zum Ziel +800'000: nur ~140'000 bis 218'000 Ereignisse für alle Verluste zusammen.</div>
+      <div class="warning" style="margin-top:16px">Die Rechnung ist conditional. Der Case definiert «netto live» nicht als durable, quality-adjusted active growth.</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:22px">Bedeutung für die Diagnose: Der nominelle Flow ist nicht der Beweis für Zielerreichung, aber er widerlegt die einfache Erklärung «zu wenig Durchsatz».</div>
+  <div class="legend"><strong>Referenz:</strong> CS = Conditional Scenario, also Rechnung unter expliziten Bedingungen. Diese Folie ist keine BRACK-Prognose.</div>
+  <div class="footer"><span>Backup zu Main 3, CF-18, CS-001 und CS-005</span><span>Backup 3 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1 backup" data-section="D4" data-label="Backup 4 / 22">
+  <div class="sectionmark">Backup Diagnose</div>
+  <div class="kicker">Backup D4 zu Main 4</div>
+  <h2>Queue-Stabilisierung braucht bessere First-Pass-Qualität, nicht nur mehr Abarbeitung</h2>
+  <div class="takeaway">Bei heutiger Kapazität müsste der First-Pass Yield um 10 Prozentpunkte steigen. Sonst bleibt die Queue lokal sichtbar oder der Engpass wandert weiter zu Quality Gate, PIM oder ERP.</div>
+
+  <div class="grid3" style="margin-top:24px">
+    <div class="card"><div class="metric num">61.0%</div><div class="label">heutiger First-Pass Yield: Anteil der 14'500 freigegebenen Kandidaten, die ohne Nacharbeit automatisch live gehen.</div></div>
+    <div class="card" style="border:2px solid var(--ink)"><div class="metric num">71.0%</div><div class="label">benötigter First-Pass Yield, damit bei 4'200 manueller Kapazität kein neuer Rückstand entsteht.</div></div>
+    <div class="card"><div class="metric num">~26%</div><div class="label">notwendige Reduktion der manuellen Zugänge, falls die Abarbeitungskapazität gleich bleibt.</div></div>
+  </div>
+
+  <div class="chain" style="margin-top:26px">
+    <div class="step"><strong>Source</strong><span>fehlend, widersprüchlich, heterogen</span></div>
+    <div class="step"><strong>Identity</strong><span>1:n wächst mit neuen Marken</span></div>
+    <div class="step"><strong>Compliance</strong><span>fail-closed, kein GenAI-Ersatz</span></div>
+    <div class="step"><strong>Queue</strong><span>+1'450/Woche</span></div>
+    <div class="step"><strong>Quality Gate</strong><span>8%, steigend, nahe 10%</span></div>
+    <div class="step"><strong>PIM / ERP</strong><span>10x-Headroom offen</span></div>
+  </div>
+
+  <div class="callout" style="margin-top:20px">Bedeutung für die Diagnose: Mehr Personal kann den lokalen Rückstand mildern, aber es löst nicht automatisch Datenwahrheit, Identität, Compliance oder technische Kapazität.</div>
+  <div class="legend"><strong>Begriffe:</strong> FPY = First-Pass Yield. GenAI = generative AI. PIM = Product Information Management. ERP = Enterprise Resource Planning. Quality Gate = Qualitätsprüfung.</div>
+  <div class="footer"><span>Backup zu Main 4, CF-21, CF-22, CF-27, CF-35</span><span>Backup 4 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1 backup" data-section="D5" data-label="Backup 5 / 22">
+  <div class="sectionmark">Backup Diagnose</div>
+  <div class="kicker">Backup D5 zu Main 5</div>
+  <h2>Acht Datenlücken verhindern heute einen belastbaren 10x-Nachweis</h2>
+  <div class="takeaway">Diese Punkte sind keine Nebendetails. Ohne sie kann BRACK weder Zielpfad noch sicheren Hochlauf verlässlich steuern.</div>
+
+  <div class="table dense" style="margin-top:14px">
+    <div class="row head"><div class="cell">Datenstelle</div><div class="cell">Was fehlt oder widerspricht sich?</div><div class="cell">Warum ist das entscheidungsrelevant?</div></div>
+    <div class="row"><div class="cell">«Netto live»</div><div class="cell">Nicht geklärt, ob es technische Live-Ereignisse oder dauerhaften Netto-Bestandszuwachs meint.</div><div class="cell">13'050 darf nicht als sicherer Target-Path-Fortschritt gelten.</div></div>
+    <div class="row"><div class="cell">Q3 und Zeitbezug</div><div class="cell">Genaues Basisdatum, Jahr und Zeitraumbezug sind nicht vollständig sichtbar.</div><div class="cell">Zielpfad und 18-Monats-Horizont müssen zuerst reconciled werden.</div></div>
+    <div class="row"><div class="cell">Quality Gate</div><div class="cell">Position im Funnel und Nenner der 8% fehlen. Compliance taucht doppelt auf: als Hauptgrund der Gate-Rückweisung und als 21% der manuellen Queue.</div><div class="cell">Rejects können 708 oder 1'160 pro Woche bedeuten und dürfen nicht additiv verrechnet werden. Gleiche Fehlerklasse, zwei Fangstellen.</div></div>
+    <div class="row"><div class="cell">Supplier Attribution</div><div class="cell">Kein Join von Supplier, Format, Product Type zu First-Pass Yield, Ursachen und Quality-Gate-Rejects.</div><div class="cell">Supplier Data Hub darf nicht allein aus 19% / 55% begründet werden.</div></div>
+    <div class="row"><div class="cell">Systemkapazität</div><div class="cell">PIM, ERP, Quality Assurance und Nachtfenster sind nicht quantifiziert.</div><div class="cell">10x-Durchsatz darf technisch nicht unterstellt werden.</div></div>
+    <div class="row"><div class="cell">Manuelle Queue</div><div class="cell">Anfangsbestand, Abbruchregeln und manuelle Live-Ausbeute fehlen. +1'450 pro Woche ist nur die Änderungsrate.</div><div class="cell">Ohne Bestand und Ausbeute ist offen, ob BRACK ein Bestands- oder Flussproblem steuert und wie viel Live-Output 4'200 Abarbeitungen real erzeugen.</div></div>
+    <div class="row"><div class="cell">Kostenbasen</div><div class="cell">CHF 9.40 / 0.35 / 0.12 ohne definierten Umfang (Voll- vs. Grenzkosten). Implizit: 9.40 × 4'200 × 52 ≈ CHF 2.05 Mio. p.a., also ~CHF 171'000 pro Nearshore-FTE.</div><div class="cell">Der Budget-Entscheid FTE vs. Tool vs. LLM-Ops hängt an diesen Basen. Auffällig hohe implizite FTE-Kosten und «Systemzeit» vs. CHF 0.35 vorher klären.</div></div>
+    <div class="row"><div class="cell">LLM Safety</div><div class="cell">Coverage, Safety-Subset und Anzahl generierter Safety-Attribute pro Artikel fehlen.</div><div class="cell">8'800 ist nur ein konditionales Attribut-Szenario, keine Artikelzahl.</div></div>
+  </div>
+  <div class="legend"><strong>Begriffe:</strong> PIM = Product Information Management. ERP = Enterprise Resource Planning. LLM = Large Language Model. Quality Assurance = Qualitätssicherung.</div>
+  <div class="footer"><span>Backup zu Main 5, F-001 bis F-018 kondensiert</span><span>Backup 5 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m1 backup" data-section="D6" data-label="Backup 6 / 22">
+  <div class="sectionmark">Backup Diagnose</div>
+  <div class="kicker">Backup D6 zu Main 5</div>
+  <h2>Die Diagnose ist bewusst bedingt, damit BRACK nicht mit falscher Sicherheit skaliert</h2>
+  <div class="takeaway">Jede offene Prämisse hat eine konkrete Konsequenz. Wenn sie in der Kontrollphase falsch ist, wird die Entscheidung angepasst, statt trotzdem zu skalieren.</div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="card" style="padding:16px">
+      <h3>Offene Annahmen aus dem Assumption Log</h3>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>AS-001:</strong> Der systemische Engpass ist End-to-End-Conversion. Wenn falsch, ändert sich die Interventionsreihenfolge.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>AS-002:</strong> PIM, ERP und Quality Assurance können nächste Constraints werden. Wenn falsch, kann schneller skaliert werden.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>AS-003:</strong> Die gewählte IT-Option deckt die Control Layer ab. Wenn falsch, muss die IT-Entscheidung neu geöffnet werden.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>AS-004:</strong> Ein realer Ownership- und Capacity-Gap existiert. Wenn falsch, wird keine zusätzliche FTE eingestellt.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>AS-005:</strong> Manuelle Abarbeitung wird als ~100% live-wirksam unterstellt. Wenn falsch, liegt der reale Wochenflow unter 13'050.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>AS-006:</strong> Zeitanker = 18 Monate ab Q3-Start, also 78 Wochen. Ab heute gerechnet steigt der Bedarf auf ~11'100 pro Woche.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>AS-007:</strong> 8-Wochen-Durchschnitt ohne Saisonalität auf 52 Wochen hochgerechnet. Wenn falsch, sind Jahreswerte verzerrt.</p>
+    </div>
+    <div class="card soft" style="padding:16px">
+      <h3>Konditionale Rechenszenarien</h3>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>CS-001:</strong> ~10'256 dauerhafte Netto-Zugänge pro Woche nur bei vergleichbarer Stock-Population.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>CS-002:</strong> queue-stabiler Candidate Flow nur bei heutigen Funnel-Raten und Kapazitäten.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>CS-003:</strong> Tool-Budget-Bound nur bei wirklich vergleichbarer Kostendifferenz.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>CS-004:</strong> 8'800 bedeutet fehlerhafte Safety-Attribute, nicht fehlerhafte Artikel.</p>
+      <p class="body" style="margin-top:8px;font-size:15.5px"><strong>CS-005:</strong> Verlustbudget ~15 bis 21% des Brutto-Flows für Rejects, Delistings und Minderausbeute, je nach Zeitanker (72 bis 78 Wochen).</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:16px">Bedeutung für die Diagnose: Die Lösung startet mit Kontrollwahrheit, nicht mit einer Scheinsicherheit über Zahlen, deren Definition noch offen ist.</div>
+  <div class="legend"><strong>Referenzen:</strong> AS = offene Annahme. CS = konditionales Rechenszenario. FTE = Full-Time Equivalent. PIM = Product Information Management. ERP = Enterprise Resource Planning.</div>
+  <div class="footer"><span>Backup zu Main 5, Assumptions Log</span><span>Backup 6 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2 backup" data-section="S1" data-label="Backup 7 / 22">
+  <div class="sectionmark">Backup Strategie</div>
+  <div class="kicker">Backup S1 zu Main 1</div>
+  <h2>Die Zielrechnung bleibt relevant, aber sie ist nicht die Roadmap</h2>
+  <div class="takeaway">300'000 plus 800'000 erklärt die Ziellücke. Die Strategie erklärt, wie daraus dauerhaft aktive, valide, findbare und kaufbare Artikel werden.</div>
+  <div class="eqgrid">
+    <div class="eqbox"><strong class="num">~300'000</strong><span>aktive Artikel heute, als Startbestand</span></div>
+    <div class="eqbox"><strong class="num">&gt;1'100'000</strong><span>Zielbestand bis Ende 2027</span></div>
+    <div class="eqbox"><strong class="num">~800'000</strong><span>zusätzliche dauerhaft aktive Artikel als Ziellücke</span></div>
+  </div>
+  <div class="eqgrid" style="margin-top:20px">
+    <div class="eqbox"><strong class="num">78 Wochen (AS-006)</strong><span>angenommene 18 Monate, nur als Rechenhorizont</span></div>
+    <div class="eqbox"><strong class="num">10'256 / Woche</strong><span>800'000 geteilt durch 78, dauerhafte Netto-Zugänge</span></div>
+    <div class="eqbox"><strong class="num">neu berechnen</strong><span>jede Woche nach Ist-Wachstum und verbleibender Lücke</span></div>
+  </div>
+  <div class="legend"><strong>Referenz:</strong> CS-001 = konditionales Rechenszenario. Gültig nur, wenn Startbestand, Zielbestand, Laufzeit und Netto-Zugang vergleichbar gemessen werden.</div>
+  <div class="footer"><span>Backup zu Main 1</span><span>Backup 7 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2 backup" data-section="S2" data-label="Backup 8 / 22">
+  <div class="sectionmark">Backup Strategie</div>
+  <div class="kicker">Backup S2 zu Main 1</div>
+  <h2>Source-first heisst: jede Fehlerklasse so früh wie möglich stoppen</h2>
+  <div class="takeaway">Die Massnahme hängt von der Fehlerquelle ab. Das Prinzip bleibt gleich: je später ein Fehler auffällt, desto teurer und riskanter wird er.</div>
+  <div class="table" style="margin-top:22px">
+    <div class="row head"><div class="celltab">Fehlerquelle</div><div class="celltab">Frühe Massnahme</div><div class="celltab">Warum früh?</div></div>
+    <div class="row"><div class="celltab">Lieferantendaten fehlen oder widersprechen sich</div><div class="celltab">Pflichtdaten, Formatvalidierung, API, Schulung, Korrekturpflicht.</div><div class="celltab">verhindert wiederkehrende manuelle Reparatur.</div></div>
+    <div class="row"><div class="celltab">1:n-Mehrdeutigkeit</div><div class="celltab">Identitätsregeln, eindeutige Produkt- und Angebotslogik, kontrollierte Ausnahmeentscheidung.</div><div class="celltab">verhindert falsche Dubletten und falsche Zuordnung.</div></div>
+    <div class="row"><div class="celltab">Compliance-Pflicht</div><div class="celltab">frühe Pflichtprüfung, Evidence-Anforderung, fail-closed-Logik.</div><div class="celltab">verhindert Publikation riskanter Artikel.</div></div>
+    <div class="row"><div class="celltab">interne Mapping- oder Systemfehler</div><div class="celltab">Root Cause in Regel, Mapping, Workflow oder System zurückführen.</div><div class="celltab">verhindert, dass Nearshore denselben Fehler immer wieder repariert.</div></div>
+  </div>
+  <div class="legend"><strong>Begriffe:</strong> API = technische Schnittstelle. fail-closed = bei kritischer Unsicherheit nicht veröffentlichen. Root Cause = eigentliche Ursache, nicht Symptom.</div>
+  <div class="footer"><span>Backup zu Main 1</span><span>Backup 8 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2 backup" data-section="S3" data-label="Backup 9 / 22">
+  <div class="sectionmark">Backup Strategie</div>
+  <div class="kicker">Backup S3 zu Main 2</div>
+  <h2>Die Stakeholder Map ist kein Konflikt-Theater, sondern die Steuerlogik der Roadmap</h2>
+  <div class="takeaway">Jede Roadmap-Massnahme muss zeigen, welchen Stakeholder sie bedient, welche Spannung sie entschärft und welche Entscheidung dadurch möglich wird.</div>
+
+  <div class="table" style="margin-top:20px">
+    <div class="row head"><div class="cell">Stakeholder</div><div class="cell">Was er aus dem Case will oder schützt</div><div class="cell">Was die Strategie daraus macht</div></div>
+    <div class="row"><div class="cell">CCO</div><div class="cell">Mehr als 1,1 Mio. Artikel bis Ende 2027.</div><div class="cell">Zielpfad auf durable aktive Artikel statt Live-Ereignisse steuern.</div></div>
+    <div class="row"><div class="cell">Category Management</div><div class="cell">Kaufbare Artikel, keine Datenmüll-Skalierung. Retouren bei neuen Dropship-Artikeln relativ höher.</div><div class="cell">Category in Qualitäts- und Sortimentsgates einbinden, nicht erst nach Publikation reagieren.</div></div>
+    <div class="row"><div class="cell">IT Product Management</div><div class="cell">Nur ein grosses IT-Vorhaben.</div><div class="cell">CEv2 wählen, aber Scope auf Control Layer bestätigen.</div></div>
+    <div class="row"><div class="cell">Governance</div><div class="cell">Drosselung, wenn die Rückweisungsquote der automatischen Anlage über 10% steigt.</div><div class="cell">Stop-Rechte und Quality Gate in den Hochlauf einbauen.</div></div>
+    <div class="row"><div class="cell">CFO</div><div class="cell">Eine Budgetoption.</div><div class="cell">FTE nur bei bestätigter Ownership-Lücke, Tool und LLM-Ops nicht gleichzeitig starten.</div></div>
+    <div class="row"><div class="cell">Supplier und Nearshore</div><div class="cell">Supplier liefern Ursachen, Nearshore repariert heute Symptome.</div><div class="cell">Fehler an der Quelle verhindern, Nearshore in Exceptions, QA und Learning umbauen.</div></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Quality Gate = Qualitätsprüfung. CEv2 = Creation Engine v2. QA = Quality Assurance. FTE = Full-Time Equivalent.</div>
+  <div class="footer"><span>Backup zu Main 2</span><span>Backup 9 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2 backup" data-section="S4" data-label="Backup 10 / 22">
+  <div class="sectionmark">Backup Strategie</div>
+  <div class="kicker">Backup S4 zu Main 3</div>
+  <h2>Die Roadmap hat konkrete Deliverables pro Workstream</h2>
+  <div class="takeaway">Die Kurzform auf Main 3 ist nur die Managementansicht. Die operative Roadmap wird als Workstream-Backlog geführt.</div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><h3>In den ersten fünf Monaten</h3><p class="body" style="margin-top:10px">Supplier segmentieren. Fehlerursachen und Datenformate messen. Definition von aktivem Bestand und Wochenfluss festlegen. CEv2-Scope prüfen. Systemkapazitäten messen. Quality-Gate-Nenner klären. Nearshore-Q4 absichern. Owner und Entscheidungsrechte fixieren.</p></div>
+    <div class="card"><h3>Ab Monat fünf</h3><p class="body" style="margin-top:10px">Ausgewählte Supplier- und Warengruppen End-to-End beweisen. Wiederkehrende Fehler in Supplier-Korrektur, Mapping, Regeln oder Workflow zurückführen. Nur stabile Gruppen erweitern. Kapazität erst ändern, wenn Exception-Volumen und Qualität es belegen.</p></div>
+  </div>
+  <div class="callout" style="margin-top:26px">Bedeutung: Die Roadmap ist nicht „erst klären, dann bauen“. Klärung, technischer Aufbau, Supplier-Verbesserung und Organisationsumbau laufen parallel.</div>
+  <div class="legend"><strong>Begriffe:</strong> End-to-End = durchgängig von Supplier-Daten bis Kundenwirkung. Workstream-Backlog = priorisierte Arbeitsliste pro Verantwortungsbereich.</div>
+  <div class="footer"><span>Backup zu Main 3</span><span>Backup 10 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2 backup" data-section="S5" data-label="Backup 11 / 22">
+  <div class="sectionmark">Backup Strategie</div>
+  <div class="kicker">Backup S5 zu Main 4 und 5</div>
+  <h2>IT- und Budgetwahl bleiben bewusst bedingt</h2>
+  <div class="takeaway">Die Entscheidungen sind klar, aber nicht blind. Jede Wahl hat ein Freigabekriterium, das vor der Umsetzung geprüft wird.</div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card win"><h3>Creation Engine v2</h3><p class="body" style="margin-top:10px">Gewählt, weil der belegte Verlust nach der Freigabe entsteht. Niedrige Sicherheit nur deshalb, weil der Case den CEv2-Funktionsumfang nicht beschreibt.</p><div class="warning" style="margin-top:16px">Freigabekriterium: CEv2 muss Zustände, Stopps, Quarantäne, Telemetrie, PIM, ERP und Release-Kontrolle abdecken.</div></div>
+    <div class="card win"><h3>1 FTE Product Data Quality und Supplier Governance</h3><p class="body" style="margin-top:10px">Gewählt, weil die beste Prävention eine Rolle braucht, die Fehlerursache, Supplier-Korrektur, Product-Type-Regel, Mapping und Nachmessung verbindet.</p><div class="warning" style="margin-top:16px">Freigabekriterium: Nur einstellen, wenn diese Ownership heute nicht mit Mandat und Kapazität existiert. Kostenbasis: Die CHF-Sätze aus dem Case sind ohne definierten Umfang (Modul 1, Kostenbasen-Lücke), die Wahl stützt sich auf die Ownership-Lücke, nicht auf einen Stückkostenvergleich.</div></div>
+  </div>
+  <div class="legend"><strong>Begriffe:</strong> CEv2 = Creation Engine v2. FTE = Full-Time Equivalent. Ownership = klare Verantwortung mit Mandat und Kapazität.</div>
+  <div class="footer"><span>Backup zu Main 4 und 5, AS-003, AS-004</span><span>Backup 11 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m2 backup" data-section="S6" data-label="Backup 12 / 22">
+  <div class="sectionmark">Backup Strategie</div>
+  <div class="kicker">Backup S6 zu Main 6</div>
+  <h2>Der Verlierer ist präzise: Routinevolumen und Provider-Ökonomie, nicht automatisch Menschen</h2>
+  <div class="takeaway">Die Führung des Konflikts beginnt mit korrekter Sprache. BRACK baut nicht zuerst Menschen ab, sondern Routinearbeit, die vermeidbar werden soll.</div>
+  <div class="table" style="margin-top:22px">
+    <div class="row head"><div class="celltab">Punkt</div><div class="celltab">Konkrete Aussage</div><div class="celltab">Führungslogik</div></div>
+    <div class="row"><div class="celltab">Heute</div><div class="celltab">12 FTE schaffen 4'200 Fälle pro Woche, während 5'650 hereinkommen.</div><div class="celltab">Abbau jetzt würde Rückstand oder Risiko erhöhen.</div></div>
+    <div class="row"><div class="celltab">Übergang</div><div class="celltab">Verlängerung kann nötig sein, aber +18% darf kein Dauerzustand für denselben Prozess werden.</div><div class="celltab">Kontinuität sichern, Routinevolumen senken.</div></div>
+    <div class="row"><div class="celltab">Verlierer</div><div class="celltab">Das alte Volumenmodell und gegebenenfalls Provider-Management verlieren abrechenbare Routinearbeit.</div><div class="celltab">Offen führen und neue Work Families definieren.</div></div>
+    <div class="row"><div class="celltab">Zielmodell</div><div class="celltab">Exceptions, QA, Supplier Enablement, Data Stewardship und Learning Loop.</div><div class="celltab">Erfolg = weniger Wiederholfehler, nicht mehr Reparaturen.</div></div>
+  </div>
+  <div class="legend"><strong>Begriffe:</strong> Provider-Ökonomie = Geschäftslogik eines externen Dienstleisters. Work Families = Aufgabengruppen im Zielmodell. QA = Quality Assurance.</div>
+  <div class="footer"><span>Backup zu Main 6</span><span>Backup 12 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3 backup" data-section="A1" data-label="Backup 13 / 22">
+  <div class="sectionmark">Backup Automation</div>
+  <div class="kicker">Backup A1 zu Main 2</div>
+  <h2>1:n-Mehrdeutigkeit braucht definierte Zustände statt ad-hoc Entscheidungen</h2>
+  <div class="takeaway">Die Zuordnung bleibt kontrollierbar, wenn jeder Fall einen Ambiguity State, eine Route und eine verantwortliche Authority bekommt.</div>
+
+  <div class="table" style="margin-top:22px">
+    <div class="row head"><div class="cell">State</div><div class="cell">Bedeutung</div><div class="cell">Route und Authority</div></div>
+    <div class="row"><div class="cell">IA-0</div><div class="cell">eindeutiger, validierter Match: ein Quellobjekt verweist belastbar auf ein BRACK-Produkt.</div><div class="cell">Green, deterministisch.</div></div>
+    <div class="row"><div class="cell">IA-1</div><div class="cell">auflösbarer Konflikt mit starker Evidenz, etwa klare Herstellerdaten plus Product-Type-Regel.</div><div class="cell">Green oder Amber, Policy plus kalibriertes Modell.</div></div>
+    <div class="row"><div class="cell">IA-2</div><div class="cell">mehrere plausible reale Produkte bleiben möglich.</div><div class="cell">Amber, Identity Steward entscheidet.</div></div>
+    <div class="row"><div class="cell">IA-3</div><div class="cell">hoher Konflikt oder fehlende Pflicht-Evidenz.</div><div class="cell">Red, Quarantäne oder Specialist Authority.</div></div>
+  </div>
+  <div class="callout" style="margin-top:24px">Wichtig: Eine Datenbank-ID ist noch keine real-world product identity. Varianten, Bundles, Packs und Hersteller-Namensräume müssen fachlich aufgelöst werden.</div>
+  <div class="legend"><strong>Begriffe:</strong> IA = Identity Ambiguity. Authority = verantwortliche Entscheidungsrolle. Quarantäne = kein automatischer Release.</div>
+  <div class="footer"><span>Backup zu Main 2</span><span>Backup 13 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3 backup" data-section="A2" data-label="Backup 14 / 22">
+  <div class="sectionmark">Backup Automation</div>
+  <div class="kicker">Backup A2 zu Main 3</div>
+  <h2>Der 10x-Stresstest zeigt, warum manuelle Arbeit nicht mitskalieren darf</h2>
+  <div class="takeaway">Bei gleicher Prozessqualität explodieren manuelle Zugänge schneller, als Kapazität sinnvoll aufgebaut werden kann.</div>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>Heutiger Zustand</h3>
+      <div class="metric num" style="margin-top:18px">14'500</div><div class="label">freigegebene Produktkandidaten pro Woche</div>
+      <div class="metric num" style="margin-top:18px">5'650</div><div class="label">manuelle Fälle pro Woche, 39.0% der Freigaben</div>
+      <div class="metric num" style="margin-top:18px">+1'450</div><div class="label">Rückstandsaufbau pro Woche bei 4'200 Kapazität</div>
+    </div>
+    <div class="card red">
+      <h3>10x-Freigaben bei gleicher Qualität</h3>
+      <div class="metric num" style="margin-top:18px">145'000</div><div class="label">freigegebene Produktkandidaten pro Woche</div>
+      <div class="metric num" style="margin-top:18px">~56'500</div><div class="label">manuelle Fälle pro Woche bei gleicher manueller Fallquote</div>
+      <div class="metric num" style="margin-top:18px">~97.1%</div><div class="label">nötiger First-Pass Yield, wenn manuelle Kapazität bei 4'200 bleibt</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:26px">Bedeutung: Die Architektur muss manuelle Ankunftsrate senken. Kapazität allein repariert Symptome und verschiebt den Engpass.</div>
+  <div class="legend"><strong>Begriffe:</strong> First-Pass Yield = Anteil, der ohne Nacharbeit automatisch live geht. 10x-Stresstest = Rechenprobe, keine Prognose.</div>
+  <div class="footer"><span>Backup zu Main 3</span><span>Backup 14 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3 backup" data-section="A3" data-label="Backup 15 / 22">
+  <div class="sectionmark">Backup Automation</div>
+  <div class="kicker">Backup A3 zu Main 4</div>
+  <h2>LLM darf unterstützen, aber nicht Safety- oder Compliance-Autorität ersetzen</h2>
+  <div class="takeaway">Ein LLM kann Evidenz extrahieren und semantische Unsicherheit reduzieren. Es darf aber keine fehlende autoritative Evidenz erfinden.</div>
+
+  <div class="grid2" style="margin-top:26px">
+    <div class="card green">
+      <h3>LLM darf</h3>
+      <p class="body" style="margin-top:10px">Produkttext interpretieren, Attribute extrahieren, Kandidaten ranken, Hinweise auf Widersprüche erzeugen und Unsicherheit signalisieren.</p>
+      <div class="rule"></div>
+      <p class="small">Nur innerhalb einer kalibrierten Produktgruppe, Quelle, Modellversion und Risikoklasse.</p>
+    </div>
+    <div class="card red">
+      <h3>LLM darf nicht</h3>
+      <p class="body" style="margin-top:10px">Safety-Evidence erfinden, Compliance Authority ersetzen, Self-Confidence als echte Wahrscheinlichkeit ausgeben oder Red-Controls umgehen.</p>
+      <div class="rule"></div>
+      <p class="small">Safety- und Compliance-Fälle brauchen autoritative Evidenz oder menschliche Freigabe.</p>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card soft"><h3>Eligibility</h3><p class="small" style="margin-top:8px">kein Hard Blocker, definierte Decision Unit, repräsentatives Testset.</p></div>
+    <div class="card soft"><h3>Calibration</h3><p class="small" style="margin-top:8px">Thresholds je Product Type, Supplier, Quelle und Modellversion.</p></div>
+    <div class="card soft"><h3>Abstention</h3><p class="small" style="margin-top:8px">System muss «nicht sicher genug» sagen können.</p></div>
+  </div>
+  <div class="legend"><strong>Begriffe:</strong> Eligibility = Zulassungsvoraussetzung für Automation. Calibration = Abgleich von Modellscore und realer Fehlerrate. Hard Blocker = Regel, die Publikation zwingend verhindert.</div>
+  <div class="footer"><span>Backup zu Main 4</span><span>Backup 15 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3 backup" data-section="A4" data-label="Backup 16 / 22">
+  <div class="sectionmark">Backup Automation</div>
+  <div class="kicker">Backup A4 zu Main 5</div>
+  <h2>QA ist ein dreistufiges System vor, bei und nach der Publikation</h2>
+  <div class="takeaway">Gute Qualität entsteht nicht durch eine grosse Endkontrolle, sondern durch frühere Sperren, klare Routen und nachgelagertes Monitoring.</div>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card">
+      <h3>Vor der Artikelanlage</h3>
+      <p class="body" style="margin-top:10px">Identität, Pflichtattribute, Datenformat, Product Type und harte Widersprüche deterministisch prüfen.</p>
+      <div class="warning" style="margin-top:14px">Bekannt falsche Daten dürfen gar nicht erst LLM- oder Menschenarbeit erzeugen.</div>
+    </div>
+    <div class="card">
+      <h3>Vor der Publikation</h3>
+      <p class="body" style="margin-top:10px">Green, Amber und Red entscheiden, ob automatisch publiziert, gezielt menschlich geprüft oder fail closed wird.</p>
+      <div class="warning" style="margin-top:14px">Die 10%-Drosselregel bezieht sich auf Rückweisungen im Quality Gate.</div>
+    </div>
+    <div class="card">
+      <h3>Nach der Publikation</h3>
+      <p class="body" style="margin-top:10px">Drift, Reklamationen, Retouren, Supplier-/Batch-Muster und ungewöhnliche Änderungen überwachen.</p>
+      <div class="warning" style="margin-top:14px">Kunden dürfen nicht wieder das erste Monitoring-System sein.</div>
+    </div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> QA = Quality Assurance. Drift = Verschiebung von Daten- oder Fehlermustern über Zeit. Quality Gate = definierte Qualitätsprüfung im Prozess.</div>
+  <div class="footer"><span>Backup zu Main 5</span><span>Backup 16 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3 backup" data-section="A5" data-label="Backup 17 / 22">
+  <div class="sectionmark">Backup Automation</div>
+  <div class="kicker">Backup A5 zu Main 6</div>
+  <h2>Incident-Entscheidung braucht klare Rollen statt Ad-hoc-Krisenmodus</h2>
+  <div class="takeaway">Ein Incident wird beherrschbar, wenn Stop, Suppression, Korrektur, Wiederfreigabe und Lernen jeweils eine verantwortliche Rolle haben.</div>
+
+  <div class="table" style="margin-top:22px">
+    <div class="row head"><div class="cell">Entscheid</div><div class="cell">Was passiert?</div><div class="cell">Authority</div></div>
+    <div class="row"><div class="cell">Stop cohort</div><div class="cell">betroffenen Supplier, Feed, Batch, Product Type oder Modellpfad anhalten.</div><div class="cell">Incident Commander</div></div>
+    <div class="row"><div class="cell">Suppress / rollback</div><div class="cell">Artikel, Offer oder Feld unterdrücken oder auf last-known-good zurücksetzen.</div><div class="cell">Incident Commander plus Domain Authority</div></div>
+    <div class="row"><div class="cell">Correct at source</div><div class="cell">Supplier oder interner Data Owner korrigiert Ursache und Evidenz.</div><div class="cell">Supplier Governance oder Data Authority</div></div>
+    <div class="row"><div class="cell">Reinstate</div><div class="cell">kontrollierte Wiederfreigabe nach Revalidierung und Systemabgleich.</div><div class="cell">Domain Authority</div></div>
+    <div class="row"><div class="cell">Learn</div><div class="cell">Regel, Modell oder Supplier-Policy erst nach Regressionstest ändern.</div><div class="cell">Policy Owner</div></div>
+  </div>
+  <div class="legend"><strong>Begriffe:</strong> Incident Commander = benannte Person mit Stop-Recht. Domain Authority = fachlich verantwortliche Entscheidungsinstanz. Regressionstest = Prüfung, dass eine Korrektur keine alten Fehler zurückbringt.</div>
+  <div class="footer"><span>Backup zu Main 6</span><span>Backup 17 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m3 backup" data-section="A6" data-label="Backup 18 / 22">
+  <div class="sectionmark">Backup Automation</div>
+  <div class="kicker">Backup A6 zu Main 7</div>
+  <h2>Event Ledger und Reconciliation machen Fehler technisch rückverfolgbar</h2>
+  <div class="takeaway">Ein Activity Log reicht nicht. BRACK braucht ein Evidence Ledger, das jede kritische Entscheidung mit Quelle, Version, Regel und Outcome verbindet.</div>
+
+  <div class="archflow" style="grid-template-columns:repeat(6,1fr)">
+    <div class="archnode"><strong>Event</strong><span>was ist passiert?</span></div>
+    <div class="archnode"><strong>Actor</strong><span>System, Mensch, Supplier oder Modell</span></div>
+    <div class="archnode"><strong>Source</strong><span>Feed, Dokument, Batch, Version</span></div>
+    <div class="archnode"><strong>Decision</strong><span>Regel, Modell, Confidence, Authority</span></div>
+    <div class="archnode"><strong>State</strong><span>Candidate, Quarantäne, publiziert, zurückgerollt</span></div>
+    <div class="archnode"><strong>Outcome</strong><span>Quality Gate, Reklamation, Return, Correction</span></div>
+  </div>
+
+  <div class="grid2" style="margin-top:34px">
+    <div class="card"><h3>Reconciliation</h3><p class="body" style="margin-top:10px">Creation-System, PIM, ERP und Shop müssen denselben Publikationszustand kennen. Sonst ist nicht klar, was wirklich live ist.</p></div>
+    <div class="card"><h3>Wiederverwendbares Lernen</h3><p class="body" style="margin-top:10px">Erst wenn Ursache, Korrektur und Ergebnis sauber verbunden sind, kann eine Ausnahme in eine stabile Regel oder Modellverbesserung überführt werden.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Event Ledger = unveränderbares Ereignis- und Evidenzregister. Reconciliation = Abgleich zwischen Systemzuständen. Confidence = kalibrierte Zuverlässigkeit einer automatischen Entscheidung.</div>
+  <div class="footer"><span>Backup zu Main 7</span><span>Backup 18 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m4 backup" data-section="K1" data-label="Backup 19 / 22">
+  <div class="sectionmark">Backup Analytics</div>
+  <div class="kicker">Backup K1 zu Main 2 und 3</div>
+  <h2>Die fünf KPIs decken Discovery, Product Data und Product Creation ab</h2>
+  <div class="takeaway">Jede Kennzahl muss sagen, welchen Bereich sie steuert und welche operative Diagnose darunterliegt.</div>
+
+  <div class="backup-table">
+    <div class="brow head"><div class="bcell">KPI</div><div class="bcell">Bereichsbezug</div><div class="bcell">Operative Diagnose darunter</div></div>
+    <div class="brow"><div class="bcell">1. Qualified Active Growth</div><div class="bcell">Gesamtbereich, weil nur End-to-End-Wachstum zählt.</div><div class="bcell">Candidate Supply, Deaktivierungen, Reaktivierungen, Quality Holds, Lifecycle.</div></div>
+    <div class="brow"><div class="bcell">2. End-to-End Yield</div><div class="bcell">Discovery → Product Data → Creation.</div><div class="bcell">FPY, EAR, Attribute Completeness, Identity Success, Compliance Rejects, PIM-/ERP-Fehler.</div></div>
+    <div class="brow"><div class="bcell">3. Binding Constraint Pressure</div><div class="bcell">alle Prozessschritte, weil der Engpass wandern kann.</div><div class="bcell">Arrivals, Backlog, Aging, Handling Time, Kapazität, Headroom.</div></div>
+    <div class="brow"><div class="bcell">4. Critical Defect Escape Rate</div><div class="bcell">Product Data + Creation, weil Fehler nach Publikation beim Kunden landen.</div><div class="bcell">Quality Gate, Detection Coverage, Supplier, Batch, Model/Rule Version.</div></div>
+    <div class="brow"><div class="bcell">5. Causal Product Data Contribution</div><div class="bcell">Product Data → Commercial, weil Datenqualität wirtschaftlich belegt werden muss.</div><div class="bcell">Findability, Conversion, Returns, Service, Intervention Cost, Vergleichsgruppe ohne Datenverbesserung.</div></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> FPY = First-Pass Yield. EAR = Enrichment Automation Rate. Headroom = freie Kapazität bis zum Engpass. Lifecycle = Artikelaktivierung, Deaktivierung und Reaktivierung.</div>
+  <div class="footer"><span>Backup zu Main 2 und 3</span><span>Backup 19 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m4 backup" data-section="K2" data-label="Backup 20 / 22">
+  <div class="sectionmark">Backup Analytics</div>
+  <div class="kicker">Backup K2 zu Main 3</div>
+  <h2>Die Entscheidungsregeln brauchen nicht überall erfundene Schwellenwerte</h2>
+  <div class="takeaway">Wo der Case keine numerische Schwelle liefert, wird gegen Zielpfad, Baseline, Kapazität oder vorab definierte Business Boundary entschieden.</div>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>Numerisch aus dem Case</h3>
+      <p class="body" style="margin-top:12px"><strong>Quality-Gate-Rejects &gt;10%</strong> drosseln die automatische Artikelanlage.</p>
+      <div class="rule"></div>
+      <p class="small">Diese Schwelle ist eine operative Guardrail, nicht der Zielwert für alle Qualitätsfragen.</p>
+    </div>
+    <div class="card">
+      <h3>Aus BRACK-Baselines zu setzen</h3>
+      <p class="body" style="margin-top:12px">End-to-End-Yield-Ziel, akzeptable Queue-Aging-Grenze, Product-Data-Contribution-Grenze, Detection-Coverage-Grenze und Testdauer.</p>
+      <div class="rule"></div>
+      <p class="small">Diese Werte müssen mit Business Ownern, Governance, CFO und IT festgelegt werden.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:30px">Gute Steuerung heisst nicht, jede Zahl zu erfinden. Gute Steuerung heisst, jede Entscheidung an eine definierte Vergleichsgrösse zu binden.</div>
+  <div class="legend"><strong>Begriffe:</strong> Baseline = gemessener Ausgangswert. Business Boundary = vorher definierte wirtschaftliche Grenze. CFO = Chief Financial Officer.</div>
+  <div class="footer"><span>Backup zu Main 3</span><span>Backup 20 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m4 backup" data-section="K3" data-label="Backup 21 / 22">
+  <div class="sectionmark">Backup Analytics</div>
+  <div class="kicker">Backup K3 zu Main 4</div>
+  <h2>EAR ist nützlich, wenn sie als Diagnose und nicht als Ziel geführt wird</h2>
+  <div class="takeaway">EAR kann helfen, operative Product-Data-Arbeit zu verstehen. Gefährlich wird sie, wenn sie zur Management-Erfolgsmetrik wird.</div>
+
+  <div class="grid3" style="margin-top:28px">
+    <div class="card green"><h3>Wofür EAR nützlich ist</h3><p class="body" style="margin-top:10px">Trend pro Attributtyp, Supplier, Product Type oder Quelle. Hinweis, wo manuelle Arbeit im Enrichment entsteht.</p></div>
+    <div class="card amber"><h3>Was EAR nicht misst</h3><p class="body" style="margin-top:10px">keine eindeutige Identität, keine Compliance, kein Quality-Gate-Ergebnis, kein PIM-/ERP-Headroom, keine Findbarkeit.</p></div>
+    <div class="card red"><h3>Wie EAR falsche Anreize setzt</h3><p class="body" style="margin-top:10px">Teams können einfache Attribute automatisieren und trotzdem mehr schwierige Fälle, mehr Escapes oder weniger Output erzeugen.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Product Type = Produkttyp mit eigenen Attributen und Regeln. Escape = Fehler, der bis nach Publikation durchkommt. Headroom = freie Kapazität bis zum Engpass.</div>
+  <div class="footer"><span>Backup zu Main 4</span><span>Backup 21 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide m4 backup" data-section="K4" data-label="Backup 22 / 22">
+  <div class="sectionmark">Backup Analytics</div>
+  <div class="kicker">Backup K4 zu Main 5</div>
+  <h2>Der Wertbeweis darf Preis, Bestand, Promotion und Retouren nicht mit Datenqualität verwechseln</h2>
+  <div class="takeaway">Eine Datenintervention wird nur skaliert, wenn sie gegenüber einer Vergleichssituation robust zusätzlichen Net Contribution erzeugt.</div>
+
+  <div class="grid2" style="margin-top:24px">
+    <div class="card">
+      <h3>Kontrollvariablen</h3>
+      <p class="body" style="margin-top:10px">Preis, Verfügbarkeit, Promotion, Saisonalität, Supplier, Product Type, Channel, Neuheit im Sortiment, Retourenbasis und Servicekosten.</p>
+      <div class="rule"></div>
+      <p class="small">Ohne diese Kontrollen kann bessere Performance fälschlich der Datenqualität zugeschrieben werden.</p>
+    </div>
+    <div class="card">
+      <h3>Messfenster</h3>
+      <p class="body" style="margin-top:10px">Vorher/nachher reicht nur, wenn Vergleichsgruppe und externe Effekte kontrolliert sind. Messung muss lange genug für Retouren und Servicefolgen laufen.</p>
+      <div class="rule"></div>
+      <p class="small">Safety- oder Compliance-Pflichten werden nie zurückgehalten, nur um einen Test zu erzeugen.</p>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:24px">
+    <div class="card soft"><h3>Scale</h3><p class="small" style="margin-top:8px">positiver Net Contribution und stabile Qualitäts-Guardrails.</p></div>
+    <div class="card soft"><h3>Stop</h3><p class="small" style="margin-top:8px">kein wirtschaftlicher Effekt oder schlechteres Risiko.</p></div>
+    <div class="card soft"><h3>Redesign</h3><p class="small" style="margin-top:8px">Signal positiv, aber Kosten, Returns oder Qualität verhindern Skalierung.</p></div>
+  </div>
+
+  <div class="legend"><strong>Begriffe:</strong> Net Contribution = wirtschaftlicher Wert nach relevanten Abzügen. Guardrail = Schutzgrenze, die nicht verletzt werden darf. Compliance = rechtliche oder regulatorische Pflichtanforderung.</div>
+  <div class="footer"><span>Backup zu Main 5</span><span>Backup 22 / 22</span></div>
+</section></div>
+
+<div class="sl"><section class="slide backup m1" data-section="L1" data-label="Ledger 1 / 3">
+  <div class="sectionmark">Ledger</div>
+  <div class="kicker">Annahmen-Ledger, Teil 1 von 3</div>
+  <h2>Alle Annahmen im Klartext: AS-001 bis AS-006</h2>
+  <div class="takeaway">Keine ID ohne Auflösung: Jede Annahme steht hier ausgeschrieben, mit ihrer Konsequenz und ihrer Fundstelle im Deck.</div>
+  <div class="table dense ledg4" style="margin-top:14px">
+    <div class="row head"><div class="cell">ID</div><div class="cell">Annahme im Klartext</div><div class="cell">Konsequenz, wenn falsch</div><div class="cell">Fundstelle</div></div>
+    <div class="row"><div class="cell"><strong>AS-001</strong></div><div class="cell">Der systemische Engpass ist die End-to-End-Conversion, nicht die Kandidatenmenge.</div><div class="cell">Die Interventionsreihenfolge ändert sich, Discovery rückt nach vorne.</div><div class="cell">Modul 1</div></div>
+    <div class="row"><div class="cell"><strong>AS-002</strong></div><div class="cell">PIM, ERP und Quality Assurance können die nächsten Constraints werden.</div><div class="cell">Es kann schneller skaliert werden als geplant.</div><div class="cell">Modul 1</div></div>
+    <div class="row"><div class="cell"><strong>AS-003</strong></div><div class="cell">Die gewählte IT-Option deckt die Control Layer ab, also Zustände, Stopps, Quarantäne, Telemetrie, PIM- und ERP-Steuerung.</div><div class="cell">Die IT-Entscheidung wird neu geöffnet.</div><div class="cell">Modul 1 und 2</div></div>
+    <div class="row"><div class="cell"><strong>AS-004</strong></div><div class="cell">Ein realer Ownership- und Capacity-Gap für den Loop von Fehlerursache zu Prävention existiert.</div><div class="cell">Es wird keine zusätzliche FTE eingestellt.</div><div class="cell">Modul 1 und 2</div></div>
+    <div class="row"><div class="cell"><strong>AS-005</strong></div><div class="cell">Manuelle Abarbeitung wird als ~100% live-wirksam unterstellt.</div><div class="cell">Der reale Wochenflow liegt unter 13&#x27;050.</div><div class="cell">Modul 1</div></div>
+    <div class="row"><div class="cell"><strong>AS-006</strong></div><div class="cell">Zeitanker sind 18 Monate ab Q3-Start, also 78 Wochen bis Ende 2027.</div><div class="cell">Ab heute gerechnet steigt der Bedarf auf ~11&#x27;100 pro Woche.</div><div class="cell">Modul 1</div></div>
+  </div>
+  <div class="legend"><strong>Referenzsystem:</strong> AS = offene Annahme mit definierter Konsequenz, wenn sie sich als falsch erweist. CF = nummerierter Case-Fakt.</div>
+  <div class="footer"><span>Annahmen-Ledger, konsolidiert über Modul 1 bis 4</span><span>Ledger 1 / 3</span></div>
+</section></div>
+
+<div class="sl"><section class="slide backup m1" data-section="L2" data-label="Ledger 2 / 3">
+  <div class="sectionmark">Ledger</div>
+  <div class="kicker">Annahmen-Ledger, Teil 2 von 3</div>
+  <h2>Alle Annahmen im Klartext: AS-007 bis AS-011</h2>
+  <div class="takeaway">Die Annahmen AS-008 bis AS-011 stammen aus den Modulen 2 bis 4 und sind hier erstmals formalisiert.</div>
+  <div class="table dense ledg4" style="margin-top:14px">
+    <div class="row head"><div class="cell">ID</div><div class="cell">Annahme im Klartext</div><div class="cell">Konsequenz, wenn falsch</div><div class="cell">Fundstelle</div></div>
+    <div class="row"><div class="cell"><strong>AS-007</strong></div><div class="cell">Der 8-Wochen-Durchschnitt wird ohne Saisonalität auf 52 Wochen hochgerechnet.</div><div class="cell">Jahreswerte und Zielpfade sind verzerrt.</div><div class="cell">Modul 1</div></div>
+    <div class="row"><div class="cell"><strong>AS-008</strong></div><div class="cell">Das Nearshore-Konstrukt, externer Provider oder eigene Einheit, ist im Case nicht beschrieben. Angenommen wird eine stufenweise verlängerbare Vertragsbeziehung.</div><div class="cell">Q4-Übergang, Umbaupfad und Kostenwirkung müssen neu geplant werden.</div><div class="cell">Modul 2, Nearshore</div></div>
+    <div class="row"><div class="cell"><strong>AS-009</strong></div><div class="cell">BRACK kann je Produkttyp, Supplier, Quelle und Modellversion repräsentative Test- und Kalibrierdaten aufbauen.</div><div class="cell">Es gibt keine belastbaren Confidence-Schwellen, Amber-Routen bleiben manuell.</div><div class="cell">Modul 3, QA-Gating</div></div>
+    <div class="row"><div class="cell"><strong>AS-010</strong></div><div class="cell">Für Safety- und Compliance-Attribute existiert autoritative Evidenz oder sie ist vom Supplier einforderbar.</div><div class="cell">Fail-closed blockiert dauerhaft, betroffene Sortimente skalieren nicht automatisch.</div><div class="cell">Modul 3, LLM und QA</div></div>
+    <div class="row"><div class="cell"><strong>AS-011</strong></div><div class="cell">Vergleichsgruppen-Messungen sind technisch und rechtlich zulässig.</div><div class="cell">Der Wertnachweis fällt auf schwächere Designs zurück, etwa Difference-in-Differences oder Matched Cohort.</div><div class="cell">Modul 4, Wertnachweis</div></div>
+  </div>
+  <div class="legend"><strong>Referenzsystem:</strong> AS = offene Annahme mit definierter Konsequenz, wenn sie sich als falsch erweist. Detailsicht zu Modul 1: Backup 6/22 (D6).</div>
+  <div class="footer"><span>Annahmen-Ledger, konsolidiert über Modul 1 bis 4</span><span>Ledger 2 / 3</span></div>
+</section></div>
+
+<div class="sl"><section class="slide backup m1" data-section="L3" data-label="Ledger 3 / 3">
+  <div class="sectionmark">Ledger</div>
+  <div class="kicker">Annahmen-Ledger, Teil 3 von 3</div>
+  <h2>Alle Rechenszenarien im Klartext: CS-001 bis CS-006</h2>
+  <div class="takeaway">Rechenszenarien sind bedingte Rechnungen mit ausgewiesener Gültigkeitsbedingung, keine BRACK-Prognosen.</div>
+  <div class="table dense ledg3" style="margin-top:14px">
+    <div class="row head"><div class="cell">ID</div><div class="cell">Rechenszenario im Klartext, inklusive Gültigkeitsbedingung</div><div class="cell">Fundstelle</div></div>
+    <div class="row"><div class="cell"><strong>CS-001</strong></div><div class="cell">~10&#x27;256 dauerhafte Netto-Zugänge pro Woche für +800&#x27;000 in 78 Wochen. Gültig nur bei vergleichbar gemessenem Start- und Zielbestand.</div><div class="cell">Modul 1 und 2</div></div>
+    <div class="row"><div class="cell"><strong>CS-002</strong></div><div class="cell">Queue-stabiler Candidate Flow. Gültig nur bei heutigen Funnel-Raten und Kapazitäten.</div><div class="cell">Modul 1</div></div>
+    <div class="row"><div class="cell"><strong>CS-003</strong></div><div class="cell">Tool-Budget-Bound bis CHF 250&#x27;000. Gültig nur bei wirklich vergleichbarer Kostendifferenz.</div><div class="cell">Modul 1 und 2</div></div>
+    <div class="row"><div class="cell"><strong>CS-004</strong></div><div class="cell">8&#x27;800 bedeutet fehlerhafte Safety-Attribute unter der Rechenannahme ein Attribut pro Artikel, keine fehlerhaften Artikel.</div><div class="cell">Modul 1 und 3</div></div>
+    <div class="row"><div class="cell"><strong>CS-005</strong></div><div class="cell">Verlustbudget ~15 bis 21% des Brutto-Flows für Rejects, Delistings und Minderausbeute, je nach Zeitanker von 72 bis 78 Wochen.</div><div class="cell">Modul 1</div></div>
+    <div class="row"><div class="cell"><strong>CS-006</strong></div><div class="cell">10x-Stresstest: 145&#x27;000 Freigaben und ~56&#x27;500 manuelle Fälle pro Woche bei gleicher Qualität, nötiger First-Pass Yield ~97.1% bei 4&#x27;200 Kapazität. Rechenprobe, keine Prognose.</div><div class="cell">Modul 3</div></div>
+  </div>
+  <div class="legend"><strong>Referenzsystem:</strong> CS = konditionales Rechenszenario. AS = offene Annahme. CF = nummerierter Case-Fakt. Kette: Case-Fakt begründet Rechnung, Rechnung steht auf Annahme, Annahme hat Konsequenz.</div>
+  <div class="footer"><span>Annahmen-Ledger, konsolidiert über Modul 1 bis 4</span><span>Ledger 3 / 3</span></div>
+</section></div>
+
+</div>
+</div><span id="sect">M1</span><button id="next">▶</button><button id="full">Vollbild</button>
+</div>
+
+
+<div id="jc-hint" role="status"><div><b>So navigieren Sie:</b> mit den Knöpfen unten rechts, den Pfeiltasten, dem Mausrad oder Wischen. "Zur Folie" öffnet das Inhaltsverzeichnis, "Übersicht" führt zurück zur Startseite. Ziehen Sie am Griff links, um die Leiste zu verschieben.</div><button type="button" id="jc-hint-x" aria-label="Hinweis schliessen">Verstanden</button></div>
+<div id="jc-menu" role="listbox" aria-label="Zur Folie"></div>
+<nav id="jc-nav" aria-label="Navigation">
+ <span class="grip" id="jc-grip" title="Leiste verschieben" aria-hidden="true">&#8942;&#8942;</span>
+ <button type="button" class="arrow" id="jc-prev" aria-label="Vorherige Folie" title="Zurück (Pfeil links)">&#8249;</button>
+ <div class="count" id="jc-count" aria-live="polite">Folie 1 von 1<small></small></div>
+ <button type="button" class="arrow" id="jc-next" aria-label="Nächste Folie" title="Weiter (Pfeil rechts)">&#8250;</button>
+ <span class="sep"></span>
+ <button type="button" id="jc-toc" title="Inhaltsverzeichnis">Zur Folie</button>
+ <button type="button" class="full" id="jc-full" title="Vollbild (Taste F)">Vollbild</button>
+ <button type="button" id="jc-help" aria-label="So navigieren Sie" title="So navigieren Sie">?</button>
+ <a href="../index.html" title="Zurück zur Startseite">Übersicht</a>
+</nav>
+<script>
+(function(){
+  var wraps = Array.prototype.slice.call(document.querySelectorAll('.deck > .sl'));
+  var n = wraps.length, cur = -1;
+  var count = document.getElementById('jc-count'), menu = document.getElementById('jc-menu'), hint = document.getElementById('jc-hint'), nav = document.getElementById('jc-nav');
+  var W = 1600, H = 900;
+  function jcFit(){
+    var s = Math.max(0.2, (window.innerWidth - 48) / W);
+    for (var i=0;i<n;i++){ var w = wraps[i]; w.style.transform = 'scale(' + s + ')'; w.style.marginBottom = (40 - H*(1-s)) + 'px'; w.style.marginRight = (-W*(1-s)) + 'px'; }
+  }
+  jcFit(); window.addEventListener('resize', jcFit); window.addEventListener('load', jcFit);
+  function txt(el){ return el ? (el.textContent || '').replace(/\s+/g,' ').trim() : ''; }
+  function label(i){
+    var sec = wraps[i].querySelector('section'); if (!sec) return 'Folie ' + (i+1);
+    var t = sec.getAttribute('data-title') || '';
+    var h = txt(sec.querySelector('h1')) || txt(sec.querySelector('h2')) || txt(sec.querySelector('.title')) || txt(sec.querySelector('.exsum-title'));
+    var k = txt(sec.querySelector('.kicker')) || txt(sec.querySelector('.section'));
+    if (h) return (k ? k + ': ' : '') + h;
+    return t || ('Folie ' + (i+1));
+  }
+  function go(i){ i = Math.max(0, Math.min(n-1, i)); wraps[i].scrollIntoView({behavior:'smooth', block:'start'}); try { history.replaceState(null, '', '#s' + (i+1)); } catch(e) {} hint.classList.remove('open'); }
+  function render(){ count.firstChild.nodeValue = 'Folie ' + (cur+1) + ' von ' + n; count.querySelector('small').textContent = label(cur); var rows = menu.children; for (var j=0;j<rows.length;j++) rows[j].classList.toggle('cur', j===cur); }
+  for (var i=0;i<n;i++) (function(i){ var d = document.createElement('div'); d.setAttribute('role','option'); d.innerHTML = '<b>' + (i+1) + '</b><span></span>'; d.lastChild.textContent = label(i); d.onclick = function(){ menu.classList.remove('open'); go(i); }; menu.appendChild(d); })(i);
+  function nearest(){ var mid = window.innerHeight / 2, best = 0, bd = Infinity; for (var i=0;i<n;i++){ var r = wraps[i].getBoundingClientRect(); var d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } } return best; }
+  function sync(){ var c = nearest(); if (c !== cur) { cur = c; render(); } }
+  setInterval(sync, 200); window.addEventListener('scroll', sync); window.addEventListener('resize', sync);
+  try { history.scrollRestoration = 'manual'; } catch(e) {}
+  (function start(){
+    var m = /^#s?(\d+)$/.exec(location.hash);
+    if (m) { var i = Math.max(0, Math.min(n-1, Number(m[1])-1)); setTimeout(function(){ wraps[i].scrollIntoView({block:'start'}); sync(); }, 0); }
+    else if (!location.hash) { setTimeout(function(){ window.scrollTo(0,0); sync(); }, 0); }
+    else sync();
+  })();
+  document.getElementById('jc-prev').onclick = function(){ go(cur-1); };
+  document.getElementById('jc-next').onclick = function(){ go(cur+1); };
+  document.getElementById('jc-toc').onclick = function(){ menu.classList.toggle('open'); placeMenu(); };
+  document.getElementById('jc-full').onclick = function(){ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); };
+  document.getElementById('jc-help').onclick = function(){ hint.classList.add('open'); };
+  document.getElementById('jc-hint-x').onclick = function(){ hint.classList.remove('open'); try { localStorage.setItem('jc-nav-hint','1'); } catch(e) {} };
+  document.addEventListener('click', function(e){ if (!menu.contains(e.target) && !nav.contains(e.target)) menu.classList.remove('open'); });
+  window.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur+1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur-1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(n-1); }
+    else if (k === 'f' || k === 'F') { document.getElementById('jc-full').click(); }
+    else if (k === 'Escape') { menu.classList.remove('open'); hint.classList.remove('open'); }
+  });
+  var seen = false; try { seen = !!localStorage.getItem('jc-nav-hint'); } catch(e) {}
+  if (!seen) { hint.classList.add('open'); setTimeout(function(){ hint.classList.remove('open'); }, 7000); }
+  function placeMenu(){ var r = nav.getBoundingClientRect(); menu.style.right = 'auto'; menu.style.bottom = 'auto'; menu.style.left = Math.max(8, Math.min(window.innerWidth - menu.offsetWidth - 8, r.right - menu.offsetWidth)) + 'px'; var top = r.top - menu.offsetHeight - 8; if (top < 8) top = r.bottom + 8; menu.style.top = top + 'px'; }
+  function setPos(x, y){ x = Math.max(0, Math.min(window.innerWidth - nav.offsetWidth, x)); y = Math.max(0, Math.min(window.innerHeight - nav.offsetHeight, y)); nav.style.left = x + 'px'; nav.style.top = y + 'px'; nav.style.right = 'auto'; nav.style.bottom = 'auto'; }
+  try { var p = JSON.parse(localStorage.getItem('jc-nav-pos') || 'null'); if (p && typeof p.x === 'number') setPos(p.x, p.y); } catch(e) {}
+  var grip = document.getElementById('jc-grip'), dx = 0, dy = 0;
+  grip.addEventListener('pointerdown', function(e){ var r = nav.getBoundingClientRect(); dx = e.clientX - r.left; dy = e.clientY - r.top; nav.classList.add('drag'); grip.setPointerCapture(e.pointerId); e.preventDefault(); });
+  grip.addEventListener('pointermove', function(e){ if (!nav.classList.contains('drag')) return; setPos(e.clientX - dx, e.clientY - dy); if (menu.classList.contains('open')) placeMenu(); });
+  function drop(e){ if (!nav.classList.contains('drag')) return; nav.classList.remove('drag'); var r = nav.getBoundingClientRect(); try { localStorage.setItem('jc-nav-pos', JSON.stringify({x:r.left, y:r.top})); } catch(err) {} }
+  grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
+  menu.addEventListener('wheel', function(e){ e.stopPropagation(); }, {passive:true});
+  menu.addEventListener('keydown', function(e){ e.stopPropagation(); });
+})();
+</script>
+</body>
+</html>

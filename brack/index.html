@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skalierung mit Kontrolle bei Brack.Alltron. Arbeitsprobe, Marcelo Caballero</title>
+<style>
+:root{--ink:#1f2a2a;--mute:#6f6a62;--line:#d9d4ca;--acc:#a63a2b;--paper:#f8f6f0;--card:#fcfbf8;--dark:#2b2a28;--grey:#8a857d;--green:#4f6f60;--red:#b4463a;--mint:#9fb8a8}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Helvetica,'Helvetica Neue',Arial,sans-serif;font-size:clamp(15px,.95vw,19px);line-height:1.45}
+a{color:inherit}
+.wrap{width:min(92vw,1800px);margin:0 auto;padding:clamp(24px,2.4vw,44px) 0 clamp(28px,2.6vw,48px)}
+.eyebrow{display:flex;justify-content:space-between;gap:12px;font-size:clamp(10px,.62vw,12px);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:700}
+h1{margin:clamp(8px,.8vw,14px) 0 clamp(10px,1vw,18px);font-family:Charter,'Bitstream Charter',Georgia,'Times New Roman',serif;font-size:clamp(40px,4.3vw,84px);font-weight:700;line-height:1.02;letter-spacing:-.01em}
+.intro{margin:0;font-size:clamp(16px,1.15vw,24px);line-height:1.45;max-width:1500px}
+hr{border:0;border-top:1px solid var(--line);margin:clamp(22px,2vw,36px) 0}
+article{display:grid;grid-template-columns:clamp(60px,5.5vw,110px) 1fr;gap:0 clamp(10px,1vw,20px)}
+.num{font-family:Charter,Georgia,serif;font-size:clamp(44px,4vw,80px);font-weight:700;line-height:.9;color:var(--acc)}
+.tag{font-size:clamp(10px,.62vw,12px);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:700}
+h2{margin:6px 0 clamp(8px,.8vw,14px);font-family:Charter,Georgia,serif;font-size:clamp(26px,2.3vw,46px);font-weight:700;line-height:1.1}
+.two{display:grid;grid-template-columns:1fr clamp(300px,24vw,460px);gap:clamp(18px,2vw,40px);align-items:start}
+.lead{margin:0 0 clamp(12px,1.2vw,20px);max-width:1000px}
+ul.b{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1vw,18px) clamp(18px,2vw,40px)}
+ul.b.one{grid-template-columns:1fr;max-width:1000px}
+ul.b li{display:flex;gap:10px}
+.sq{color:var(--acc);font-size:12px;line-height:1.7}
+ul.b b{display:block;font-size:clamp(15px,.98vw,19px)}
+ul.b p{margin:2px 0 0;color:#3b3833}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,1.4vw,24px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:700;font-size:clamp(13px,.82vw,16px);background:transparent}
+.chip:hover{background:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,1.3vw,26px)}
+.card .ct{font-size:clamp(10px,.62vw,12px);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:10px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0 12px;border-bottom:1px solid var(--line);font-size:clamp(13px,.82vw,16px)}
+.row b{font-size:clamp(14px,.9vw,18px)}
+.row i{grid-column:1/-1;display:block;height:9px;border-radius:2px}
+.plus{margin-top:clamp(14px,1.4vw,24px)}
+.plus .big{font-family:Charter,Georgia,serif;font-size:clamp(34px,3vw,58px);font-weight:700;line-height:1;color:var(--acc)}
+.plus b{display:block;margin-top:6px;font-size:clamp(14px,.9vw,18px)}
+.plus span{display:block;color:var(--mute);font-size:clamp(12px,.75vw,15px);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:clamp(14px,1.3vw,24px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:clamp(12px,1.2vw,22px) 0 clamp(16px,1.5vw,28px)}
+.stats .v{font-family:Charter,Georgia,serif;font-size:clamp(30px,2.8vw,54px);font-weight:700;line-height:1;color:var(--acc)}
+.stats b{display:block;margin-top:8px;font-size:clamp(14px,.9vw,18px)}
+.stats span{display:block;color:var(--mute);font-size:clamp(12px,.78vw,15px)}
+table{border-collapse:separate;border-spacing:4px;width:100%;font-size:clamp(12px,.78vw,15px)}
+th{font-weight:700;color:var(--mute);font-size:clamp(10px,.66vw,13px);text-align:center;padding:0 2px 2px}
+td{text-align:center;font-weight:700;padding:7px 4px;border-radius:3px;min-width:38px}
+td.l{text-align:left;font-weight:400;padding-left:0;min-width:0;white-space:nowrap}
+td.h0{background:#ebe8e1;color:#555}td.h1{background:#f3d6cc;color:#5a2a22}td.h2{background:#e2a593;color:#3d1b15}td.h3{background:#a63a2b;color:#fff}td.hs{background:#e6e2d9;color:#333}
+tr.sum td.l{font-weight:700}
+.note{margin:12px 0 0;font-size:clamp(12px,.78vw,15px);line-height:1.45;color:#3b3833}
+.note.small{color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px;font-size:clamp(11px,.72vw,14px);color:var(--mute)}
+footer .l2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .me{color:var(--ink)}
+@media (max-width:900px){.two{grid-template-columns:1fr}ul.b{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><div class="wrap">
+<div class="eyebrow"><span>Brack.Alltron · Case Study und Strategieanalyse · Arbeitsprobe</span><span>Marcelo Caballero / August 2026</span></div>
+<h1>Skalierung mit Kontrolle bei Brack.Alltron</h1>
+<p class="intro">Wie kann ein Händler sein Sortiment vervielfachen, ohne dass der manuelle Aufwand im gleichen Mass wächst? In der Case Study entwickle ich dafür einen 18-Monats-Plan. In der zweiten Präsentation untersuche ich, was 294 Stelleninserate des Schweizer Handelsunternehmens Brack.Alltron über seine Wachstumsstrategie verraten.</p>
+<hr>
+
+<article>
+<div class="num">1</div>
+<div>
+<div class="tag">Präsentation 1 · Case Study · 10. August 2026</div>
+<h2>Der Weg zu über 1,1 Mio. aktiven Artikeln</h2>
+<div class="two">
+<div>
+<p class="lead">Im Fallbeispiel will ein Onlinehändler sein Sortiment bis Ende 2027 von rund 300’000 auf über 1,1 Mio. aktive Artikel ausbauen. Ich entscheide, welches von drei IT-Projekten Vorrang hat und wie ich das Budget und das Team für die Datenpflege einsetze.</p>
+<ul class="b">
+<li><span class="sq">&#9632;</span><div><b>Den Engpass berechnen</b><p>Bei gleicher Kapazität muss der Anteil fehlerfreier Erstfreigaben von rund 61 % auf rund 71 % steigen, damit keine neuen Rückstände entstehen.</p></div></li>
+<li><span class="sq">&#9632;</span><div><b>Das IT-Projekt auswählen</b><p>Ich wähle den Ausbau der Artikelanlage. Das Team muss fehlerhafte Freigaben stoppen und die letzte gültige Version der Produktdaten wiederherstellen können.</p></div></li>
+<li><span class="sq">&#9632;</span><div><b>Fehler an der Quelle vermeiden</b><p>Das Team für Datenpflege soll Sonderfälle bearbeiten. Eine zusätzliche Stelle für Fehlerprävention ist nur nötig, wenn dafür intern die Kapazität fehlt.</p></div></li>
+<li><span class="sq">&#9632;</span><div><b>Den Nutzen überprüfen</b><p>Für fünf Kennzahlen lege ich fest, wann der Ausbau weitergeht oder stoppt. Eine Vergleichsgruppe soll zeigen, ob bessere Produktdaten den Deckungsbeitrag erhöhen.</p></div></li>
+</ul>
+<div class="chips"><a class="chip" href="case/deck.html#s3">Diagnose<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="chip" href="case/deck.html#s8">Strategie &amp; Roadmap<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="chip" href="case/deck.html#s14">Automation &amp; Qualität<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="chip" href="case/deck.html#s21">Steuerung &amp; KPIs<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+</div>
+<div class="card">
+<div class="ct">Falldaten pro Woche</div>
+<div class="rows">
+<div class="row"><span>Produktkandidaten</span><b>38’000</b><i style="width:100%;background:var(--dark)"></i></div>
+<div class="row"><span>Zur Anlage freigegeben</span><b>14’500</b><i style="width:38%;background:var(--grey)"></i></div>
+<div class="row"><span>Fehlerfrei automatisch publiziert</span><b>8’850</b><i style="width:23%;background:var(--green)"></i></div>
+<div class="row"><span>Manuelle Nacharbeit nötig</span><b>5’650</b><i style="width:15%;background:var(--red)"></i></div>
+<div class="row"><span>Manuell bearbeitet</span><b>4’200</b><i style="width:11%;background:var(--mint)"></i></div>
+</div>
+<div class="plus"><div class="big">+1’450</div><b>zusätzliche offene Fälle pro Woche</b><span>5’650 neue Fälle abzüglich 4’200 erledigter Fälle</span></div>
+</div>
+</div>
+</div>
+</article>
+<hr>
+
+<article>
+<div class="num">2</div>
+<div>
+<div class="tag">Präsentation 2 · Eigene Strategieanalyse · 26. August 2026</div>
+<h2>Lässt sich die Unternehmensstrategie aus Stelleninseraten ableiten?</h2>
+<p class="lead" style="max-width:1500px">Meine Idee war, aus der Nachfrage nach Kompetenzen auf die strategischen Prioritäten von Brack.Alltron zu schliessen. Dazu untersuchte ich, welche Rollen das Unternehmen wann und in welchen Bereichen ausschrieb. Die Muster verglich ich mit den vier Transformationsphasen und fünf strategischen Initiativen, die der CEO öffentlich vorgestellt hatte.</p>
+<div class="stats">
+<div><div class="v">358</div><b>Archiveinträge</b><span>Juli 2024 bis Mai 2026</span></div>
+<div><div class="v">294</div><b>eindeutige Inserate</b><span>nach der Bereinigung</span></div>
+<div><div class="v">238</div><b>auswertbare Volltexte</b><span>für die Textanalyse</span></div>
+<div><div class="v">44</div><b>Kompetenzen</b><span>in sechs Gruppen</span></div>
+<div><div class="v">234</div><b>datierte Inserate</b><span>für den Zeitvergleich</span></div>
+</div>
+<div class="two">
+<div>
+<ul class="b one">
+<li><span class="sq">&#9632;</span><div><b>Wie ich die Daten bereinigte und klassifizierte</b><p>Ich sammelte die Inserate und führte Mehrfacheinträge über die Portal-ID zusammen. Fehlte sie, verglich ich die vereinheitlichten Stellentitel. Ich entfernte Standardtexte und leitete aus den Anforderungen 44 Kompetenzen ab, die ich in sechs Gruppen ordnete.</p></div></li>
+<li><span class="sq">&#9632;</span><div><b>Was die Kombination der Rollen verrät</b><p>Ich ordnete die Inserate nach Ressort, Führungsebene und strategischer Initiative. Für sechs Geschäftsanwendungen und fünf Bereiche des Onlineshops suchte Brack.Alltron je eine Leitung für Produktmanagement und für Engineering. Daran erkannte ich, wo beide Funktionen künftig gemeinsam Verantwortung tragen sollten.</p></div></li>
+<li><span class="sq">&#9632;</span><div><b>Meine Schlussfolgerung für das Sortimentswachstum</b><p>Die zeitliche Abfolge spricht dafür, dass Brack.Alltron zuerst die Zuständigkeiten neu ordnete und dann den Sortimentsausbau vorantrieb. Dafür schlage ich vor, in einer Warengruppe 90 Tage lang zu testen, ob automatisierte Datenprüfungen die Kosten pro neuem Artikel senken und zugleich die Datenqualität verbessern.</p></div></li>
+</ul>
+<div class="chips"><a class="chip" href="final/deck.html">Strategieanalyse öffnen<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+</div>
+<div class="card">
+<div class="ct">Stellen nach Initiative</div>
+<table>
+<tr><th></th><th>H2/24</th><th>H1/25</th><th>H2/25</th><th>2026</th></tr>
+<tr><td class="l">Wachstum</td><td class="h0">0</td><td class="h1">15</td><td class="h3">29</td><td class="h2">16</td></tr>
+<tr><td class="l">Automatisierung</td><td class="h0">0</td><td class="h3">24</td><td class="h1">7</td><td class="h1">13</td></tr>
+<tr><td class="l">Organisation</td><td class="h1">1</td><td class="h3">28</td><td class="h2">15</td><td class="h1">8</td></tr>
+<tr><td class="l">Kundenerlebnis</td><td class="h0">0</td><td class="h2">18</td><td class="h2">22</td><td class="h3">29</td></tr>
+<tr><td class="l">Datennutzung</td><td class="h0">0</td><td class="h1">7</td><td class="h1">1</td><td class="h1">1</td></tr>
+<tr class="sum"><td class="l">Gesamt</td><td class="hs">1</td><td class="hs">92</td><td class="hs">74</td><td class="hs">67</td></tr>
+</table>
+<p class="note">Im ersten Halbjahr 2025 entfielen 52 von 92 Inseraten auf Automatisierung und Organisation. Im zweiten Halbjahr betrafen 51 von 74 das Wachstum und das Kundenerlebnis.</p>
+<p class="note small">60 Inserate ohne Datum sind ausgeklammert. Das Archiv ist für 2024 lückenhaft.</p>
+</div>
+</div>
+</div>
+</article>
+<hr>
+
+<footer>
+<span>Die Zahlen im Fallbeispiel stammen aus der Aufgabenstellung. Stelleninserate zeigen, welche Kompetenzen gefragt waren. Ob die Stellen besetzt wurden, bleibt offen.</span>
+<div class="l2"><span class="me">Marcelo Caballero · MSc_AI@icloud.com · Wädenswil</span><span>Quellen · Case Study, CEO-Vortrag SCORE! 2026, Stellenarchiv und Unternehmensmitteilungen</span></div>
+</footer>
+</div></body></html>
